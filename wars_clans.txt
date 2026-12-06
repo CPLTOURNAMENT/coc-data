@@ -1,0 +1,2 @@
+// Clans shown on wars.html. One clan tag per line (anything after the tag is a note). Lines starting with // are ignored.
+// Example:  #2ABC123  Tamil rockers

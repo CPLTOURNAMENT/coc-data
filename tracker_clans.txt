@@ -1,0 +1,1 @@
+// Extra clans to track (besides the clans registered on the site). One clan tag per line, for example:  #ULC9JGVL
