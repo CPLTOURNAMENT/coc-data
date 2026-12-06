@@ -1,0 +1,31 @@
+name: Private tournament scores
+on:
+  schedule:
+    - cron: "*/5 * * * *"      # GitHub may delay this by a few minutes
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency:
+  group: tcpl-data
+  cancel-in-progress: false
+env:
+  PYTHONDONTWRITEBYTECODE: "1"
+env:
+  CLANS_URL: ${{ vars.CLANS_URL }}
+jobs:
+  privwars:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Read the friendly wars of the private tournaments
+        run: python privwars_sync.py
+        env:
+          COC_API_TOKEN: ${{ secrets.COC_API_TOKEN }}
+      - run: |
+          git config user.name "tcpl-bot"
+          git config user.email "bot@users.noreply.github.com"
+          [ -e privwars.json ] && git add privwars.json
+          git diff --cached --quiet || (git commit -m "Update private tournament scores" && git pull --rebase --autostash -X theirs && git push)

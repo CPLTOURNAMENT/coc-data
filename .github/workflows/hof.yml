@@ -1,1 +1,29 @@
-
+name: Hall of Fame
+on:
+  schedule:
+    - cron: "15 */6 * * *"
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency:
+  group: hof
+  cancel-in-progress: false
+env:
+  CLANS_URL: ${{ vars.CLANS_URL }}
+jobs:
+  hof:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - run: python hof_sync.py
+        env:
+          COC_API_TOKEN: ${{ secrets.COC_API_TOKEN }}
+      - run: |
+          git config user.name "tcpl-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add hall_of_fame.json
+          git diff --cached --quiet || (git commit -m "Update Hall of Fame" && git pull --rebase --autostash -X theirs && git push)
