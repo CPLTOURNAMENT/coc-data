@@ -10,7 +10,6 @@ concurrency:
   cancel-in-progress: false
 env:
   PYTHONDONTWRITEBYTECODE: "1"
-env:
   CLANS_URL: ${{ vars.CLANS_URL }}
 jobs:
   privwars:
