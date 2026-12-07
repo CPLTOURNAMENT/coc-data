@@ -1,0 +1,39 @@
+name: Register a clan
+description: Register your clan for an MSK tournament
+title: "[Registration] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Your clan's **war log must be public**, or the scores cannot be read.
+        This form is public. Do not write phone numbers here.
+  - type: input
+    id: tag
+    attributes:
+      label: Clan tag
+      description: Example #2ABC123 (clan profile in the game, under the clan name)
+      placeholder: "#2ABC123"
+    validations:
+      required: true
+  - type: dropdown
+    id: size
+    attributes:
+      label: War size
+      options:
+        - 5 vs 5
+        - 10 vs 10
+        - 15 vs 15
+        - 20 vs 20
+        - 25 vs 25
+        - 30 vs 30
+        - 40 vs 40
+        - 50 vs 50
+    validations:
+      required: true
+  - type: input
+    id: contact
+    attributes:
+      label: Leader name and Discord username
+      description: So the organisers can reach you
+    validations:
+      required: true

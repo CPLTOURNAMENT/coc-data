@@ -1,1 +1,16 @@
-
+name: Report a problem
+description: Wrong score, missing clan, broken page
+title: "[Report] "
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Page
+      description: Filled in for you when you use the site's "Report a problem" button
+  - type: textarea
+    id: what
+    attributes:
+      label: What is wrong?
+      description: Which clans or players, and what you expected to see
+    validations:
+      required: true
