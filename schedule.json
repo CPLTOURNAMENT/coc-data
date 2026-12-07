@@ -1,0 +1,14 @@
+{
+ "tz": "+05:30",
+ "fixtures": {},
+ "knockout": {},
+ "auto": {
+  "start": "2026-12-01",
+  "every": 2,
+  "slot": 12
+ },
+ "calendar": {
+  "league": "2026-12",
+  "slot": 12
+ }
+}
