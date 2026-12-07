@@ -2,9 +2,9 @@ name: Clan Games speed-run
 on:
   schedule:
     - cron: "30 7 22 * *"        # just before the games start: store every member's baseline
-    - cron: "*/20 8-23 22 * *"
-    - cron: "*/20 * 23-27 * *"
-    - cron: "*/20 0-14 28 * *"
+    - cron: "*/5 8-23 22 * *"
+    - cron: "*/5 * 23-27 * *"
+    - cron: "*/5 0-14 28 * *"
     - cron: "0 12 21 * *"
   workflow_dispatch: {}
 permissions:

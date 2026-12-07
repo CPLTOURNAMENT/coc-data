@@ -1,0 +1,101 @@
+name: Sync clan war scores
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch: {}
+  push:
+    paths:
+      - schedule.json
+      - clans.txt
+permissions:
+  contents: write
+concurrency:
+  group: tcpl-data
+  cancel-in-progress: false
+env:
+  PYTHONDONTWRITEBYTECODE: "1"      # do not write __pycache__ files (they made "git pull --rebase" fail)
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Get the private scripts (bots, coc_sync, events, evtours) and compile them
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ vars.PRIVATE_REPO || 'CPLTOURNAMENT/coc-league' }}
+          token: ${{ secrets.PRIVATE_CODE_TOKEN }}
+          path: _priv
+          persist-credentials: false
+          sparse-checkout: |
+            bots.py
+            coc_sync.py
+            events.py
+            evtours.py
+          sparse-checkout-cone-mode: false
+      - name: Keep only the compiled scripts (the source is never left in this public repo or its logs)
+        run: |
+          cp _priv/bots.py _priv/coc_sync.py _priv/events.py _priv/evtours.py .
+          rm -rf _priv
+          python -m compileall -b -q bots.py coc_sync.py events.py evtours.py
+          rm -f bots.py coc_sync.py events.py evtours.py
+          ls *.pyc
+      - name: Read the clan wars from the API
+        run: python coc_sync.pyc
+        env:
+          COC_API_TOKEN: ${{ secrets.COC_API_TOKEN }}
+      - name: Rebuild the Excel workbook when something changed
+        run: |
+          if [ -n "$(git status --porcelain data.json roster.json)" ] || [ ! -f wars.csv ]; then
+            pip install openpyxl
+            python backup.py build
+            python backup.py gsheet
+          fi
+      - name: Install helper libraries (phone alerts, link preview images)
+        run: pip install google-auth requests pillow || true
+      - name: Telegram follow bot - read new messages (only if TELEGRAM_BOT_TOKEN is set)
+        run: python follow.py || true
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      - name: World Cup and Knockout series
+        run: python events.pyc || true
+        env:
+          COC_API_TOKEN: ${{ secrets.COC_API_TOKEN }}
+      - name: Clan details (leader / co-leader check, town halls)
+        run: python clanmeta.py || true
+        env:
+          COC_API_TOKEN: ${{ secrets.COC_API_TOKEN }}
+      - name: Clan directory (Teams list)
+        run: python directory.py || true
+      - name: Count the fans' predictions
+        run: python predictions_sync.py || true
+      - name: Post new results to Discord / Telegram / phones (only if the secrets are set)
+        run: python notify.py
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          WEBHOOK_URL: ${{ secrets.WEBHOOK_URL }}
+          SITE_URL: ${{ vars.SITE_URL }}
+      - name: Fantasy lock alert
+        run: python fantasy_notify.py || true
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+      - run: |
+          git config user.name "tcpl-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add data.json roster.json notified.json TCPL_backup.xlsx wars.csv scoreboard.csv players.csv TCPL_google_template.xlsx
+          for f in clans.json directory.json bots.json events.json eventwars.json predictions.json predstate.json subs.json fantasy_sent.json status.json history.json; do [ -e "$f" ] && git add "$f"; done; true
+          git diff --cached --quiet || (git commit -m "Update war scores" && git pull --rebase --autostash -X theirs && git push)
+      - name: Tell the admins when the sync fails
+        if: failure()
+        run: python notify.py --alert "The score sync failed. Open the Actions tab on GitHub and read the red step."
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          WEBHOOK_URL: ${{ secrets.WEBHOOK_URL }}
+          SITE_URL: ${{ vars.SITE_URL }}

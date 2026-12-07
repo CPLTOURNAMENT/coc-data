@@ -1,0 +1,32 @@
+name: Reset - delete all real clans (bots stay)
+# Manual only. Run it from the Actions tab: Run workflow, type DELETE ALL in the box.
+# Before that: Clan hub > Danger zone (admin) empties Firebase. A copy of the old files is saved in backup_reset_<time>/ and committed.
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: "Type DELETE ALL to delete every real clan (bot clans stay)"
+        required: true
+permissions:
+  contents: write
+concurrency:
+  group: tcpl-data
+  cancel-in-progress: false
+jobs:
+  reset:
+    if: ${{ github.event.inputs.confirm == 'DELETE ALL' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Show what will be deleted
+        run: python reset_clans.py
+      - name: Delete the clans (a backup folder is made first)
+        run: python reset_clans.py --yes
+      - run: |
+          git config user.name "tcpl-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || (git commit -m "Reset: all real clans deleted (bots stay)" && git pull --rebase -X theirs && git push)

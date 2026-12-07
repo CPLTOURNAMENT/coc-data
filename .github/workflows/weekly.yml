@@ -1,0 +1,53 @@
+name: Weekly digest
+on:
+  schedule:
+    - cron: "30 2 * * 1"        # Monday 08:00 India time
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency:
+  group: tcpl-data
+  cancel-in-progress: false
+jobs:
+  weekly:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Get the private scripts (bots, coc_sync, events, evtours) and compile them
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ vars.PRIVATE_REPO || 'CPLTOURNAMENT/coc-league' }}
+          token: ${{ secrets.PRIVATE_CODE_TOKEN }}
+          path: _priv
+          persist-credentials: false
+          sparse-checkout: |
+            bots.py
+            coc_sync.py
+            events.py
+            evtours.py
+          sparse-checkout-cone-mode: false
+      - name: Keep only the compiled scripts (the source is never left in this public repo or its logs)
+        run: |
+          cp _priv/bots.py _priv/coc_sync.py _priv/events.py _priv/evtours.py .
+          rm -rf _priv
+          python -m compileall -b -q bots.py coc_sync.py events.py evtours.py
+          rm -f bots.py coc_sync.py events.py evtours.py
+          ls *.pyc
+      - run: pip install google-auth requests || true
+      - name: Post the week in review
+        run: python notify.py --weekly
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          WEBHOOK_URL: ${{ secrets.WEBHOOK_URL }}
+          SITE_URL: ${{ vars.SITE_URL }}
+      - run: |
+          git config user.name "tcpl-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add notified.json
+          git diff --cached --quiet || (git commit -m "Weekly digest" && git pull --rebase -X theirs && git push)
