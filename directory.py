@@ -15,6 +15,8 @@ def rd(f, d):
 
 def main():
     B = bots.ensure_pool()
+    if hasattr(bots, "weekly"):
+        bots.weekly(B, save_it=False)          # weekly churn of the bot clans (1-3 members change per week, seeded: the same week always gives the same roster)
     bots.save(B)
     meta = (rd("clans.json", {}).get("clans")) or {}
     rows, seen = {}, set()
