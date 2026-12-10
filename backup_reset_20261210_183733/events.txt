@@ -1,0 +1,11 @@
+// World Cup and Knockout series clans. One line per clan:   wc #TAG     or     ko #TAG
+// World Cup = 30 vs 30, 64 clans. The first 8 clans listed are group A, the next 8 are group B ... (8 groups).
+// Knockout series = 32 clans. Seed 1 plays seed 32, seed 2 plays seed 31 ... (the order of the list).
+// ko-size 15      <- war size of the Knockout series (change it if you want 10, 20 ...)
+// A clan can play in only ONE tournament (a league clan from clans.txt is skipped here, and a World Cup clan is skipped for the Knockout).
+// Clans can also register on the website (Register page): they are added after an admin approves them.
+ko-size 15
+// More formats (one line per clan, same as above). Add the clans of each event:
+//   tri #TAG   (Triseries, 3 clans)   four #TAG (Four Squares, 4 clans)   duel #TAG (1 vs 1 challenge, 2 clans)
+//   s3 #TAG    (3 vs 3 series, 2 clans)   s5 #TAG (5 vs 5 series, 2 clans)
+// World Cup now takes 80 clans: 8 groups of 10.

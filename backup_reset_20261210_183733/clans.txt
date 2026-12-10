@@ -1,0 +1,4 @@
+// Add clans here. One line per clan: war size, then clan tag.  Example:  10 #ULC9JGVL
+// Each tournament needs exactly 8 clans. The clan name is read from the game. Lines starting with // are notes.
+// To add 5v5, 15v15 and so on, add 8 lines with 5, 15 ... in front.
+
