@@ -39,6 +39,15 @@ jobs:
           DISCORD_INCLUDE_EVENTS: ${{ vars.DISCORD_INCLUDE_EVENTS }}
           TEST_KIND: ${{ github.event.inputs.test }}
         run: |
+          if [ ! -f discord_alerts.py ]; then
+            echo "::error title=discord_alerts.py is missing::Upload discord_alerts.py to the main folder of this repository (next to sync.yml's python files)."; exit 1
+          fi
+          if [ -z "$DISCORD_TOURNAMENT_WEBHOOK_URL" ]; then
+            if [ -n "$TEST_KIND" ]; then
+              echo "::error title=Webhook secret is missing::Create the secret DISCORD_TOURNAMENT_WEBHOOK_URL in THIS repository: Settings > Secrets and variables > Actions > Secrets > New repository secret. The value is the Discord webhook URL (https://discord.com/api/webhooks/...)."; exit 1
+            fi
+            echo "::notice title=Discord alerts are off::The secret DISCORD_TOURNAMENT_WEBHOOK_URL is not set, so nothing was sent."; exit 0
+          fi
           if [ -n "$TEST_KIND" ]; then python discord_alerts.py --test "$TEST_KIND"; else python discord_alerts.py; fi
       - name: Remember what was posted (so nothing is posted twice)
         run: |
