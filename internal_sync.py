@@ -8,7 +8,7 @@ What it does
      (2 attacks per member, 23 h preparation, 24 h war - friendly and CWL wars are ignored). Wars are kept in internal.json
      because the API only shows the latest war.
   3. Scores every 5-player squad: stars + destruction of its members' attacks in that war.
-     Round k of the tournament = the k-th regular war that ENDED between the 11th 00:00 IST and the end of the month.
+     Round k = the k-th regular war whose PREPARATION starts on/after the 11th 00:00 IST (prep day, then war day next day) and that ends before the month ends.
   4. Builds the whole tournament (league table, playoffs, champion) and writes internal.json.
      Finished tournaments are frozen into internal_records.json ("Internal 5 Records"). Nothing here touches CPL / MSK Trophy points.
 
@@ -235,7 +235,7 @@ def main():
             for x in cw["clan"].get("members", []):
                 at = x.get("attacks") or []
                 p[x["tag"].upper()] = {"s": sum(int(q["stars"]) for q in at), "d": sum(float(q["destructionPercentage"]) for q in at), "n": len(at)}
-            c["wars"][str(ms(cw["startTime"]))] = {"start": ms(cw["startTime"]), "end": ms(cw["endTime"]), "state": cw["state"], "p": p}
+            c["wars"][str(ms(cw["startTime"]))] = {"prep": ms(cw["preparationStartTime"]), "start": ms(cw["startTime"]), "end": ms(cw["endTime"]), "state": cw["state"], "p": p}
         c["wars"] = dict(sorted(c["wars"].items())[-40:])
     tours = {}
     for w in ws:
@@ -243,7 +243,7 @@ def main():
         n = len(w["squads"])
         if w["id"] in rec["items"]:
             continue
-        wars = sorted([x for x in clans.get(w["tag"], {}).get("wars", {}).values() if x["start"] >= a and x["end"] <= b], key=lambda x: x["start"])
+        wars = sorted([x for x in clans.get(w["tag"], {}).get("wars", {}).values() if x.get("prep", x["start"] - 23 * H) >= a and x["end"] <= b], key=lambda x: x["start"])
         ended = [x for x in wars if x["state"] == "warEnded" or x["end"] < now]
         live = next((x for x in wars if x not in ended), None)
         t = build(n, [squad_scores(x, w["squads"]) for x in ended], now >= b)
