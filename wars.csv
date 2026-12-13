@@ -1,12 +1,4 @@
 WarID,Tournament,Stage,War start (UTC),Team A,Team B,Stars A,Stars B,Destruction A %,Destruction B %,State,Attacks per member
-5-01,5,league,2026-12-11T12:00:00.000Z,Night Raiders,Wicked Reapers,10,12,76.4,87.6,Final,2
-5-02,5,league,2026-12-11T12:00:00.000Z,Titan Knights,Brave Ninjas,3,6,31.4,52.6,Final,2
-5-03,5,league,2026-12-11T12:00:00.000Z,Steel Giants,Titan Giants,6,7,52.8,56.8,Final,2
-5-04,5,league,2026-12-11T12:00:00.000Z,Lunar Barbarians,Mystic Wolves,12,10,87.6,75.8,Final,2
-10-01,10,league,2026-12-11T12:00:00.000Z,Frost Sharks,Wild Dragons,18,14,68.6,55.6,Final,2
-10-02,10,league,2026-12-11T12:00:00.000Z,Venom Guardians,Golden Legion,9,17,36.4,64.3,Final,2
-10-03,10,league,2026-12-11T12:00:00.000Z,Ember Raiders,Silent Giants,16,25,61.9,90.1,Final,2
-10-04,10,league,2026-12-11T12:00:00.000Z,Iron Rebels,Silent Archers,21,29,78.2,99.4,Final,2
 15-01,15,league,2026-12-11T12:00:00.000Z,Wild Barbarians,Iron Sharks,27,31,66.33,77.13,Final,2
 15-02,15,league,2026-12-11T12:00:00.000Z,Royal Giants,Lunar Reapers,23,32,62.87,80.8,Final,2
 15-03,15,league,2026-12-11T12:00:00.000Z,Night Wolves,Blazing Wolves,33,12,80.27,38.73,Final,2
