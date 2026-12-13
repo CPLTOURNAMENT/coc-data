@@ -211,6 +211,25 @@ def load(p, d):
         return d
 
 
+def player_stats(squads, wars):
+    """one row per squad member over the counted wars: wars in the lineup (w), attacks used (a), stars (s), destruction sum (d), 3-star attacks (t3)"""
+    out = []
+    for i, sq in enumerate(squads):
+        for x in sq["m"]:
+            r = {"sq": i, "t": x["t"], "n": x["n"], "w": 0, "a": 0, "s": 0, "d": 0.0, "t3": 0}
+            for w in wars:
+                q = w["p"].get(x["t"])
+                if q is not None:
+                    r["w"] += 1
+                    r["a"] += q.get("n", 0)
+                    r["s"] += q.get("s", 0)
+                    r["d"] += q.get("d", 0)
+                    r["t3"] += q.get("t3", 0)
+            r["d"] = round(r["d"], 1)
+            out.append(r)
+    return out
+
+
 def squad_scores(w, squads):
     return {i: {"s": sum((w["p"].get(x["t"]) or {"s": 0})["s"] for x in sq["m"]), "d": sum((w["p"].get(x["t"]) or {"d": 0})["d"] for x in sq["m"])} for i, sq in enumerate(squads)}
 
@@ -234,7 +253,8 @@ def main():
             p = {}
             for x in cw["clan"].get("members", []):
                 at = x.get("attacks") or []
-                p[x["tag"].upper()] = {"s": sum(int(q["stars"]) for q in at), "d": sum(float(q["destructionPercentage"]) for q in at), "n": len(at)}
+                p[x["tag"].upper()] = {"s": sum(int(q["stars"]) for q in at), "d": sum(float(q["destructionPercentage"]) for q in at), "n": len(at),
+                                       "t3": sum(1 for q in at if int(q["stars"]) == 3)}
             c["wars"][str(ms(cw["startTime"]))] = {"prep": ms(cw["preparationStartTime"]), "start": ms(cw["startTime"]), "end": ms(cw["endTime"]), "state": cw["state"], "p": p}
         c["wars"] = dict(sorted(c["wars"].items())[-40:])
     tours = {}
@@ -250,7 +270,7 @@ def main():
         if now < a:
             t["status"] = "waiting"
         t.update({"id": w["id"], "clan": w["tag"], "clanName": w["name"], "y": w["y"], "m": w["m"], "start": a, "end": b, "squads": w["squads"],
-                  "wars": [{"start": x["start"], "end": x["end"]} for x in ended]})
+                  "wars": [{"start": x["start"], "end": x["end"]} for x in ended], "players": player_stats(w["squads"], ended)})
         if live:
             t["live"] = {"start": live["start"], "end": live["end"], "scores": squad_scores(live, w["squads"])}
         tours[w["id"]] = t
