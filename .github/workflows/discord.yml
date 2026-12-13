@@ -1,0 +1,48 @@
+name: Discord tournament alerts
+# Posts to the #tournament-updates Discord channel:
+#   - a new clan registered (CPL = new document in Firestore `entries`, Internal = `internalTours`)  -> checked every 15 minutes
+#   - 12:00 AM IST on the 2nd, 11th and 12th of the month (= 18:30 UTC on the 1st, 10th and 11th)   -> the date messages
+# Run it by hand with a test:  Actions > Discord tournament alerts > Run workflow > test = all
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+    - cron: "30 18 1,10,11 * *"
+  workflow_dispatch:
+    inputs:
+      test:
+        description: "Send sample messages: all, registration, internal, d2, d11 or d12 (leave empty for a normal run)"
+        required: false
+        default: ""
+permissions:
+  contents: write
+concurrency:
+  group: discord
+  cancel-in-progress: false
+env:
+  PYTHONDONTWRITEBYTECODE: "1"
+jobs:
+  alerts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install google-auth requests
+      - name: Send the alerts
+        env:
+          DISCORD_TOURNAMENT_WEBHOOK_URL: ${{ secrets.DISCORD_TOURNAMENT_WEBHOOK_URL }}
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          COC_API_TOKEN: ${{ secrets.COC_API_TOKEN }}
+          SITE_URL: ${{ vars.SITE_URL }}
+          DISCORD_INCLUDE_EVENTS: ${{ vars.DISCORD_INCLUDE_EVENTS }}
+          TEST_KIND: ${{ github.event.inputs.test }}
+        run: |
+          if [ -n "$TEST_KIND" ]; then python discord_alerts.py --test "$TEST_KIND"; else python discord_alerts.py; fi
+      - name: Remember what was posted (so nothing is posted twice)
+        run: |
+          git config user.name "tcpl-bot"
+          git config user.email "bot@users.noreply.github.com"
+          [ -e discord_state.json ] && git add discord_state.json; true
+          git diff --cached --quiet || (git commit -m "Update Discord alert state" && git pull --rebase --autostash -X theirs && git push)
