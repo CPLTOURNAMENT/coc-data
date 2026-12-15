@@ -3,7 +3,7 @@
   "section": "About MSK Tournaments",
   "items": [
    "MSK Tournaments runs Clash of Clans clan-war leagues and cups. A clan plays its own real wars in the game, and this site reads the results from the official Clash of Clans API. Nobody types a score by hand.",
-   "There are two competitions. CPL (Clash Premier League) has 8 leagues: CPL 5, 10, 15, 20, 25, 30, 40 and 50, where the number is the war size (for example CPL 15 = 15 vs 15). The MSK Trophy has 8 events: World Cup 30v30, Mini World Cup 15v15, Knockout 15 and 30, Triseries 15 and 30, Four Squares 15 and 30.",
+   "There are four parts. CPL (Clash Premier League) has 6 formats: CPL 15, 20, 25, 30, 40 and 50, where the number is the war size (for example CPL 15 = 15 vs 15). Each format is played in 6 regional leagues (US, Americas, South Asia, Asia-Pacific, Europe, MENA & Africa) with 8 clans in each league. The Academy has 5v5 and 10v10 friendly-war tournaments. Internal 5v5 is a tournament inside your own clan. The MSK Trophy has the World Cup 30v30, the Mini World Cup 15v15, the Knockout and the Foursquare.",
    "By taking part, a clan agrees to all of these rules. The admin can update the rules; the version on this page is the one that counts."
   ]
  },
@@ -65,11 +65,10 @@
  {
   "section": "War days and war time",
   "items": [
-   "All wars are started between 12:00 and 18:00 UTC. The site shows every time in YOUR OWN time zone, taken from your phone or computer. For example 12:00–18:00 UTC is 5:30 pm to 11:30 pm in India, and 12:00 noon to 6:00 pm in London (winter). The time zone name is written next to the time.",
+   "CPL wars are started between 12:00 and 18:00 UTC. The site shows every time in YOUR OWN time zone, taken from your phone or computer. For example 12:00–18:00 UTC is 5:30 pm to 11:30 pm in India, and 12:00 noon to 6:00 pm in London (winter). The time zone name is written next to the time.",
    "CPL wars are on every second day, the odd days from the 11th to the 27th of the month. A league has 28 fixtures in total, so 7 for each clan.",
-   "MSK Trophy events use the even days in two blocks of 10 days: the 12th to the 20th and the 22nd to the 30th.",
-   "Four Squares, Triseries and Knockout take one block (10 days). When one block is free, the clan can choose a second short event in the other block.",
-   "The World Cup 30v30 and the Mini World Cup 15v15 take the whole month. The World Cup takes 2 months: the first month is the qualification, the next month is the World Cup itself. When you choose the World Cup, the calendar books the second month for you.",
+   "Academy 5v5 is played every day from the 11th to the 20th, and Academy 10v10 every day from the 21st to the 30th. Academy wars are friendly wars (see the Academy section).",
+   "MSK Trophy: the qualification and the World Cup start on the 11th (see MSK Trophy), the Knockout is played from the 11th to the 19th and the Foursquare starts on the 21st. Every war must start inside the slot of its round.",
    "The next month opens for selection when a month is over, so you always see 3 months ahead."
   ]
  },
@@ -97,14 +96,34 @@
   ]
  },
  {
+  "section": "Academy (5v5 and 10v10)",
+  "items": [
+   "The Academy has two tournaments: 5v5 with 8 clans and 10v10 with 8 clans, every month.",
+   "5v5 is played from the 11th to the 20th and 10v10 from the 21st to the 30th, one war every day.",
+   "Only clans approved by the admin or a co-admin can play in the Academy.",
+   "Only FRIENDLY wars count. A friendly war is started between 00:00 and 03:00 UTC, the preparation ends between 03:00 and 06:00 UTC and the battle ends by 24:00 UTC. A regular war, or a friendly war outside these times, scores 0.",
+   "An Academy clan can join CPL, MSK Trophy or Internal 5v5 only with the approval of an admin."
+  ]
+ },
+ {
+  "section": "Internal 5v5",
+  "items": [
+   "Internal 5v5 is a tournament inside your own clan. It is private: a clan sees only its own tournament.",
+   "The clan's Leader or Co-Leader (the captain or vice captain on this site) chooses the members and builds the 5-player squads. 20, 25, 30, 40 or 50 players make 4, 5, 6, 8 or 10 squads.",
+   "10 squads: league (7 rounds), then the top 4 play the semi-finals and the final. 8 squads: every squad plays the other 7 squads once (7 league wars), then the semi-finals and the final.",
+   "6 squads (and 5 squads): double round-robin, then the top 2 play the final. 4 squads: triple round-robin, then the top 2 play the final.",
+   "Squads are picked one by one. The leader starts; if the leader is not the captain, the vice captain starts. Every squad captain picks one player in turn; a second player is picked only after every captain has picked the first player. A pick timer (1, 3, 5, 10, 15 or 30 minutes) is set by the captain or vice captain."
+  ]
+ },
+ {
   "section": "MSK Trophy events",
   "items": [
-   "World Cup 30v30: 80 clans. Qualification: 8 groups of 10 clans (9 rounds), the top 2 of each group go through. Next month: 2 groups of 8 (7 rounds), the top 4 go to the quarter-finals, then semi-finals and the final.",
-   "Mini World Cup 15v15: 16 clans in 4 groups of 4 (3 rounds). The top 2 of each group go to the quarter-finals, then semi-finals and the final.",
-   "Knockout 15v15 and 30v30: 32 clans, single elimination: round of 32, round of 16, quarter-finals, semi-finals, final. One loss and the clan is out.",
-   "Triseries 15v15 and 30v30: 3 clans, every clan plays the other two once (round robin).",
-   "Four Squares 15v15 and 30v30: 4 clans, every clan plays the other three once (round robin).",
-   "Event points and winners use the same scoring as the leagues (see above). The numbers of clans are the targets; an event starts when it is full or when the admin starts it."
+   "The MSK Trophy runs in a repeating 3-month cycle. Entry is by rank, there is no join button.",
+   "Qualification (11th of Mar, Jun, Sep, Dec): clans ranked 17 to 80 are selected for the World Cup qualification round (the Top 80 are locked on the 3rd). 30v30, 8 groups of 10 clans, 9 rounds. The top 2 clans of each group go to the World Cup. The 3rd and 4th clans of each group go to the Mini World Cup.",
+   "World Cup 30v30 and Mini World Cup 15v15 (11th of Apr, Jul, Oct, Jan): 16 clans each, 2 groups of 8 clans, 7 rounds. The top 4 of each group play the quarter-finals, then the semi-finals and the final.",
+   "Knockout (11th to 19th of May, Aug, Nov, Feb): the World Cup clans and the Mini World Cup clans, 32 clans in total, 30v30, single elimination. One loss and the clan is out.",
+   "Foursquare (21st to 27th of May, Aug, Nov, Feb): the 4 quarter-final winners of the Knockout play the Foursquare 30v30, the 4 quarter-final losers play the Foursquare 15v15. Every clan plays the other three once.",
+   "Event points and winners use the same scoring as the leagues (see above)."
   ]
  },
  {
