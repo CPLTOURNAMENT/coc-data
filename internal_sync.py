@@ -175,7 +175,7 @@ def api(path):
 
 
 def val(f):
-    for k in ("stringValue", "integerValue", "doubleValue", "booleanValue"):
+    for k in ("timestampValue", "stringValue", "integerValue", "doubleValue", "booleanValue"):
         if k in f:
             return int(f[k]) if k == "integerValue" else f[k]
     if "arrayValue" in f:
@@ -198,11 +198,57 @@ def watch():
     out = []
     for d in docs:
         f = {k: val(v) for k, v in d.get("fields", {}).items()}
-        sq = [{"n": str(s.get("n", "")), "m": [{"t": str(x.get("t", "")).upper(), "n": str(x.get("n", ""))} for x in (s.get("m") or [])]} for s in (f.get("squads") or [])]
-        if f.get("clanTag") and len(sq) in SIZES and all(len(s["m"]) == 5 for s in sq):
+        sq = [{"n": str(s.get("n", "")), "c": str(s.get("c", "")).upper(), "m": [{"t": str(x.get("t", "")).upper(), "n": str(x.get("n", ""))} for x in (s.get("m") or [])]} for s in (f.get("squads") or [])]
+        if f.get("clanTag") and len(sq) in SIZES and all(len(s["m"]) == 5 for s in sq) and len({x["t"] for s in sq for x in s["m"]}) == 5 * len(sq):
             out.append({"id": d["name"].rsplit("/", 1)[-1], "tag": str(f["clanTag"]).upper(), "name": str(f.get("clanName", "")),
                         "y": int(f.get("y", 0)), "m": int(f.get("m", 0)), "squads": sq})
     return out
+
+
+def subs():
+    """substitutes saved after the lock -> list, or None when Firestore cannot be read"""
+    m = re.search(r'projectId:\s*"([^"]+)"', open("config.js", encoding="utf-8").read())
+    url = f"https://firestore.googleapis.com/v1/projects/{m.group(1)}/databases/(default)/documents/internalSubs?pageSize=300"
+    out, token = [], ""
+    try:
+        while True:
+            r = json.load(urllib.request.urlopen(url + (f"&pageToken={token}" if token else ""), timeout=30))
+            out += [{k: val(v) for k, v in d.get("fields", {}).items()} for d in r.get("documents", [])]
+            token = r.get("nextPageToken")
+            if not token:
+                break
+    except Exception as e:
+        print("firestore subs", str(e)[:100])
+        return None
+    for s in out:
+        s["at"] = int(dt.datetime.fromisoformat(s["at"][:19] + "+00:00").timestamp() * 1000)
+    return sorted(out, key=lambda s: s["at"])
+
+
+def lineups(squads, changes, wars):
+    """-> (teams for each war, teams now). A change counts from the first war whose preparation starts after it;
+    only one change per team between two wars."""
+    steps, used, cur = [], set(), squads
+    for s in changes:
+        i = s.get("team")
+        gap = sum(1 for w in wars if w.get("prep", w["start"] - 23 * H) <= s["at"])
+        if not isinstance(i, int) or not 0 <= i < len(cur) or (i, gap) in used:
+            continue
+        out, new = str(s.get("out", "")).upper(), str(s.get("in", "")).upper()
+        if not new or any(x["t"] == new for q in cur for x in q["m"]) or not any(x["t"] == out for x in cur[i]["m"]):
+            continue
+        q = dict(cur[i])
+        q["m"] = [{"t": new, "n": str(s.get("inName", ""))} if x["t"] == out else x for x in q["m"]]
+        if q.get("c") == out:
+            q["c"] = new if s.get("cap") else ""
+        cur = cur[:i] + [q] + cur[i + 1:]
+        used.add((i, gap))
+        steps.append((s["at"], cur))
+    per = []
+    for w in wars:
+        prep = w.get("prep", w["start"] - 23 * H)
+        per.append(([squads] + [t for at, t in steps if at <= prep])[-1])
+    return per, cur
 
 
 def load(p, d):
@@ -212,23 +258,21 @@ def load(p, d):
         return d
 
 
-def player_stats(squads, wars):
-    """one row per squad member over the counted wars: wars in the lineup (w), attacks used (a), stars (s), destruction sum (d), 3-star attacks (t3)"""
-    out = []
-    for i, sq in enumerate(squads):
-        for x in sq["m"]:
-            r = {"sq": i, "t": x["t"], "n": x["n"], "w": 0, "a": 0, "s": 0, "d": 0.0, "t3": 0}
-            for w in wars:
+def player_stats(teams, wars):
+    """one row per player of each team; teams[i] = the teams that played wars[i]. Wars in the lineup (w), attacks used (a), stars (s), destruction sum (d), 3-star attacks (t3)"""
+    rows = {}
+    for squads, w in zip(teams, wars):
+        for i, sq in enumerate(squads):
+            for x in sq["m"]:
+                r = rows.setdefault((i, x["t"]), {"sq": i, "t": x["t"], "n": x["n"], "w": 0, "a": 0, "s": 0, "d": 0.0, "t3": 0})
                 q = w["p"].get(x["t"])
                 if q is not None:
                     r["w"] += 1
                     r["a"] += q.get("n", 0)
                     r["s"] += q.get("s", 0)
-                    r["d"] += q.get("d", 0)
+                    r["d"] = round(r["d"] + q.get("d", 0), 1)
                     r["t3"] += q.get("t3", 0)
-            r["d"] = round(r["d"], 1)
-            out.append(r)
-    return out
+    return list(rows.values())
 
 
 def squad_scores(w, squads):
@@ -237,8 +281,8 @@ def squad_scores(w, squads):
 
 def main():
     dry = "--dry" in sys.argv
-    ws = watch()
-    if ws is None:
+    ws, sb = watch(), subs()
+    if ws is None or sb is None:
         return                      # Firestore not reachable: keep the files as they are
     old, rec = load(OUT, {}), load(REC, {"items": {}})
     now = int(dt.datetime.now(dt.timezone.utc).timestamp() * 1000)
@@ -267,13 +311,15 @@ def main():
         wars = sorted([x for x in clans.get(w["tag"], {}).get("wars", {}).values() if x.get("prep", x["start"] - 23 * H) >= a and x["end"] <= b], key=lambda x: x["start"])
         ended = [x for x in wars if x["state"] == "warEnded" or x["end"] < now]
         live = next((x for x in wars if x not in ended), None)
-        t = build(n, [squad_scores(x, w["squads"]) for x in ended], now >= b)
+        order = ended + ([live] if live else [])
+        per, teams = lineups(w["squads"], [s for s in sb if s.get("tid") == w["id"]], order)
+        t = build(n, [squad_scores(x, per[k]) for k, x in enumerate(ended)], now >= b)
         if now < a:
             t["status"] = "waiting"
-        t.update({"id": w["id"], "clan": w["tag"], "clanName": w["name"], "y": w["y"], "m": w["m"], "start": a, "end": b, "squads": w["squads"],
-                  "wars": [{"start": x["start"], "end": x["end"]} for x in ended], "players": player_stats(w["squads"], ended)})
+        t.update({"id": w["id"], "clan": w["tag"], "clanName": w["name"], "y": w["y"], "m": w["m"], "start": a, "end": b, "squads": teams,
+                  "wars": [{"start": x["start"], "end": x["end"]} for x in ended], "players": player_stats(per[:len(ended)], ended)})
         if live:
-            t["live"] = {"start": live["start"], "end": live["end"], "scores": squad_scores(live, w["squads"])}
+            t["live"] = {"start": live["start"], "end": live["end"], "scores": squad_scores(live, per[-1])}
         tours[w["id"]] = t
         if t["status"] in ("done", "closed"):
             rec["items"][w["id"]] = {k: v for k, v in t.items() if k != "live"}
