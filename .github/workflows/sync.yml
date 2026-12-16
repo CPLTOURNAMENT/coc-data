@@ -34,13 +34,14 @@ jobs:
             coc_sync.py
             events.py
             evtours.py
+            ranking.py
           sparse-checkout-cone-mode: false
       - name: Keep only the compiled scripts (the source is never left in this public repo or its logs)
         run: |
-          cp _priv/bots.py _priv/coc_sync.py _priv/events.py _priv/evtours.py .
+          cp _priv/bots.py _priv/coc_sync.py _priv/events.py _priv/evtours.py _priv/ranking.py .
           rm -rf _priv
-          python -m compileall -b -q bots.py coc_sync.py events.py evtours.py
-          rm -f bots.py coc_sync.py events.py evtours.py
+          python -m compileall -b -q bots.py coc_sync.py events.py evtours.py ranking.py
+          rm -f bots.py coc_sync.py events.py evtours.py ranking.py
           ls *.pyc
       - name: Read the clan wars from the API
         run: python coc_sync.pyc
@@ -59,7 +60,9 @@ jobs:
         run: python follow.py || true
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-      - name: World Cup and Knockout series
+      - name: FIFA style clan ranking (decides CPL and the World Cup qualification)
+        run: python ranking.pyc || true
+      - name: CPL, World Cup, Mini World Cup, Knockout and Four-Square
         run: python events.pyc || true
         env:
           COC_API_TOKEN: ${{ secrets.COC_API_TOKEN }}
@@ -88,7 +91,7 @@ jobs:
           git config user.name "tcpl-bot"
           git config user.email "bot@users.noreply.github.com"
           git add data.json roster.json notified.json TCPL_backup.xlsx wars.csv scoreboard.csv players.csv TCPL_google_template.xlsx
-          for f in clans.json directory.json bots.json events.json eventwars.json predictions.json predstate.json subs.json fantasy_sent.json status.json history.json; do [ -e "$f" ] && git add "$f"; done; true
+          for f in clans.json directory.json bots.json events.json eventwars.json ranking.json rank_lock.json predictions.json predstate.json subs.json fantasy_sent.json status.json history.json; do [ -e "$f" ] && git add "$f"; done; true
           git diff --cached --quiet || (git commit -m "Update war scores" && git pull --rebase --autostash -X theirs && git push)
       - name: Tell the admins when the sync fails
         if: failure()
