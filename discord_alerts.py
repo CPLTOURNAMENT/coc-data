@@ -4,8 +4,8 @@
   1. New clan registers   -> a Discord embed: Clan Name, Tag, Format (e.g. 30v30) and the Clash of Clans badge as thumbnail.
                              CPL      = a new document in Firestore `entries` (an approved registration)
                              Internal = a new document in Firestore `internalTours`
-  2. Date alerts (India time, IST)  -> 2nd: Internal 5v5 registration open, 11th: tournaments started, 12th: next CPL registration open.
-  3. --test [all|registration|internal|d2|d11|d12]  -> sends sample embeds so you can check the text and the pictures.
+  2. Date alerts (UTC)  -> 11th 12:00: registration closed + tournaments started, 12th 12:00: CPL and Internal 5v5 registration open.
+  3. --test [all|registration|internal|d11|d12]  -> sends sample embeds so you can check the text and the pictures.
 
 Only PNG/JPG pictures are used (Discord does not draw SVG). Standard library only; `google-auth` is optional (lets the job read
 Firestore even when the rules are closed).
@@ -31,16 +31,13 @@ EVENTS = {9030: ("World Cup 30v30", "wc"), 9038: ("Mini World Cup 15v15", "wc15"
           9033: ("Knockout 15v15", "ko15"), 9035: ("Triseries 30v30", "tri30"), 9034: ("Triseries 15v15", "tri15"),
           9037: ("Four Squares 30v30", "four30"), 9036: ("Four Squares 15v15", "four15")}
 
-SCHEDULE = {   # IST day of month -> (title, exact text, colour, banner candidates, author icon candidates)
-    2: ("Internal 5v5 Registration is OPEN",
-        "Internal 5v5 Registration is now OPEN! Captains/Vice-Captains can form their 5-player squads before the 10th.",
-        BLUE, ["img/ui/internal.png", "img/logo/cpl.png"], ["img/ui/internal.png", "img/logo/cpl.png"]),
-    11: ("Tournaments have STARTED",
-         "CPL, MSK Trophy & Internal 5v5 Tournaments have officially STARTED! View live brackets on the website.",
+SCHEDULE = {   # UTC day of month (the message goes out at 12:00 UTC or later that day) -> (title, exact text, colour, banner candidates, author icon candidates)
+    11: ("Registration CLOSED - tournaments have STARTED",
+         "Registration is now CLOSED (11th, 12:00 UTC). CPL, MSK Trophy & Internal 5v5 Tournaments have officially STARTED! View live brackets on the website. Registration opens again on the 12th at 12:00 UTC.",
          GREEN, ["img/logo/trophy.png", "img/logo/cpl.png"], ["img/logo/cpl.png"]),
-    12: ("Next month's CPL Registration is OPEN",
-         "Next month's CPL Registration is now OPEN!",
-         GOLD, ["img/logo/cpl.png"], ["img/logo/cpl.png"]),
+    12: ("Registration is OPEN (CPL and Internal 5v5)",
+         "Registration for next month's CPL and Internal 5v5 is now OPEN! It stays open until the 11th at 12:00 UTC. (Academy: apply any time, an admin approves.)",
+         GOLD, ["img/logo/cpl.png"], ["img/ui/internal.png", "img/logo/cpl.png"]),
 }
 
 
@@ -354,15 +351,15 @@ def check_registrations(state, dry=False):
 
 
 def check_schedule(state, dry=False, today=None):
-    t = today or now_utc().astimezone(IST)
+    t = today or now_utc()                                   # UTC: the registration window changes at 12:00 UTC on the 11th (closes) and on the 12th (opens)
     day, key = t.day, t.strftime("%Y-%m-%d")
-    if day not in SCHEDULE:
+    if day not in SCHEDULE or t.hour < 12:
         return False
     done = state.setdefault("sched", {})
     if key in done:
         return False
     e = emb_schedule(day)
-    print(f"Schedule: {key} IST, posting the day-{day} message.")
+    print(f"Schedule: {key} UTC, posting the day-{day} message.")
     if dry:
         print(json.dumps(e, indent=1))
         return False
@@ -388,7 +385,7 @@ def send_test(kind):
         es.append(emb_cpl(sample, 30, name, badge, test=True))
     if kind in ("all", "internal"):
         es.append(emb_internal(sample, "5v5", 4, "Sample tournament", name, badge, test=True))
-    for d in (2, 11, 12):
+    for d in (11, 12):
         if kind in ("all", f"d{d}"):
             es.append(emb_schedule(d, test=True))
     if not es:

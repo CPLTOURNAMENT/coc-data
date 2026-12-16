@@ -3,12 +3,12 @@
 
 What it does
   1. Reads the public Firestore collection internalWatch (one small doc per clan per month:
-     {ck, clanTag, clanName, y, m, squads:[{n, m:[{t, n} x5]}]}), written by the Leader / Co-Leader in the 2nd-10th window.
+     {ck, clanTag, clanName, y, m, squads:[{n, m:[{t, n} x5]}]}), written by the Leader / Co-Leader in the registration window (12th 12:00 UTC -> 11th 12:00 UTC).
   2. For every registered clan it asks the Clash of Clans API for the clan's current war and keeps the REGULAR wars
      (2 attacks per member, 23 h preparation, 24 h war - friendly and CWL wars are ignored). Wars are kept in internal.json
      because the API only shows the latest war.
   3. Scores every 5-player squad: stars + destruction of its members' attacks in that war.
-     Round k = the k-th regular war whose PREPARATION starts on/after the 11th 00:00 IST (prep day, then war day next day) and that ends before the month ends.
+     Round k = the k-th regular war whose PREPARATION starts on/after the start (the 11th 12:00 UTC; prep day, then war day next day) and that ends before the next 11th 12:00 UTC.
   4. Builds the whole tournament (league table, playoffs, champion) and writes internal.json.
      Finished tournaments are frozen into internal_records.json ("Internal 5 Records"). Nothing here touches CPL / MSK Trophy points.
 
@@ -147,9 +147,10 @@ def build(n, scores, state_end):
 
 # ---------------------------------------------------------------- time helpers
 def window(y, m):
-    """(start, end) in epoch ms: the 11th 00:00 IST of month m  ..  the 1st 00:00 IST of the next month"""
-    s = dt.datetime(y, m, 11, tzinfo=IST)
-    e = dt.datetime(y + (m == 12), 1 if m == 12 else m + 1, 1, tzinfo=IST)
+    """(start, end) in epoch ms: the 11th 12:00 UTC of month m  ..  the 11th 12:00 UTC of the next month.
+    Registration is open the 12th 12:00 UTC -> the 11th 12:00 UTC; a registration made in that window belongs to the month that starts at its end."""
+    s = dt.datetime(y, m, 11, 12, tzinfo=dt.timezone.utc)
+    e = dt.datetime(y + (m == 12), 1 if m == 12 else m + 1, 11, 12, tzinfo=dt.timezone.utc)
     return int(s.timestamp() * 1000), int(e.timestamp() * 1000)
 
 
