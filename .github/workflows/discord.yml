@@ -1,16 +1,16 @@
 name: Discord tournament alerts
 # Posts to the #tournament-updates Discord channel:
 #   - a new clan registered (CPL = new document in Firestore `entries`, Internal = `internalTours`)  -> checked every 15 minutes
-#   - 12:00 AM IST on the 2nd, 11th and 12th of the month (= 18:30 UTC on the 1st, 10th and 11th)   -> the date messages
+#   - 12:00 UTC on the 11th (registration closed, tournaments started) and on the 12th (registration open)   -> the date messages
 # Run it by hand with a test:  Actions > Discord tournament alerts > Run workflow > test = all
 on:
   schedule:
     - cron: "*/15 * * * *"
-    - cron: "30 18 1,10,11 * *"
+    - cron: "5 12 11,12 * *"
   workflow_dispatch:
     inputs:
       test:
-        description: "Send sample messages: all, registration, internal, d2, d11 or d12 (leave empty for a normal run)"
+        description: "Send sample messages: all, registration, internal, d11 or d12 (leave empty for a normal run)"
         required: false
         default: ""
 permissions:
