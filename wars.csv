@@ -11,6 +11,10 @@ WarID,Tournament,Stage,War start (UTC),Team A,Team B,Stars A,Stars B,Destruction
 15-10,15,league,2026-12-15T12:00:00.000Z,Lunar Reapers,Dark Archers,35,25,80.53,64,Final,2
 15-11,15,league,2026-12-15T12:00:00.000Z,Iron Sharks,Brave Eagles,37,23,85.73,61.53,Final,2
 15-12,15,league,2026-12-15T12:00:00.000Z,Royal Giants,Night Wolves,28,35,67.67,80.67,Final,2
+15-13,15,league,2026-12-17T12:00:00.000Z,Wild Barbarians,Dark Archers,31,45,75.4,100,Final,2
+15-14,15,league,2026-12-17T12:00:00.000Z,Blazing Wolves,Brave Eagles,11,30,35.93,71.87,Final,2
+15-15,15,league,2026-12-17T12:00:00.000Z,Lunar Reapers,Night Wolves,27,30,66.33,70.87,Final,2
+15-16,15,league,2026-12-17T12:00:00.000Z,Iron Sharks,Royal Giants,30,25,72.73,61.8,Final,2
 20-01,20,league,2026-12-11T12:00:00.000Z,Crimson Eagles,Night Sharks,38,30,69.8,59.1,Final,2
 20-02,20,league,2026-12-11T12:00:00.000Z,Ember Phoenix,Ancient Wizards #BOT41F09F,41,32,73.5,59.85,Final,2
 20-03,20,league,2026-12-11T12:00:00.000Z,Ancient Wizards,Royal Sharks,37,58,66.1,97.8,Final,2
@@ -23,6 +27,10 @@ WarID,Tournament,Stage,War start (UTC),Team A,Team B,Stars A,Stars B,Destruction
 20-10,20,league,2026-12-15T12:00:00.000Z,Ancient Wizards #BOT41F09F,Blazing Raiders,41,36,73.8,64.7,Final,2
 20-11,20,league,2026-12-15T12:00:00.000Z,Night Sharks,Wicked Sharks,52,16,88.85,39.75,Final,2
 20-12,20,league,2026-12-15T12:00:00.000Z,Ember Phoenix,Ancient Wizards,48,30,83.95,57.4,Final,2
+20-13,20,league,2026-12-17T12:00:00.000Z,Crimson Eagles,Blazing Raiders,52,43,90.5,76.7,Final,2
+20-14,20,league,2026-12-17T12:00:00.000Z,Royal Sharks,Wicked Sharks,37,20,67.8,46.55,Final,2
+20-15,20,league,2026-12-17T12:00:00.000Z,Ancient Wizards #BOT41F09F,Ancient Wizards,39,54,68.05,93.45,Final,2
+20-16,20,league,2026-12-17T12:00:00.000Z,Night Sharks,Ember Phoenix,41,31,77.75,60.7,Final,2
 25-01,25,league,2026-12-11T12:00:00.000Z,Ancient Hunters,Venom Hunters,48,36,71.08,55.84,Final,2
 25-02,25,league,2026-12-11T12:00:00.000Z,Royal Giants,Wild Lions,53,44,77.2,69.32,Final,2
 25-03,25,league,2026-12-11T12:00:00.000Z,Ember Warriors,Solar Cobras,51,45,76.24,65.84,Final,2
@@ -35,6 +43,10 @@ WarID,Tournament,Stage,War start (UTC),Team A,Team B,Stars A,Stars B,Destruction
 25-10,25,league,2026-12-15T12:00:00.000Z,Wild Lions,Brave Cobras,64,21,89.2,37.6,Final,2
 25-11,25,league,2026-12-15T12:00:00.000Z,Venom Hunters,Ancient Lions,38,47,59.08,67.64,Final,2
 25-12,25,league,2026-12-15T12:00:00.000Z,Royal Giants,Ember Warriors,50,48,74.12,71.76,Final,2
+25-13,25,league,2026-12-17T12:00:00.000Z,Ancient Hunters,Brave Cobras,46,19,66.6,37.88,Final,2
+25-14,25,league,2026-12-17T12:00:00.000Z,Solar Cobras,Ancient Lions,43,62,65.08,87.36,Final,2
+25-15,25,league,2026-12-17T12:00:00.000Z,Wild Lions,Ember Warriors,52,48,74.32,71.68,Final,2
+25-16,25,league,2026-12-17T12:00:00.000Z,Venom Hunters,Royal Giants,43,41,64.16,62.96,Final,2
 30-01,30,league,2026-12-11T12:00:00.000Z,Ember Titans,Solar Rebels,40,69,51.97,82.4,Final,2
 30-02,30,league,2026-12-11T12:00:00.000Z,Crimson Warriors,Storm Ninjas,42,52,55.03,64.6,Final,2
 30-03,30,league,2026-12-11T12:00:00.000Z,Phantom Archers,Steel Sharks,61,66,76.5,76.97,Final,2
@@ -47,6 +59,10 @@ WarID,Tournament,Stage,War start (UTC),Team A,Team B,Stars A,Stars B,Destruction
 30-10,30,league,2026-12-15T12:00:00.000Z,Storm Ninjas,Lunar Reapers,60,68,72.3,84.43,Final,2
 30-11,30,league,2026-12-15T12:00:00.000Z,Solar Rebels,Night Sharks,44,66,57.87,78.97,Final,2
 30-12,30,league,2026-12-15T12:00:00.000Z,Crimson Warriors,Phantom Archers,72,59,83.1,72.33,Final,2
+30-13,30,league,2026-12-17T12:00:00.000Z,Ember Titans,Lunar Reapers,33,53,47.5,65.87,Final,2
+30-14,30,league,2026-12-17T12:00:00.000Z,Steel Sharks,Night Sharks,60,51,72.5,67.37,Final,2
+30-15,30,league,2026-12-17T12:00:00.000Z,Storm Ninjas,Phantom Archers,87,63,97.17,74.73,Final,2
+30-16,30,league,2026-12-17T12:00:00.000Z,Solar Rebels,Crimson Warriors,60,64,75.07,79.27,Final,2
 40-01,40,league,2026-12-11T12:00:00.000Z,Frost Ninjas,Titan Archers,61,30,59.2,37.7,Final,2
 40-02,40,league,2026-12-11T12:00:00.000Z,Golden Wizards,Grand Archers,85,91,76.92,83.28,Final,2
 40-03,40,league,2026-12-11T12:00:00.000Z,Ember Vikings,Shadow Knights,66,67,61.27,63.8,Final,2
@@ -59,6 +75,10 @@ WarID,Tournament,Stage,War start (UTC),Team A,Team B,Stars A,Stars B,Destruction
 40-10,40,league,2026-12-15T12:00:00.000Z,Grand Archers,Night Ninjas,62,81,61.27,73.4,Final,2
 40-11,40,league,2026-12-15T12:00:00.000Z,Titan Archers,Wicked Kings,28,66,33.77,60.9,Final,2
 40-12,40,league,2026-12-15T12:00:00.000Z,Golden Wizards,Ember Vikings,111,61,94.12,57.6,Final,2
+40-13,40,league,2026-12-17T12:00:00.000Z,Frost Ninjas,Night Ninjas,81,109,73.72,92.03,Final,2
+40-14,40,league,2026-12-17T12:00:00.000Z,Shadow Knights,Wicked Kings,77,88,70.4,78.25,Final,2
+40-15,40,league,2026-12-17T12:00:00.000Z,Grand Archers,Ember Vikings,67,79,62.23,72.47,Final,2
+40-16,40,league,2026-12-17T12:00:00.000Z,Titan Archers,Golden Wizards,30,109,35.15,94.55,Final,2
 50-01,50,league,2026-12-11T12:00:00.000Z,Crimson Phoenix,Brave Wizards,118,126,82.46,86.62,Final,2
 50-02,50,league,2026-12-11T12:00:00.000Z,Silent Raiders,Iron Reapers,118,85,82.88,63.68,Final,2
 50-03,50,league,2026-12-11T12:00:00.000Z,Shadow Kings,Lunar Warriors,69,118,54.8,83.32,Final,2
@@ -71,3 +91,7 @@ WarID,Tournament,Stage,War start (UTC),Team A,Team B,Stars A,Stars B,Destruction
 50-10,50,league,2026-12-15T12:00:00.000Z,Iron Reapers,Shadow Guardians,110,92,81,69.92,Final,2
 50-11,50,league,2026-12-15T12:00:00.000Z,Brave Wizards,Venom Rebels,94,49,72,44.92,Final,2
 50-12,50,league,2026-12-15T12:00:00.000Z,Silent Raiders,Shadow Kings,99,109,70.34,79.7,Final,2
+50-13,50,league,2026-12-17T12:00:00.000Z,Crimson Phoenix,Shadow Guardians,112,85,80.04,63.68,Final,2
+50-14,50,league,2026-12-17T12:00:00.000Z,Lunar Warriors,Venom Rebels,117,47,82.64,42.54,Final,2
+50-15,50,league,2026-12-17T12:00:00.000Z,Iron Reapers,Shadow Kings,101,108,72.7,78.3,Final,2
+50-16,50,league,2026-12-17T12:00:00.000Z,Brave Wizards,Silent Raiders,77,133,60.08,90.76,Final,2
