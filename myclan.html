@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MSK My clan · Clash of Clans clan wars</title>
+<meta name="description" content="Your clan on MSK Tournaments: clan hub, war room, war logs, war plan, capital raids, CWL bonus and member profiles.">
+<meta name="theme-color" content="#050E24">
+<link rel="icon" href="img/favicon.png">
+<script>/* My clan page: anything that is not a My clan page goes back to index.html */(function(){var R=/^#(?:myclan|clanhub|speedrun|register|cwlbonus|raids|activity|warroom|warlog|warplan|alliance|heroplanner|account|chat|vote|ranks|members|warpredict|warstrategy|cwlplan|cwllogs|cwlroom|cwlpredict|cwlstrategy|profile(?:-\w+)?)$/,h=location.hash;if(!h||h==="#")history.replaceState(null,"",location.pathname+location.search+"#myclan");else if(!R.test(h)){location.replace("index.html"+h);return}addEventListener("hashchange",function(){if(!R.test(location.hash))location.replace("index.html"+location.hash)})})();</script>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="canonical" href="https://YOUR-SITE.onrender.com/myclan.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="MSK Tournaments">
+<meta property="og:title" content="MSK My clan · Clash of Clans clan wars">
+<meta property="og:description" content="Clan hub, war room, war logs and war plan of your clan.">
+<meta property="og:url" content="https://YOUR-SITE.onrender.com/myclan.html">
+<meta property="og:image" content="https://YOUR-SITE.onrender.com/img/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://YOUR-SITE.onrender.com/img/og.jpg">
+<script>try{if(!localStorage.getItem("tcpl_skin2")){var o=JSON.parse(localStorage.getItem("tcpl_skin")||"null");if(!o||o==="coc"||o==="royal")localStorage.setItem("tcpl_skin",JSON.stringify("kingdom"));localStorage.setItem("tcpl_skin2","1")}}catch(e){}try{var d=document.documentElement,s=JSON.parse(localStorage.getItem("tcpl_skin")||"null"),m=JSON.parse(localStorage.getItem("tcpl_mode")||"null");if(!s)s="kingdom";if(s!=="royal")d.dataset.skin=s;d.dataset.theme=m==="light"?"light":m==="auto"&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+<style>[hidden]{display:none!important}</style>
+<link rel="stylesheet" href="worldcup.css"><link rel="stylesheet" href="page-myclan.css">
+<script>addEventListener("error",function(e){var i=e.target;if(i&&i.tagName==="IMG"&&/img\/ui\/badge[0-7]\.jpg$/.test(i.src)){i.src=i.src.replace(/\.jpg$/,".svg")}},true)</script>
+<style id="pro-skin">
+/* pro-skin.css: loaded last. Delete its <link> to go back. */
+@import url("https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;700;800&family=Manrope:wght@400;500;600;700&display=swap");
+:root:root{--font-head:"Saira Condensed","Arial Narrow",sans-serif;--font-body:"Manrope",system-ui,sans-serif;--font-display:"Saira Condensed",sans-serif;--r-sm:8px;--r:10px;--r-lg:14px}
+:root:root[data-skin="kingdom"]:not([data-theme="light"]),:root:root:not([data-skin]):not([data-theme="light"]){
+--bg:#0A0F1F;--surface:#121A30;--surface2:#1A2440;--surface3:#232F52;--line:#26335A;--edge:#3A4B7E;--fg:#F3F5FB;--muted:#A9B4D0;--faint:#7C88A8;
+--accent:#F5B82E;--accent-hi:#FFD166;--accent-fg:#161002;--accent-soft:#2A2A3A;--link:#8FB4FF;--gold:#F5B82E;--head:#0A0F1F;--panel:#121A30;--shadow:0 8px 24px -12px rgba(0,0,0,.6);--glow:0 0 0 1px rgba(245,184,46,.45)}
+body{font-family:var(--font-body)}
+h1,h2,h3{font-family:var(--font-head);letter-spacing:.01em;line-height:1.1}
+
+/* header */
+header.top,header.wc-top{background:color-mix(in srgb,var(--bg) 92%,transparent)!important;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)!important}
+header.top::before{animation:none!important;height:1px!important;opacity:.5!important}
+header.top .bar{background:none!important;min-height:58px}
+header.top .iconbtn,.wc-top .wc-ico{border-radius:10px;border:1px solid var(--line);background:var(--surface);box-shadow:none}
+.wc-brand-t b{font-family:var(--font-head);font-size:20px;letter-spacing:.02em}
+
+/* top tabs: underline, not pills */
+header.top>nav#nav a,header.top>nav.subnav a{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;color:var(--muted);font-size:16px;text-transform:none!important;letter-spacing:.02em}
+header.top>nav a[aria-current="page"]{color:var(--fg)!important;box-shadow:inset 0 -3px var(--accent)!important}
+
+/* banner */
+.topbanner{background:var(--bg)!important;border-bottom:1px solid var(--line)}
+.topbanner>img{animation:none!important;filter:none!important}
+
+/* side bar */
+#drawer{background:var(--bg)!important;border-right:1px solid var(--line)!important;width:min(84vw,310px)}
+#drawer .dr-head{border-bottom:1px solid var(--line);background:var(--surface)}
+#drawer .dr-head b{font-family:var(--font-head);font-size:21px}
+#drawer .dr-list{padding:10px}
+#drawer .dr-list>a,#drawer .dr-list>button{border:0!important;border-radius:10px!important;box-shadow:none!important;min-height:46px;margin:2px 0;font:600 15px var(--font-body);text-transform:none;letter-spacing:0}
+#drawer .dr-list>a:hover,#drawer .dr-list>button:hover,#drawer .dr-list [aria-current]{background:var(--surface2)!important}
+#drawer .dr-list [aria-current]{box-shadow:inset 3px 0 var(--accent)!important}
+#drawer .dr-sub{margin-left:22px;border-left:1px solid var(--line)}
+
+/* bottom bar: floating dock with active pill */
+@media (max-width:1023px){
+html body #bnav{left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));height:62px;padding:0 4px;border:1px solid var(--line);border-radius:18px;background:color-mix(in srgb,var(--surface) 94%,transparent);backdrop-filter:blur(16px);box-shadow:0 12px 32px -8px rgba(0,0,0,.6)}
+html body #bnav a.on::after{display:none}
+html body #bnav a svg{box-sizing:content-box;padding:3px 9px;border-radius:99px;width:20px!important;height:20px!important}
+html body #bnav a.on svg{background:var(--accent);color:var(--accent-fg);transform:none}
+}
+
+/* buttons */
+button,.btn{font-family:var(--font-body)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* round 2: phone polish */
+@media (max-width:1023px){
+header.top .bar .brand{display:none}
+header.top{background:var(--bg)!important}
+html body .newsbar{left:8px;right:8px;bottom:calc(76px + env(safe-area-inset-bottom,0px));border:1px solid var(--line);border-radius:12px}
+body{padding-bottom:calc(126px + env(safe-area-inset-bottom,0px))!important}
+}
+/* line icons instead of emoji */
+#sbtn,#skinbtn,.iconbtn[aria-label="Settings"]{font-size:0!important}
+#sbtn::before,#skinbtn::before,.iconbtn[aria-label="Settings"]::before{content:"";display:block;width:20px;height:20px;margin:auto;background:var(--fg);-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
+#sbtn{--i:url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>')}
+#skinbtn{--i:url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="black"/></svg>')}
+.iconbtn[aria-label="Settings"]{--i:url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>')}
+/* home cards */
+html body .tc,html body .warad{background:var(--surface)!important;border:1px solid var(--line)!important;border-radius:14px;margin:0 0 12px!important;box-shadow:none}
+html body .warad{border-left:4px solid var(--accent)!important}
+html body .warad::after{display:none}
+.warad .wa-tag{display:none}
+.tc .k{text-transform:none!important;letter-spacing:0!important;color:var(--accent);font-weight:700}
+
+/* round 3 */
+:root:root h1,:root:root h2,:root:root h3{font-family:var(--font-head)!important;text-transform:none!important}
+h1{font-size:34px!important;margin-bottom:4px!important}h2{font-size:22px!important;margin:16px 0 10px!important}
+@media (max-width:1023px){
+.topbanner{display:none!important}
+html body header.top .bar .brand{display:flex!important;align-items:center;gap:8px;text-decoration:none;color:var(--fg)}
+header.top .bar .brand::after{content:"MSK";font:800 24px var(--font-head);letter-spacing:.04em}
+header.top .bar .tzc{display:none!important}
+html body #newsbar{left:8px;right:8px;bottom:calc(76px + env(safe-area-inset-bottom,0px));border:1px solid var(--line);border-radius:12px;background:var(--surface);padding-bottom:0}
+#newsbar .nb-tag{background:var(--accent);color:var(--accent-fg)}
+}
+/* segmented tabs */
+div:has(>[data-tab]){display:flex!important;flex-wrap:nowrap!important;gap:4px!important;overflow-x:auto;padding:4px;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+[data-tab]{flex:1 0 auto;border:0!important;box-shadow:none!important;border-radius:9px!important;min-height:38px;padding:0 12px!important;text-transform:none!important;font:700 14px var(--font-body)!important;white-space:nowrap}
+/* town hall picker */
+.bl-ths{display:grid!important;grid-template-columns:repeat(4,1fr)!important;gap:8px!important}
+.bl-ths .bl-th{min-height:72px;padding:8px 0!important;margin:0!important;border:1px solid var(--line)!important;border-radius:12px;box-shadow:none;display:grid;place-content:center;text-align:center}
+.bl-ths .bl-th b{font:800 32px/1 var(--font-head);color:var(--accent)}
+.bl-ths .bl-th b::before{content:"TH";display:block;font:600 11px var(--font-body);color:var(--muted)}
+.bl-ths .bl-th span{display:none}
+
+/* round 4 */
+#newsbar{position:fixed;left:0;right:0;bottom:0;z-index:25;display:flex;align-items:center;height:36px;overflow:hidden;background:var(--surface,#121A30);color:#F3F5FB}
+#newsbar .nb-tag{display:flex;align-items:center;height:100%;padding:0 12px;background:#F5B82E;color:#161002;font-weight:800}
+#newsbar .nb-run{flex:1;min-width:0;overflow:hidden}#newsbar .nb-in{display:inline-flex;white-space:nowrap;animation:lbx 30s linear infinite}
+#newsbar a{color:#F3F5FB;text-decoration:none;padding:0 24px;font-size:14px}
+@keyframes lbx{to{transform:translateX(-50%)}}
+.topbanner{display:block!important}.topbanner>img{display:block;width:100%;height:auto}
+</style>
+</head>
+<body>
+<a class="wc-skip" href="#main">Skip to the content</a>
+
+<!-- ============ header ============ -->
+<header class="wc-top">
+  <button type="button" class="wc-ico wc-menu" id="wc-menu" aria-label="Open the menu" aria-controls="wc-side" aria-expanded="false">
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+  <a class="wc-brand" href="myclan.html" aria-label="MSK My clan, home">
+    <img src="img/brand/msk-emblem.svg" alt="" width="40" height="40">
+    <span class="wc-brand-t"><small>MSK</small><b>My clan</b></span>
+  </a>
+  <nav class="wc-nav" id="mc-nav" aria-label="My clan sections"></nav>
+  <div class="wc-top-r">
+    <a class="wc-back" href="index.html">← MSK Tournaments</a>
+  </div>
+</header>
+
+<!-- ============ scores and fixtures strip ============ -->
+<section class="wc-strip-wrap" id="wc-strip-wrap" aria-label="Scores and fixtures" hidden>
+  <button type="button" class="wc-arrow l" id="wc-sl" aria-label="Scroll left">‹</button>
+  <div class="wc-strip" id="wc-strip" tabindex="0"></div>
+  <button type="button" class="wc-arrow r" id="wc-sr" aria-label="Scroll right">›</button>
+</section>
+
+<div class="wc-shell">
+  <!-- ============ sidebar ============ -->
+  <aside class="wc-side" id="wc-side" aria-label="World Cup menu">
+    <div class="wc-side-h"><span>👥 My clan</span><button type="button" class="wc-ico wc-close" id="wc-side-x" aria-label="Close the menu">✕</button></div>
+    <nav class="wc-side-nav" id="wc-side-nav"></nav>
+    <div class="wc-side-box">
+      <a class="wc-btn" href="#register">Register your clan</a>
+      <a class="wc-btn ghost" href="index.html#rules">Rules</a>
+    </div>
+    <div class="wc-side-box">
+      <div class="wc-side-k">Theme</div>
+      <select id="wc-skin" aria-label="Colour theme"></select>
+      <div class="wc-seg" role="group" aria-label="Light or dark">
+        <button type="button" data-mode="auto">Auto</button><button type="button" data-mode="light">Light</button><button type="button" data-mode="dark">Dark</button>
+      </div>
+    </div>
+    <div class="wc-side-box" id="wc-social"></div>
+  </aside>
+  <div class="wc-scrim" id="wc-scrim" hidden></div>
+
+  <!-- ============ content (built by page-myclan.js) ============ -->
+  <main class="wc-main wc-my" id="main" tabindex="-1">
+    <nav class="wc-tabs-bar" id="mc-tabs" aria-label="My clan pages"></nav>
+    <div id="app"><div class="wc-loading">Loading…</div></div>
+    <div id="toast" hidden role="status"></div>
+    <input type="file" id="file" accept=".xlsx,.xls" hidden>
+  </main>
+</div>
+
+<!-- ============ footer ============ -->
+<footer class="wc-foot">
+  <div class="wc-foot-in">
+    <div class="wc-foot-c">
+      <div class="wc-foot-brand"><img src="img/brand/msk-emblem.svg" alt="" width="44" height="44"><b>MSK Tournaments</b></div>
+      <p>Real Clash of Clans clan wars, scored from the official game data. Tables, fixtures and results of the World Cup, the league and the knockout series.</p>
+    </div>
+    <div class="wc-foot-c"><h3>My clan</h3><a href="#myclan">Overview</a><a href="#clanhub">Clan hub</a><a href="#warroom">War room</a><a href="#warlog">War logs</a><a href="#warplan">War plan</a></div>
+    <div class="wc-foot-c"><h3>MSK Tournaments</h3><a href="index.html">Home</a><a href="index.html#trophy">MSK Trophy</a><a href="index.html#champions">Champions</a><a href="index.html#fantasy">Fantasy</a></div>
+    <div class="wc-foot-c"><h3>Join in</h3><a href="index.html#register">Register your clan</a><a href="index.html#rules">Rules</a><a href="index.html#chat">Chat</a><span id="wc-foot-social"></span></div>
+  </div>
+  <div class="wc-foot-b">
+    <span>© MSK Tournaments</span>
+    <span>This content is not affiliated with, endorsed, sponsored, or specifically approved by Supercell and Supercell is not responsible for it. For more information see Supercell's Fan Content Policy: www.supercell.com/fan-content-policy. Not affiliated with FIFA.</span>
+  </div>
+</footer>
+
+<!-- ============ notification bell on the side ============ -->
+<button type="button" class="wc-bell" id="wc-bell" aria-label="Notifications" aria-haspopup="dialog" aria-controls="wc-panel" aria-expanded="false">
+  <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+  <span class="wc-badge" id="wc-badge" hidden>0</span>
+</button>
+<div class="wc-scrim" id="wc-pscrim" hidden></div>
+<aside class="wc-panel" id="wc-panel" role="dialog" aria-label="Notifications" aria-modal="false" hidden>
+  <div class="wc-panel-h"><b>Notifications</b><button type="button" class="wc-ico" id="wc-panel-x" aria-label="Close notifications">✕</button></div>
+  <div class="wc-tabs" role="tablist"><button type="button" role="tab" id="wc-t-up" aria-selected="true" data-p="updates">Updates</button><button type="button" role="tab" id="wc-t-al" aria-selected="false" data-p="alerts">Phone alerts</button></div>
+  <div class="wc-panel-b" id="wc-panel-b"></div>
+</aside>
+<div class="wc-toast" id="wc-toast" role="status" aria-live="polite" hidden></div>
+
+<script src="config.js"></script>
+<script src="extra.js"></script>
+<script src="pro.js"></script>
+<script src="social.js"></script>
+<script src="inbox.js"></script>
+<script src="gl3d.js"></script>
+<script src="pro-ui.js"></script>
+<script src="fantasy.js"></script>
+<script src="clanguard.js"></script>
+<script src="events.js"></script>
+<script src="trophy.js"></script>
+<script src="test.js"></script>
+<script src="office.js"></script>
+<script src="clanhub.js"></script>
+<script src="scout.js"></script>
+<script src="bnav.js"></script>
+<script src="topchrome.js"></script>
+<script src="notify.js"></script>
+<script src="modules.js"></script>
+<script src="recruit.js"></script>
+<script src="internal.js"></script>
+<script src="tournaments.js"></script>
+<script src="regions.js"></script>
+<script src="cpl.js"></script>
+<script src="pagetest.js"></script>
+<script src="badge.js"></script>
+<script src="clock.js"></script>
+<script src="tracker.js"></script>
+<script src="hof.js"></script>
+<script src="warad.js"></script>
+<script src="tpages.js"></script>
+<script src="heroplanner.js"></script>
+<script src="alliance.js"></script>
+<script src="warplan.js"></script>
+<script src="warlog.js"></script>
+<script>(window.X=window.X||{}).views=X.views||{};X.views.warhub=()=>{setTimeout(()=>{location.href="wars.html"},0);return `<div class="page-title"><h1>War report</h1><p><a href="wars.html">Open the war report</a></p></div>`};</script>
+<script src="hq.js"></script>
+<script src="discord-admin.js"></script>
+<script src="wrapped.js"></script>
+<script src="mcnav.js"></script>
+<script src="page-myclan.js"></script>
+<script src="worldcup.js"></script>
+<script src="pro-fx.js" defer></script>
+<script src="pro-extra.js" defer></script>
+<script src="livebar.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,498 @@
+rules_version = '2';
+// Paste this in Firebase console > Firestore Database > Rules > Publish.
+// Change the id list in owner() to YOUR Firebase user id(s) (Authentication > Users > User UID). Owners are the unlimited admins.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function owner() { return signedIn() && request.auth.uid in ['NhBCwVmZouSMXScm85q5KWik7xn2']; }
+    function hasUser() { return signedIn() && exists(/databases/$(database)/documents/users/$(request.auth.uid)); }
+    function me() { return get(/databases/$(database)/documents/users/$(request.auth.uid)).data; }
+    function isAdmin() { return owner() || (hasUser() && me().role == 'admin'); }
+    function isCo() { return hasUser() && me().role == 'coadmin'; }
+    function isStaff() { return isAdmin() || isCo(); }
+    function banned() { return hasUser() && me().get('banned', false) == true; }
+    // the registered clan (tag without #) this person belongs to: the captain / vice captain, or a member the leaders approved (chatOk)
+    function myCt() { return !hasUser() ? '' : (me().role in ['captain', 'vice'] ? me().get('clan', '').replace('#', '') : (me().get('chatOk', false) == true ? me().get('chatClan', '').replace('#', '') : '')); }
+    function isLead() { return hasUser() && me().role in ['captain', 'vice']; }
+
+    match /users/{uid} {
+      allow read: if signedIn() && (request.auth.uid == uid || isStaff());
+      // a captain reads the players of the own clan and the players asking to become its vice captain
+      allow read: if hasUser() && me().role == 'captain' && (resource.data.wantClan == me().clan || resource.data.clan == me().clan);
+      // a captain or vice captain reads the players who asked to chat as members of the own clan
+      allow read: if isLead() && resource.data.get('chatClan', '') != '' && resource.data.get('chatClan', '') == me().clan;
+      allow create: if signedIn() && request.auth.uid == uid && request.resource.data.role == 'member'
+        && request.resource.data.clan == '' && request.resource.data.banned == false;
+      // own name and photo, and a request to become vice captain of a clan
+      allow update: if signedIn() && request.auth.uid == uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name', 'photo', 'wantClan', 'wantPt', 'avatar'])
+        && request.resource.data.get('avatar', '') is string && request.resource.data.get('avatar', '').size() <= 6;
+      // chat: a player asks to chat as a member of a clan (own player tag + clan tag). Not possible after the approval, so the approved tag cannot be swapped.
+      allow update: if signedIn() && !banned() && request.auth.uid == uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['chatTag', 'chatClan', 'chatReq'])
+        && resource.data.get('chatOk', false) == false
+        && request.resource.data.chatTag is string && request.resource.data.chatTag.size() <= 14
+        && request.resource.data.chatClan is string && request.resource.data.chatClan.size() <= 14
+        && request.resource.data.chatReq is bool
+        && (request.resource.data.chatReq == false || exists(/databases/$(database)/documents/clans/$(request.resource.data.chatClan.replace('#', ''))));
+      // chat: the captain or a vice captain of that clan approves, rejects or removes the player (and writes the in-game name)
+      allow update: if isLead() && uid != request.auth.uid && resource.data.get('chatClan', '') != '' && resource.data.get('chatClan', '') == me().clan
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['chatOk', 'chatReq', 'chatName', 'chatTag', 'chatClan'])
+        && request.resource.data.get('chatClan', '') in [me().clan, '']
+        && (!('chatName' in request.resource.data) || (request.resource.data.chatName is string && request.resource.data.chatName.size() <= 30));
+      // registering a clan: the first person of a clan becomes its captain. The clan page is created in the same write.
+      allow update: if signedIn() && !banned() && request.auth.uid == uid
+        && resource.data.role == 'member' && resource.data.get('clan', '') == ''
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['role', 'clan', 'playerTag', 'ign'])
+        && request.resource.data.get('ign', '') is string && request.resource.data.get('ign', '').size() <= 30
+        && request.resource.data.role == 'captain' && request.resource.data.clan is string && request.resource.data.clan.size() > 2
+        && !exists(/databases/$(database)/documents/clans/$(request.resource.data.clan.replace('#', '')))
+        && existsAfter(/databases/$(database)/documents/clans/$(request.resource.data.clan.replace('#', '')))
+        && getAfter(/databases/$(database)/documents/clans/$(request.resource.data.clan.replace('#', ''))).data.captain.uid == uid;
+      // a player accepts the vice captain appointment: the player tag must be on the clan's appointed list
+      allow update: if signedIn() && !banned() && request.auth.uid == uid
+        && resource.data.role == 'member' && resource.data.get('clan', '') == ''
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['role', 'clan', 'playerTag', 'wantClan', 'wantPt', 'ign'])
+        && request.resource.data.get('ign', '') is string && request.resource.data.get('ign', '').size() <= 30
+        && request.resource.data.role == 'vice' && request.resource.data.clan is string
+        && request.resource.data.playerTag in get(/databases/$(database)/documents/clans/$(request.resource.data.clan.replace('#', ''))).data.get('vicePts', [])
+        && uid in getAfter(/databases/$(database)/documents/clans/$(request.resource.data.clan.replace('#', ''))).data.viceUids;
+      // the captain approves or rejects a vice captain request
+      allow update: if hasUser() && me().role == 'captain' && uid != request.auth.uid && resource.data.wantClan == me().clan
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['role', 'clan', 'playerTag', 'wantClan', 'wantPt'])
+        && request.resource.data.role in [resource.data.role, 'vice']
+        && request.resource.data.get('clan', '') in [resource.data.get('clan', ''), me().clan];
+      // the captain removes a vice captain, or hands the captaincy to one (the captain becomes vice captain in the same write)
+      allow update: if hasUser() && me().role == 'captain' && uid != request.auth.uid
+        && resource.data.get('clan', '') == me().clan && resource.data.role == 'vice'
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['role', 'clan'])
+        && ((request.resource.data.role == 'member' && request.resource.data.clan == '')
+         || (request.resource.data.role == 'captain' && getAfter(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'vice'));
+      // the old captain becomes vice captain, only when the clan page names another captain who is the captain after the write
+      allow update: if signedIn() && request.auth.uid == uid && resource.data.role == 'captain'
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['role']) && request.resource.data.role == 'vice'
+        && getAfter(/databases/$(database)/documents/clans/$(resource.data.clan.replace('#', ''))).data.captain.uid != uid
+        && getAfter(/databases/$(database)/documents/users/$(getAfter(/databases/$(database)/documents/clans/$(resource.data.clan.replace('#', ''))).data.captain.uid)).data.role == 'captain';
+      allow update: if isAdmin();
+      allow update: if isCo() && resource.data.role in ['member', 'vice', 'captain']
+        && request.resource.data.role in ['member', 'vice', 'captain']
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['role', 'clan', 'banned']);
+    }
+
+    // clan pages: everybody reads. The captain (created together with the user's role, see above) edits the vice captains and the 3-month plan.
+    match /clans/{k} {
+      allow read: if true;
+      allow create: if signedIn() && !banned() && k.matches('[0289PYLQGRJCUV]{3,12}')
+        && request.resource.data.captain.uid == request.auth.uid && request.resource.data.declared == true
+        && request.resource.data.tag == '#' + k
+        && request.resource.data.name is string && request.resource.data.name.size() <= 30
+        && request.resource.data.viceUids.size() == 0
+        && request.resource.data.vcode is string && request.resource.data.vcode.size() >= 6 && request.resource.data.vcode.size() <= 16
+        && getAfter(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'captain';
+      allow update: if signedIn() && !banned() && resource.data.captain.uid == request.auth.uid
+        && request.resource.data.tag == resource.data.tag && request.resource.data.viceUids.size() <= 2
+        && request.resource.data.get('vicePts', []).size() <= 2
+        && (!('vcode' in resource.data) || request.resource.data.vcode == resource.data.vcode);   // the verification code can be added once, never changed
+      allow update: if signedIn() && !banned() && request.auth.uid in resource.data.viceUids
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['plan', 'join', 'priv']);
+      // a player accepts the vice captain appointment of the captain (the clan page names the player tag; the user write is in the same batch)
+      allow update: if signedIn() && !banned()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['vices', 'viceUids'])
+        && request.resource.data.viceUids.size() <= 2 && request.resource.data.viceUids.size() == resource.data.viceUids.size() + 1
+        && request.resource.data.vices.size() == resource.data.vices.size()
+        && request.auth.uid in request.resource.data.viceUids && !(request.auth.uid in resource.data.viceUids)
+        && getAfter(/databases/$(database)/documents/users/$(request.auth.uid)).data.playerTag in resource.data.get('vicePts', []);
+      allow update: if isStaff();
+      allow delete: if isAdmin();
+    }
+
+    // applications: a member asks to become captain / vice captain of a clan, or a captain / vice captain asks to join a tournament
+    match /applications/{id} {
+      allow read: if signedIn() && (resource.data.uid == request.auth.uid || isStaff());
+      allow create: if signedIn() && !banned() && request.resource.data.uid == request.auth.uid && request.resource.data.status == 'pending'
+        && ((request.resource.data.type == 'role' && request.resource.data.role in ['captain', 'vice'])
+         || (request.resource.data.type == 'register' && request.resource.data.role in ['captain', 'vice'] && request.resource.data.size is int)
+         || (request.resource.data.type == 'tournament' && isLead() && request.resource.data.clanTag == me().clan));
+      allow update: if isStaff();
+      allow delete: if isStaff() || (signedIn() && resource.data.uid == request.auth.uid && resource.data.status == 'pending');
+    }
+
+    // approved clans: the sync reads this list. The document id is the clan tag without #, so a clan can be added only once.
+    match /entries/{tag} {
+      allow read: if true;
+      allow create: if isStaff() || (signedIn() && !banned() && isLead() && me().get('clan', '') != ''
+        && tag == me().clan.replace('#', '')
+        && request.resource.data.keys().hasOnly(['tag','size','by','at','country','region'])
+        && request.resource.data.tag == me().clan && request.resource.data.size in [15,20,25,30,40,50] && inWindow()   // leagues: only inside the registration window. The Academy (5, 10) is created by an admin / co-admin after approving the application
+        && request.resource.data.at == request.time
+        // country/region: the 6 World-Cup-qualification leagues (USCPL/ACPL/SACPL/APCPL/ECPL/MACPL). Academy (size<=10) sends neither.
+        && (request.resource.data.get('region', '') == '' || request.resource.data.region in ['uscpl','acpl','sacpl','apcpl','ecpl','macpl'])
+        && request.resource.data.get('country', '') is string);
+      allow delete: if isAdmin();
+    }
+
+    // phones that turned alerts on. Anyone can add or remove their own phone, nobody can read the list (only the sync job can).
+    match /wcFan/{id} {            // World Cup fan ratings: anyone reads, one doc per device, size-limited
+      allow read: if true;
+      allow create, update: if request.resource.data.keys().hasOnly(['ed', 'v', 'r', 'at'])
+        && request.resource.data.ed is string && request.resource.data.ed.size() < 20
+        && request.resource.data.v is string && request.resource.data.v.size() >= 8 && request.resource.data.v.size() <= 40
+        && id == request.resource.data.ed + '__' + request.resource.data.v
+        && request.resource.data.r is map && request.resource.data.r.size() <= 100;
+      allow delete: if false;
+    }
+    match /pushTokens/{id} {
+      allow create, update: if request.resource.data.keys().hasOnly(['token', 'topics', 'at'])
+        && request.resource.data.token is string && request.resource.data.token.size() < 400
+        && request.resource.data.topics is list && request.resource.data.topics.size() <= 12;
+      allow delete: if true;
+      allow read: if false;
+    }
+
+    // fans' predictions: one pick per war (the document id is <uid>_<hash>, so a second pick is an update and is refused).
+    // Everybody can read. The site never reads them all: predictions_sync.py counts the new ones.
+    match /predictions/{id} {
+      allow read: if true;
+      allow create: if signedIn() && !banned() && request.resource.data.uid == request.auth.uid
+        && id.matches(request.auth.uid + '_[0-9a-f]{8}')
+        && request.resource.data.pick in ['a', 'b', 'd']
+        && request.resource.data.fx is string && request.resource.data.fx.size() < 200
+        && request.resource.data.nick is string && request.resource.data.nick.size() <= 24
+        && request.resource.data.closes is number && request.time.toMillis() < request.resource.data.closes
+        && request.resource.data.createdAt == request.time;
+      allow delete: if isStaff();
+    }
+
+    // admin page on/off switches: everybody reads, only the admin writes
+    match /settings/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Fantasy teams (Dream11 style): 5 players, captain, vice captain. One team per war, locked when saved.
+    match /fantasy/{id} {
+      allow read: if true;
+      allow create: if signedIn() && !banned() && request.resource.data.uid == request.auth.uid
+        && id.matches(request.auth.uid + '_[0-9a-f]{8}')
+        && request.resource.data.tags is list && request.resource.data.tags.size() == 5
+        && request.resource.data.c in request.resource.data.tags && request.resource.data.vc in request.resource.data.tags
+        && request.resource.data.c != request.resource.data.vc
+        && request.resource.data.fx is string && request.resource.data.fx.size() < 200
+        && request.resource.data.nick is string && request.resource.data.nick.size() <= 24
+        && request.resource.data.closes is number && request.time.toMillis() < request.resource.data.closes
+        && request.resource.data.createdAt == request.time;
+      allow delete: if isStaff();
+    }
+
+    // private fantasy leagues: whoever knows the 6 letter code can join (a league cannot be listed, only opened by its code)
+    match /leagues/{code} {
+      allow get: if true;
+      allow list: if false;
+      allow create: if signedIn() && !banned() && code.matches('[A-Z0-9]{6}') && request.resource.data.owner == request.auth.uid
+        && request.resource.data.name is string && request.resource.data.name.size() <= 30;
+      allow delete: if isStaff() || (signedIn() && resource.data.owner == request.auth.uid);
+    }
+    match /leagueMembers/{id} {
+      allow read: if true;
+      allow create: if signedIn() && !banned() && request.resource.data.uid == request.auth.uid
+        && id == request.resource.data.code + '_' + request.auth.uid
+        && exists(/databases/$(database)/documents/leagues/$(request.resource.data.code));
+      allow delete: if isStaff() || (signedIn() && resource.data.uid == request.auth.uid);
+    }
+
+    // Clan HQ: the clan profile is written by the captain or vice captain of that clan (me().clan is the tag with #), or by the staff.
+    match /clanProfiles/{key} {
+      // a private clan (clans/<key>.priv) shows its profile only to its own approved members and the staff
+      allow read: if !exists(/databases/$(database)/documents/clans/$(key)) || get(/databases/$(database)/documents/clans/$(key)).data.get('priv', false) != true
+        || isStaff() || (myCt() != '' && myCt() == key);
+      allow create, update: if signedIn() && !banned()
+        && (isStaff() || (isLead() && me().get('clan', '') != '' && key == me().clan.replace('#', '')))
+        && request.resource.data.keys().hasOnly(['about', 'discord', 'whatsapp', 'telegram', 'looking', 'need', 'by', 'at'])
+        && request.resource.data.about is string && request.resource.data.about.size() <= 300
+        && request.resource.data.need is string && request.resource.data.need.size() <= 120
+        && request.resource.data.looking is bool
+        && request.resource.data.discord is string && request.resource.data.discord.size() <= 200 && (request.resource.data.discord == '' || request.resource.data.discord.matches('^https://.*'))
+        && request.resource.data.whatsapp is string && request.resource.data.whatsapp.size() <= 200 && (request.resource.data.whatsapp == '' || request.resource.data.whatsapp.matches('^https://.*'))
+        && request.resource.data.telegram is string && request.resource.data.telegram.size() <= 200 && (request.resource.data.telegram == '' || request.resource.data.telegram.matches('^https://.*'))
+        && request.resource.data.by is string && request.resource.data.by.size() <= 40
+        && request.resource.data.at == request.time;
+      allow delete: if isStaff();
+    }
+
+    // Substitution requests: the captain or vice captain asks for their own clan, the staff decide.
+    match /subRequests/{id} {
+      allow read: if isStaff() || (signedIn() && resource.data.uid == request.auth.uid);
+      allow create: if signedIn() && !banned() && isLead()
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.tag == me().get('clan', '')
+        && request.resource.data.status == 'pending'
+        && request.resource.data.keys().hasOnly(['uid', 'by', 'tag', 'outTag', 'outName', 'inTag', 'inName', 'note', 'status', 'createdAt'])
+        && request.resource.data.outTag is string && request.resource.data.outTag.size() <= 16
+        && request.resource.data.inTag is string && request.resource.data.inTag.size() <= 16
+        && request.resource.data.outName is string && request.resource.data.outName.size() <= 40
+        && request.resource.data.inName is string && request.resource.data.inName.size() <= 40
+        && request.resource.data.note is string && request.resource.data.note.size() <= 120
+        && request.resource.data.by is string && request.resource.data.by.size() <= 40
+        && request.resource.data.createdAt == request.time;
+      allow update: if isStaff() && request.resource.data.status in ['approved', 'rejected']
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'decidedBy', 'decidedAt', 'reason']);
+      allow delete: if isStaff();
+    }
+
+    // PRIVATE clan data (roster, stats) for the My clan tab. Only the members of that clan (captain / vice / approved member) and the staff can read it.
+    // Nobody can write from the browser: the data job writes it with the service account (clan_private_sync.py), which is not subject to these rules.
+    match /clanPrivate/{ct} {
+      allow read: if signedIn() && (isStaff() || (hasUser() && !banned() && myCt() != '' && ct.upper() == myCt().upper()));
+      allow write: if false;
+    }
+
+    // chat rooms: only signed-in, approved clan members (or leaders / staff) read and write. Everybody signed in may use Help. A clan room (c_<tag>) is for that clan only.
+    match /rooms/{room}/messages/{id} {
+      allow read: if signedIn() && (isStaff() || (room == 'help' && !room.matches('c_.*'))
+        || (hasUser() && !banned() && myCt() != '' && (!room.matches('c_.*') || 'c_' + myCt() == room)));
+      allow create: if signedIn() && !banned() && request.resource.data.uid == request.auth.uid
+        && (!room.matches('c_.*') || isStaff() || (hasUser() && 'c_' + myCt() == room))
+        && request.resource.data.text is string && request.resource.data.text.size() > 0 && request.resource.data.text.size() <= 300
+        && !request.resource.data.text.lower().matches('.*(fuck|shit|bitch|bastard|asshole|cunt|whore|slut|nigg|porn|rapist|madarchod|bhenchod|bhosd|chutiya|gandu|harami|randi|punda|thevidiya|ommala|gommala|koothi|oombu).*')
+        && (room == 'help' || isStaff() || (hasUser() && (me().role in ['captain', 'vice'] || me().get('chatOk', false) == true)))
+        && (isStaff() || (hasUser() && request.resource.data.get('role', 'member') == me().get('role', 'member')
+            && (request.resource.data.get('clan', '') == me().get('clan', '') || (me().get('chatOk', false) == true && request.resource.data.get('clan', '') == me().get('chatClan', '')))
+            && request.resource.data.name == (me().get('chatOk', false) == true && me().role == 'member' ? me().get('chatName', request.auth.token.get('name', 'Player')) : (isLead() ? me().get('ign', request.auth.token.get('name', 'Player')) : request.auth.token.get('name', 'Player')))))
+        && request.resource.data.createdAt == request.time;
+      allow update: if signedIn() && !banned() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['react'])
+        && request.resource.data.react.size() <= 8
+        && (!room.matches('c_.*') || isStaff() || (hasUser() && 'c_' + myCt() == room));
+      allow delete: if isStaff() || (signedIn() && resource.data.uid == request.auth.uid);
+    }
+
+    // ---- Recruiting hub (recruit.js) ----
+    function rcText(d) { return d.about is string && d.about.size() <= 300 && d.discord is string && d.discord.size() <= 200 && (d.discord == '' || d.discord.matches('^https://.*')); }
+    function rcOwn(d) { return signedIn() && !banned() && d.uid == request.auth.uid; }
+
+    match /recruitClans/{k} {
+      allow read: if true;
+      allow create: if signedIn() && !banned() && request.resource.data.uid == request.auth.uid
+        && request.resource.data.keys().hasOnly(['tag','name','level','minTh','language','league','warFreq','about','discord','uid','by','bumpedAt','createdAt'])
+        && request.resource.data.tag is string && k == request.resource.data.tag.replace('#', '')
+        && request.resource.data.name is string && request.resource.data.name.size() <= 40
+        && request.resource.data.level is int && request.resource.data.minTh is int
+        && rcText(request.resource.data) && request.resource.data.bumpedAt == request.time && request.resource.data.createdAt == request.time;
+      allow update: if isStaff() || (rcOwn(resource.data) && rcText(request.resource.data) && (
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name','level','minTh','language','league','warFreq','about','discord','by'])
+        || (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['bumpedAt']) && request.resource.data.bumpedAt == request.time && request.time > resource.data.bumpedAt + duration.value(23, 'h'))));
+      allow delete: if isStaff() || rcOwn(resource.data);
+    }
+
+    match /freeAgents/{uid} {
+      allow read: if true;
+      allow create: if signedIn() && !banned() && uid == request.auth.uid && request.resource.data.uid == request.auth.uid
+        && request.resource.data.keys().hasOnly(['name','playerTag','th','language','league','minClanLevel','about','discord','uid','by','bumpedAt','createdAt'])
+        && request.resource.data.name is string && request.resource.data.name.size() <= 40 && request.resource.data.th is int
+        && rcText(request.resource.data) && request.resource.data.bumpedAt == request.time && request.resource.data.createdAt == request.time;
+      allow update: if isStaff() || (rcOwn(resource.data) && rcText(request.resource.data) && (
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name','playerTag','th','language','league','minClanLevel','about','discord','by'])
+        || (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['bumpedAt']) && request.resource.data.bumpedAt == request.time && request.time > resource.data.bumpedAt + duration.value(23, 'h'))));
+      allow delete: if isStaff() || rcOwn(resource.data);
+    }
+
+    match /alliances/{id} {
+      allow read: if true;
+      allow create: if signedIn() && !banned() && request.resource.data.uid == request.auth.uid
+        && request.resource.data.keys().hasOnly(['name','clans','about','discord','uid','by','bumpedAt','createdAt'])
+        && request.resource.data.name is string && request.resource.data.name.size() <= 40
+        && request.resource.data.clans is list && request.resource.data.clans.size() >= 2 && request.resource.data.clans.size() <= 10
+        && rcText(request.resource.data) && request.resource.data.bumpedAt == request.time && request.resource.data.createdAt == request.time;
+      allow update: if isStaff() || (rcOwn(resource.data) && rcText(request.resource.data)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['bumpedAt']) && request.resource.data.bumpedAt == request.time && request.time > resource.data.bumpedAt + duration.value(23, 'h'));
+      allow delete: if isStaff() || rcOwn(resource.data);
+    }
+
+    // ---- Tournaments hub (tournaments.js) ----
+    // Staff run public tournaments. A registered captain / vice captain hosts a free PRIVATE tournament (listed only for the host, reached by link).
+    // One active tournament per clan: the lock document tournamentLocks/<clan tag> is created with the tournament and deleted when it is finished.
+    function tnData(t) { return get(/databases/$(database)/documents/tournaments/$(t)).data; }
+    function tnHostOf(d) { return signedIn() && !banned() && (d.uid == request.auth.uid || (isLead() && d.get('clan', '') != '' && d.get('clan', '') == me().clan)); }
+    function tnMgr(t) { return isStaff() || tnHostOf(tnData(t)); }
+    function tnStatus(t) { return tnData(t).status; }
+    function tnOpen(t) { return tnStatus(t) in ['registration', 'checkin']; }
+    function lockPath(tag) { return /databases/$(database)/documents/tournamentLocks/$(tag.replace('#', '')); }
+
+    match /tournaments/{t} {
+      allow get: if true;
+      allow list: if resource.data.visibility == 'public' || (signedIn() && resource.data.uid == request.auth.uid) || isStaff();
+      allow create: if isStaff() || (isLead() && !banned() && me().clan != '' && request.resource.data.uid == request.auth.uid
+        && request.resource.data.visibility == 'private' && request.resource.data.status == 'registration'
+        && request.resource.data.clan == me().clan
+        && !exists(lockPath(me().clan)) && getAfter(lockPath(me().clan)).data.tid == t);
+      allow update: if isStaff() || (tnHostOf(resource.data) && resource.data.status != 'completed'
+        && request.resource.data.uid == resource.data.uid && request.resource.data.visibility == resource.data.visibility
+        && request.resource.data.get('clan', '') == resource.data.get('clan', ''));
+      allow delete: if isStaff() || tnHostOf(resource.data);
+
+      match /participants/{k} {
+        allow read: if true;
+        allow create: if signedIn() && !banned() && request.resource.data.uid == request.auth.uid
+          && request.resource.data.keys().hasOnly(['tag','name','uid','by','checkedIn','createdAt'])
+          && request.resource.data.tag is string && k == request.resource.data.tag.replace('#', '')
+          && request.resource.data.name is string && request.resource.data.name.size() <= 40
+          && request.resource.data.checkedIn == false && request.resource.data.createdAt == request.time
+          && (tnStatus(t) == 'registration' || tnMgr(t));
+        allow update: if tnMgr(t) || (signedIn() && !banned() && resource.data.uid == request.auth.uid
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['checkedIn']) && tnStatus(t) == 'checkin');
+        allow delete: if tnMgr(t) || (signedIn() && resource.data.uid == request.auth.uid && tnOpen(t));
+      }
+
+      match /results/{m} {
+        allow read: if true;
+        allow create, update: if tnMgr(t);
+        allow create: if signedIn() && !banned() && tnStatus(t) == 'live'
+          && request.resource.data.status == 'reported' && request.resource.data.uid == request.auth.uid
+          && request.resource.data.keys().hasOnly(['aStars','bStars','aPct','bPct','proof','status','uid','by','at','repTag'])
+          && request.resource.data.aStars is int && request.resource.data.bStars is int
+          && request.resource.data.aPct is number && request.resource.data.bPct is number
+          && request.resource.data.proof is string && (request.resource.data.proof == '' || request.resource.data.proof.matches('^https://.*'))
+          && request.resource.data.at == request.time
+          && get(/databases/$(database)/documents/tournaments/$(t)/participants/$(request.resource.data.repTag)).data.uid == request.auth.uid;
+        allow update: if signedIn() && !banned() && tnStatus(t) == 'live' && resource.data.status != 'confirmed'
+          && request.resource.data.status == 'reported' && request.resource.data.uid == request.auth.uid
+          && request.resource.data.keys().hasOnly(['aStars','bStars','aPct','bPct','proof','status','uid','by','at','repTag'])
+          && request.resource.data.aStars is int && request.resource.data.bStars is int
+          && request.resource.data.aPct is number && request.resource.data.bPct is number
+          && request.resource.data.proof is string && (request.resource.data.proof == '' || request.resource.data.proof.matches('^https://.*'))
+          && request.resource.data.at == request.time
+          && get(/databases/$(database)/documents/tournaments/$(t)/participants/$(request.resource.data.repTag)).data.uid == request.auth.uid;
+        allow delete: if tnMgr(t);
+      }
+    }
+
+    // clans of the running tournaments with automatic scores: privwars_sync.py (GitHub Action) reads this list and the Clash API
+    match /warWatch/{w} {
+      allow read: if true;
+      allow create, update: if (isStaff() || tnHostOf(tnData(w)))
+        && request.resource.data.keys().hasOnly(['tid','name','tags','size','since'])
+        && request.resource.data.tags is list && request.resource.data.tags.size() <= 130;
+      allow delete: if isStaff() || tnHostOf(tnData(w));
+    }
+
+    match /tournamentLocks/{k} {
+      allow read: if signedIn();
+      allow create: if isLead() && !banned() && k == me().clan.replace('#', '') && request.resource.data.uid == request.auth.uid
+        && request.resource.data.clan == me().clan && request.resource.data.keys().hasOnly(['tid','uid','clan','at']);
+      allow delete: if isStaff() || (isLead() && resource.data.clan == me().clan
+        && (!existsAfter(/databases/$(database)/documents/tournaments/$(resource.data.tid))
+            || getAfter(/databases/$(database)/documents/tournaments/$(resource.data.tid)).data.status == 'completed'));
+    }
+
+    // (Internal 5v5 rules are further down: internalTours / internalWatch)
+    // free reward codes / links shown on the COC Events page (admin and co-admins add them)
+    match /rewardCodes/{id} {
+      allow read: if true;
+      allow create, update: if isStaff() && request.resource.data.keys().hasOnly(['code', 'url', 'benefit', 'until', 'at']);
+      allow delete: if isStaff();
+    }
+
+    // ---- Internal 5v5 war tournament (internal.js, #internal) ----
+    // Registration window (UTC, every month): OPEN from the 12th 12:00 UTC to the 11th 12:00 UTC of the next month, CLOSED from the 11th 12:00 to the 12th 12:00 UTC.
+    // The same window is used by the CPL leagues (entries) and Internal 5v5. The Academy has NO window: a clan applies at any time (applications) and an admin approves it.
+    // A registration made inside the window is for the tournament that starts at the next 11th 12:00 UTC; its 'season' (y, m) is that month. The squads are locked from then on.
+    // internalTours = the clan's private registration (squads with names): only that clan (leaders + approved members) and the staff can read it.
+    // internalWatch = the same squads with player tags only, public, so the 5-minute sync job can score them from the clan's wars. No names of clan, no other data.
+    // An Academy clan (5v5 or 10v10, see cpl.js / coc_sync.py) needs an admin's approval to join anything else, Internal 5v5 included.
+    function academyClan(clan) { return clan != '' && exists(/databases/$(database)/documents/entries/$(clan.replace('#', ''))) && get(/databases/$(database)/documents/entries/$(clan.replace('#', ''))).data.size <= 10; }
+    function inWindow() { return !((request.time.day() == 11 && request.time.hours() >= 12) || (request.time.day() == 12 && request.time.hours() < 12)); }
+    function seasonNext() { return request.time.day() > 12 || (request.time.day() == 12 && request.time.hours() >= 12); }
+    function seasonY() { return seasonNext() && request.time.month() == 12 ? request.time.year() + 1 : request.time.year(); }
+    function seasonM() { return seasonNext() ? (request.time.month() == 12 ? 1 : request.time.month() + 1) : request.time.month(); }
+    function inId(ck) { return ck + '_' + string(seasonY() * 100 + seasonM()); }
+    function inOk(id) {
+      return inWindow() && signedIn() && !banned() && (isLead() || isStaff()) && request.resource.data.uid == request.auth.uid
+        && (isStaff() || !academyClan(request.resource.data.clanTag))
+        && request.resource.data.ck == me().clan.replace('#', '') && request.resource.data.clanTag == me().clan
+        && id == inId(request.resource.data.ck)
+        && request.resource.data.y == seasonY() && request.resource.data.m == seasonM()
+        && request.resource.data.squads is list && request.resource.data.squads.size() in [4, 5, 6, 8, 10];
+    }
+    match /internalTours/{id} {
+      allow read: if isStaff() || (myCt() != '' && resource.data.ck == myCt());
+      allow create: if inOk(id) && request.resource.data.keys().hasOnly(['uid', 'by', 'ck', 'clanTag', 'clanName', 'y', 'm', 'squads', 'createdAt', 'updatedAt'])
+        && existsAfter(/databases/$(database)/documents/internalWatch/$(id))
+        && getAfter(/databases/$(database)/documents/internalWatch/$(id)).data.squads.size() == request.resource.data.squads.size();
+      allow update: if inOk(id) && resource.data.ck == request.resource.data.ck && request.resource.data.keys().hasOnly(['uid', 'by', 'ck', 'clanTag', 'clanName', 'y', 'm', 'squads', 'createdAt', 'updatedAt'])
+        && existsAfter(/databases/$(database)/documents/internalWatch/$(id));
+      allow delete: if isStaff() || (inWindow() && isLead() && resource.data.ck == me().clan.replace('#', ''));
+    }
+    match /internalWatch/{id} {
+      allow read: if true;
+      allow create, update: if inOk(id) && request.resource.data.keys().hasOnly(['uid', 'ck', 'clanTag', 'clanName', 'y', 'm', 'squads', 'updatedAt']);
+      allow delete: if isStaff() || (inWindow() && isLead() && resource.data.ck == me().clan.replace('#', ''));
+    }
+
+    // Substitutes after the lock: one document per team and per gap between wars, never edited.
+    match /internalSubs/{id} {
+      allow read: if true;
+      allow create: if signedIn() && !banned() && (isStaff() || (isLead() && request.resource.data.ck == me().clan.replace('#', '')))
+        && request.resource.data.keys().hasOnly(['tid', 'ck', 'team', 'g', 'out', 'in', 'inName', 'cap', 'uid', 'at'])
+        && request.resource.data.uid == request.auth.uid && request.resource.data.at == request.time
+        && id == request.resource.data.tid + '_' + string(request.resource.data.team) + '_' + string(request.resource.data.g)
+        && get(/databases/$(database)/documents/internalWatch/$(request.resource.data.tid)).data.ck == request.resource.data.ck
+        && request.time >= timestamp.date(get(/databases/$(database)/documents/internalWatch/$(request.resource.data.tid)).data.y,
+             get(/databases/$(database)/documents/internalWatch/$(request.resource.data.tid)).data.m, 11) + duration.value(12, 'h');
+      allow delete: if isStaff();
+    }
+
+    // ---- War plan (warplan.js): claims and leader notes are only for the registered clan's leaders, its approved members and the staff ----
+    match /warClaims/{id} {
+      allow read: if isStaff() || (myCt() != '' && resource.data.get('ct', '') == myCt());
+      allow create, update: if signedIn() && !banned() && hasUser() && request.resource.data.uid == request.auth.uid
+        && (isStaff() || (myCt() != '' && request.resource.data.ct == myCt()))
+        && request.resource.data.keys().hasOnly(['war', 'ct', 'pos', 'tag', 'name', 'uid', 'at', 'expires', 'status'])
+        && request.resource.data.status in ['claimed', 'released'] && request.resource.data.at == request.time;
+      allow delete: if isStaff();
+    }
+    match /clanVotes/{id} {
+      allow read: if isStaff() || (myCt() != '' && resource.data.get('ct', '') == myCt());
+      allow create, update: if signedIn() && !banned() && myCt() != '' && request.resource.data.ct == myCt()
+        && request.resource.data.uid == request.auth.uid && id == myCt() + '_' + request.auth.uid
+        && request.resource.data.keys().hasOnly(['ct', 'uid', 'pick']) && request.resource.data.pick in ['In', 'Maybe', 'Out'];
+      allow delete: if isStaff();
+    }
+    match /warPlan/{id} {
+      allow read: if resource == null || isStaff() || (myCt() != '' && resource.data.get('ct', '') == myCt());
+      allow create, update: if isStaff() || (signedIn() && !banned() && isLead() && request.resource.data.ct == myCt() && request.resource.data.uid == request.auth.uid
+        && request.resource.data.keys().hasOnly(['war', 'ct', 'general', 'notes', 'uid', 'at']) && request.resource.data.at == request.time
+        && request.resource.data.general is string && request.resource.data.general.size() <= 300);
+      allow delete: if isStaff();
+    }
+
+    // ---- Base layouts (layouts.js): approved clan members add a base, admin / co-admin approve. Only our members can read. ----
+    match /layouts/{id} {
+      allow read: if isStaff() || (signedIn() && resource.data.uid == request.auth.uid)
+        || (resource.data.status == 'approved' && !banned() && myCt() != '');
+      allow create: if signedIn() && !banned() && (isStaff() || myCt() != '') && request.resource.data.uid == request.auth.uid
+        && request.resource.data.keys().hasOnly(['uid','by','clan','th','link','note','use','anti','img','status','createdAt'])
+        && request.resource.data.get('use', '') in ['', 'War', 'CWL', 'Farm', 'Trophy']
+        && request.resource.data.get('anti', '') in ['', 'Anti 2 Stars', 'Anti 3 Stars', 'Anti Everything']
+        && request.resource.data.status == 'pending' && request.resource.data.createdAt == request.time
+        && request.resource.data.th is int && request.resource.data.th >= 8 && request.resource.data.th <= 19
+        && request.resource.data.link is string && request.resource.data.link.size() <= 300
+        && request.resource.data.link.matches('https://link[.]clashofclans[.]com/[a-zA-Z-]*/?[?]action=OpenLayout&id=TH' + string(request.resource.data.th) + '(%3A|%3a|:)[A-Za-z0-9%_:=-]+')
+        && request.resource.data.by is string && request.resource.data.by.size() <= 40
+        && request.resource.data.clan is string && request.resource.data.clan.size() <= 14
+        && request.resource.data.note is string && request.resource.data.note.size() <= 80
+        && request.resource.data.img is string && request.resource.data.img.size() <= 200000
+        && request.resource.data.img.matches('data:image/jpeg;base64,[A-Za-z0-9+/=]+');
+      allow update: if isStaff() && request.resource.data.status in ['approved', 'rejected']
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'reason', 'decidedBy', 'decidedAt']);
+      allow delete: if isStaff() || (signedIn() && resource.data.uid == request.auth.uid && resource.data.status != 'approved');
+    }
+
+    // ---- CWL hero check-ins (heroplanner.js) ----
+    match /cwlReady/{id} {
+      allow read: if true;
+      allow create: if signedIn() && !banned() && hasUser() && request.resource.data.uid == request.auth.uid
+        && (isStaff() || myCt() != '') && request.resource.data.at == request.time;
+      allow update: if signedIn() && !banned() && (resource.data.uid == request.auth.uid || isStaff()) && request.resource.data.uid == resource.data.uid && request.resource.data.at == request.time;
+      allow delete: if isStaff() || (signedIn() && resource.data.uid == request.auth.uid);
+    }
+  }
+}
