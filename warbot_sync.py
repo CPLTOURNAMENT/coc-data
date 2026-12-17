@@ -65,12 +65,12 @@ def main():
             desc += "\n\nEmergency substitute alert: leaders, check who can still attack."
         if hooks.discord(cs.get("webhook"), mention, f"{title} ({'CWL' if wr['cwl'] else 'war'})", desc, color) or not os.environ.get("DISCORD_WEBHOOK_URL") and not cs.get("webhook"):
             ST["sent"][key] = max(sent, st)
-            A["log"] = ([{"t": int(now), "clan": wr["a"]["name"], "stage": st, "n": len(miss)}] + A["log"])[:50]
+            A["log"] = ([{"t": int(now), "clan": wr["a"]["name"], "ct": ctag, "stage": st, "n": len(miss)}] + A["log"])[:50]
         print(wr["a"]["name"], "stage", st, "missing", len(miss))
     for k, s in list(ST["snap"].items()):   # a war that ended: log who missed attacks
         if s["end"] < now:
             for m in s["miss"]:
-                A["missed"].insert(0, {"t": int(s["end"]), "clan": s["clan"], "n": m["n"], "tag": m["tag"], "missed": s["apm"] - m["used"], "cwl": s["cwl"]})
+                A["missed"].insert(0, {"t": int(s["end"]), "clan": s["clan"], "ct": s["tag"], "n": m["n"], "tag": m["tag"], "missed": s["apm"] - m["used"], "cwl": s["cwl"]})
             del ST["snap"][k]; ST["sent"].pop(k, None)
     A["missed"], A["wars"] = A["missed"][:150], live
     T.jsave("war_alerts.json", A)
