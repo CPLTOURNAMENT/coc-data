@@ -200,13 +200,62 @@ def val(f):
     return None
 
 
-def watch():
+def project_id():
     m = re.search(r'projectId:\s*"([^"]+)"', open("config.js", encoding="utf-8").read())
-    if not m:
+    return m.group(1) if m else None
+
+
+def needed_months(now):
+    """(y, m) of the tournaments this sync still needs: the one that is running, the one that is open for registration (it is shown as
+    "waiting"), and a month that has just ended until 3 days after its end (the last war results and the freeze into the records).
+    Docs of older months are already frozen in internal_records.json, so they are not read any more."""
+    d = dt.datetime.fromtimestamp(now / 1000, dt.timezone.utc)
+    out = []
+    for k in range(-3, 3):
+        y, m = d.year, d.month + k
+        while m < 1:
+            m, y = m + 12, y - 1
+        while m > 12:
+            m, y = m - 12, y + 1
+        a, b = window(y, m)
+        if now < b + 3 * 24 * H and a - 32 * 24 * H <= now:     # registration opens ~30 days before the start
+            out.append((y, m))
+    return out
+
+
+def run_query(pid, coll, where, order=None, page=300):
+    """Firestore runQuery with paging (startAfter the last doc), so nothing is lost when a month has more than `page` docs.
+    order = a field to sort by first (needed for an inequality filter on that field); the doc name is always the tie-breaker. -> list of docs, or raises"""
+    url = f"https://firestore.googleapis.com/v1/projects/{pid}/databases/(default)/documents:runQuery"
+    by = ([{"field": {"fieldPath": order}, "direction": "ASCENDING"}] if order else []) + [{"field": {"fieldPath": "__name__"}, "direction": "ASCENDING"}]
+    docs, cursor = [], None
+    while True:
+        q = {"from": [{"collectionId": coll}], "where": where, "orderBy": by, "limit": page}
+        if cursor:
+            q["startAt"] = {"values": cursor, "before": False}
+        req = urllib.request.Request(url, json.dumps({"structuredQuery": q}).encode(), {"Content-Type": "application/json"})
+        got = [x["document"] for x in json.load(urllib.request.urlopen(req, timeout=30)) if "document" in x]
+        docs += got
+        if len(got) < page:
+            return docs
+        last = got[-1]
+        cursor = ([last["fields"][order]] if order else []) + [{"referenceValue": last["name"]}]
+
+
+def eq(field, n):
+    return {"fieldFilter": {"field": {"fieldPath": field}, "op": "EQUAL", "value": {"integerValue": str(n)}}}
+
+
+def watch(now=None):
+    """registrations of the months from needed_months(): one query per month (y == and m ==), so a sync reads about 1-2 months of docs, not every month ever"""
+    pid = project_id()
+    if not pid:
         return None
-    url = f"https://firestore.googleapis.com/v1/projects/{m.group(1)}/databases/(default)/documents/internalWatch?pageSize=300"
+    now = now or int(dt.datetime.now(dt.timezone.utc).timestamp() * 1000)
+    docs = []
     try:
-        docs = json.load(urllib.request.urlopen(url, timeout=30)).get("documents", [])
+        for y, m in needed_months(now):
+            docs += run_query(pid, "internalWatch", {"compositeFilter": {"op": "AND", "filters": [eq("y", y), eq("m", m)]}})
     except Exception as e:
         print("firestore", str(e)[:100])
         return None
@@ -220,21 +269,21 @@ def watch():
     return out
 
 
-def subs():
-    """substitutes saved after the lock -> list, or None when Firestore cannot be read"""
-    m = re.search(r'projectId:\s*"([^"]+)"', open("config.js", encoding="utf-8").read())
-    url = f"https://firestore.googleapis.com/v1/projects/{m.group(1)}/databases/(default)/documents/internalSubs?pageSize=300"
-    out, token = [], ""
+def subs(now=None):
+    """substitutes saved after the lock -> list, or None when Firestore cannot be read. Only those saved since the oldest month that is still read."""
+    pid = project_id()
+    if not pid:
+        return None
+    now = now or int(dt.datetime.now(dt.timezone.utc).timestamp() * 1000)
+    months = needed_months(now)
+    since = min([window(y, m)[0] for y, m in months] or [now]) - 35 * 24 * H
+    ts = dt.datetime.fromtimestamp(since / 1000, dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     try:
-        while True:
-            r = json.load(urllib.request.urlopen(url + (f"&pageToken={token}" if token else ""), timeout=30))
-            out += [{k: val(v) for k, v in d.get("fields", {}).items()} for d in r.get("documents", [])]
-            token = r.get("nextPageToken")
-            if not token:
-                break
+        docs = run_query(pid, "internalSubs", {"fieldFilter": {"field": {"fieldPath": "at"}, "op": "GREATER_THAN_OR_EQUAL", "value": {"timestampValue": ts}}}, order="at")
     except Exception as e:
         print("firestore subs", str(e)[:100])
         return None
+    out = [{k: val(v) for k, v in d.get("fields", {}).items()} for d in docs]
     for s in out:
         s["at"] = int(dt.datetime.fromisoformat(s["at"][:19] + "+00:00").timestamp() * 1000)
     return sorted(out, key=lambda s: s["at"])
