@@ -5,11 +5,11 @@ What it does
   1. Reads the public Firestore collection internalWatch (one small doc per clan per month:
      {ck, clanTag, clanName, y, m, squads:[{n, m:[{t, n} x5]}]}), written by the Leader / Co-Leader in the registration window (12th 12:00 UTC -> 11th 12:00 UTC).
   2. For every registered clan it asks the Clash of Clans API for the clan's current war and keeps the REGULAR wars
-     (2 attacks per member, 23 h preparation, 24 h war - friendly and CWL wars are ignored). Wars are kept in internal_state.json
-     (sync only - the site never reads it) because the API only shows the latest war.
+     (2 attacks per member, 23 h preparation, 24 h war - friendly and CWL wars are ignored). Wars are kept in internal.json
+     because the API only shows the latest war.
   3. Scores every 5-player squad: stars + destruction of its members' attacks in that war.
      Round k = the k-th regular war whose PREPARATION starts on/after the start (the 11th 12:00 UTC; prep day, then war day next day) and that ends before the next 11th 12:00 UTC.
-  4. Builds the whole tournament (league table, playoffs, champion) and writes internal.json (tournaments only, small).
+  4. Builds the whole tournament (league table, playoffs, champion) and writes internal.json.
      Finished tournaments are frozen into internal_records.json ("Internal 5 Records"). Nothing here touches CPL / MSK Trophy points.
 
 Formats (5 players per squad):  10 squads = 7 league rounds -> top 4 -> semi-finals -> final
@@ -28,7 +28,22 @@ import urllib.request
 
 BASE = os.environ.get("COC_API_BASE", "https://cocproxy.royaleapi.dev/v1")
 TOKEN = os.environ.get("COC_API_TOKEN", "")
-OUT, REC, STATE = "internal.json", "internal_records.json", "internal_state.json"
+OUT, REC = "internal.json", "internal_records.json"
+STATE = "internal/state.json"        # sync only: the clans' war history (the website never reads it)
+IDX = "internal/index.json"          # the website reads this first
+
+
+def put(fn, obj):
+    """Write only when the content changed (the "updated" field is ignored), so there is no commit every 5 minutes."""
+    new = json.dumps(obj, ensure_ascii=False, separators=(",", ":"))
+    try:
+        old = json.load(open(fn, encoding="utf-8"))
+        if {k: v for k, v in old.items() if k != "updated"} == {k: v for k, v in obj.items() if k != "updated"}:
+            return
+    except (OSError, ValueError, AttributeError):
+        pass
+    os.makedirs(os.path.dirname(fn) or ".", exist_ok=True)
+    open(fn, "w", encoding="utf-8").write(new)
 IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
 SIZES = (4, 5, 6, 8, 10)
 H = 3600 * 1000
@@ -285,11 +300,8 @@ def main():
     if ws is None or sb is None:
         return                      # Firestore not reachable: keep the files as they are
     old, rec = load(OUT, {}), load(REC, {"items": {}})
-    state = load(STATE, None)
-    if state is None:                                   # first run after the split: take the war history from the old internal.json
-        state = {"clans": old.get("clans", {})}
     now = int(dt.datetime.now(dt.timezone.utc).timestamp() * 1000)
-    clans = state.get("clans", {})
+    clans = (load(STATE, None) or old).get("clans", {})     # first run: no state.json yet, so take it from internal.json
     todo = [w for w in ws if w["id"] not in rec["items"]]
     for w in todo:
         a, b = window(w["y"], w["m"])
@@ -328,14 +340,35 @@ def main():
             rec["items"][w["id"]] = {k: v for k, v in t.items() if k != "live"}
     rec["updated"] = out_time()
     keep = {w["tag"] for w in ws if w["id"] in tours}
-    st = {"updated": rec["updated"], "clans": {k: v for k, v in clans.items() if k in keep}}
-    out = {"updated": rec["updated"], "tours": tours}
-    for p, d in ((OUT, out), (REC, rec), (STATE, st)):
+    out = {"updated": rec["updated"], "clans": {k: v for k, v in clans.items() if k in keep}, "tours": tours}
+    for p, d in ((OUT, out), (REC, rec)):
         new = json.dumps(d, ensure_ascii=False, separators=(",", ":"))
         prev = json.dumps({k: v for k, v in load(p, {}).items() if k != "updated"}, ensure_ascii=False, separators=(",", ":"))
         if json.dumps({k: v for k, v in d.items() if k != "updated"}, ensure_ascii=False, separators=(",", ":")) != prev:
             open(p, "w", encoding="utf-8").write(new)
+    if not dry:
+        split_files(out, tours, rec)
     print("tournaments", len(tours), "records", len(rec["items"]))
+
+
+def split_files(out, tours, rec):
+    """Per-tournament files for the website: internal/index.json, internal/t/<id>.json, internal/records/<y>-<mm>.json, internal/state.json."""
+    put(STATE, {"clans": out["clans"]})
+    row = lambda t, f: {"id": t["id"], "clan": t["clan"], "clanName": t["clanName"], "y": t["y"], "m": t["m"], "status": t["status"], "f": f}
+    index, by_month = [], {}
+    for tid, t in tours.items():
+        if tid in rec["items"]:
+            continue                                   # finished: lives in the records file
+        f = "internal/t/%s.json" % tid
+        put(f, t)
+        index.append(row(t, f))
+    for tid, t in rec["items"].items():
+        ym = "%d-%02d" % (t["y"], t["m"])
+        by_month.setdefault(ym, {})[tid] = t
+        index.append(row(t, "internal/records/%s.json" % ym))
+    for ym, items in by_month.items():
+        put("internal/records/%s.json" % ym, {"items": items})
+    put(IDX, {"updated": rec["updated"], "tours": index})
 
 
 def out_time():
