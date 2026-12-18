@@ -154,7 +154,7 @@ def t12(s):
 def utc_t(hm):
     """An India-time clock time (HH:MM) as a UTC clock time in 12-hour form. A push message has no way to know the reader's time zone, so it names IST and UTC."""
     h, m = [int(x) for x in hm.split(":")]
-    t = (h * 60 + m - 330) % 1440
+    t = (h * 60 + m + 330) % 1440
     return t12(f"{t // 60}:{t % 60:02d}")
 
 def reminders(D, known, order, url, dry, configured):
@@ -167,14 +167,14 @@ def reminders(D, known, order, url, dry, configured):
             if not (f.get("date") and f.get("start")):
                 continue
             try:
-                st = datetime.datetime.fromisoformat(f"{f['date']}T{f['start']}:00+05:30")
+                st = datetime.datetime.fromisoformat(f"{f['date']}T{f['start']}:00+00:00")
             except ValueError:
                 continue
             key = f"rem|{t['id']}|{f['round']}|{f['a']}|{f['b']}|{f['date']}"
             left = (st - now).total_seconds() / 60
             if key in known or not (0 < left <= 65):
                 continue
-            body = (f"Every war of this round must start between {t12(f['start'])} and {t12(f.get('end') or '00:00')} IST = {utc_t(f['start'])} and {utc_t(f.get('end') or '00:00')} UTC ({f['date']}).\nA clan that does not start inside the window scores 0." if t.get("isEvent") else f"{f['a']} vs {f['b']}\nStart your war between {t12(f['start'])} and {t12(f.get('end') or '00:00')} IST = {utc_t(f['start'])} and {utc_t(f.get('end') or '00:00')} UTC ({f['date']}).\nA clan that does not start inside the window loses.")
+            body = (f"Every war of this round must start between {t12(f['start'])} and {t12(f.get('end') or '00:00')} UTC = {utc_t(f['start'])} and {utc_t(f.get('end') or '00:00')} IST ({f['date']}).\nA clan that does not start inside the window scores 0." if t.get("isEvent") else f"{f['a']} vs {f['b']}\nStart your war between {t12(f['start'])} and {t12(f.get('end') or '00:00')} IST = {utc_t(f['start'])} and {utc_t(f.get('end') or '00:00')} UTC ({f['date']}).\nA clan that does not start inside the window loses.")
             msg = text_msg((f"⏰ {tl(t)} · {f['a']} · {f['b']} opens in about 1 hour" if t.get("isEvent") else f"⏰ {tl(t)} · Round {f['round']} opens in about 1 hour"), body, wc_link(t, url))
             msg["alt"] = wc_alt(t)
             if dry:
