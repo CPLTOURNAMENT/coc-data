@@ -143,6 +143,10 @@ def archive(season):
     teams, players = season_rows(D, season)
     if not teams:
         print(f"No finished wars for {season}. Nothing archived.")
+        if D and D.get("season") == season:
+            D["season"] = next_month(season)
+            save(DATA, D)
+            print(f"Season label moved to {D['season']}.")
         return
     H["seasons"] = [s for s in H["seasons"] if s["season"] != season] + [dict(season=season, teams=teams, players=players)]
     H["seasons"].sort(key=lambda s: s["season"])
