@@ -91,7 +91,7 @@ jobs:
           git config user.name "tcpl-bot"
           git config user.email "bot@users.noreply.github.com"
           git add data.json roster.json notified.json TCPL_backup.xlsx wars.csv scoreboard.csv players.csv TCPL_google_template.xlsx
-          for f in clans.json directory.json bots.json events.json eventwars.json ranking.json rank_lock.json rank_ledger.json predictions.json predstate.json subs.json fantasy_sent.json status.json history.json; do [ -e "$f" ] && git add "$f"; done; true
+          for f in clans.json directory.json bots.json bots_1.json bots_2.json bots_3.json bots_4.json bots_5.json bots_6.json events.json eventwars.json ranking.json rank_lock.json rank_ledger.json predictions.json predstate.json subs.json fantasy_sent.json status.json history.json; do [ -e "$f" ] && git add "$f"; done; true
           for f in summary.json home.json p[0-9]*.json p[a-z]*_[0-9]*.json; do [ -e "$f" ] && git add "$f"; done; true
           git diff --cached --quiet || (git commit -m "Update war scores" && git pull --rebase --autostash -X theirs && git push)
       - name: Tell the admins when the sync fails

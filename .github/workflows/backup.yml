@@ -48,5 +48,5 @@ jobs:
       - run: |
           git config user.name "tcpl-bot"
           git config user.email "bot@users.noreply.github.com"
-          for f in data.json history.json roster.json bots.json TCPL_backup.xlsx seasons; do [ -e "$f" ] && git add "$f"; done; true
+          for f in data.json history.json roster.json bots.json bots_1.json bots_2.json bots_3.json bots_4.json bots_5.json bots_6.json TCPL_backup.xlsx seasons; do [ -e "$f" ] && git add "$f"; done; true
           git diff --cached --quiet || (git commit -m "Monthly backup" && git push)
