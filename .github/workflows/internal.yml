@@ -27,5 +27,5 @@ jobs:
       - run: |
           git config user.name "tcpl-bot"
           git config user.email "bot@users.noreply.github.com"
-          for f in internal.json internal_state.json; do [ -e "$f" ] && git add "$f"; done; true
+          git add internal.json internal_records.json internal/ || true
           git diff --cached --quiet || (git commit -m "Update internal tournaments" && git pull --rebase --autostash -X theirs && git push)
