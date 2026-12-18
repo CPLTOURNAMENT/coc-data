@@ -2,7 +2,7 @@
 clans registered. A bot is always shown with a BOT chip to the admin only; everybody else sees a normal clan.
 
 Model (v2, "real Clash of Clans" profile model, Town Hall 19 edition)
-  * 7 strength levels (1 Very weak ... 7 Very strong) with a bell curve share 5/12/20/26/20/12/5 %. A pool of 250 permanent bot clans is
+  * 7 strength levels (1 Very weak ... 7 Very strong) with a bell curve share 5/12/20/26/20/12/5 %. A pool of 360 permanent bot clans is
     created once (same tag and name for ever) and kept in bots.json.
   * Every clan has a full clan profile (description, requirements, created date, war record, win streak, CWL league, capital hall,
     location, language, 30 last wars) and every member a full player profile (TH + defender skin, XP, trophies, ranked league, 6 heroes
@@ -14,7 +14,7 @@ Model (v2, "real Clash of Clans" profile model, Town Hall 19 edition)
     IST day, destruction that matches the stars, 1.5 % dropouts, 5 % one unused attack, a good or bad form per war. Calibrated so that
     the average share of the possible stars of a level matches the table (selftest()).
 A bot tag always starts with #BOT, which a real clan tag can never do."""
-import datetime, hashlib, json, math, random, sys
+import datetime, hashlib, json, math, os, random, sys
 
 FILE = "bots.json"
 UTC = "%Y-%m-%dT%H:%M:%S.000Z"
@@ -63,25 +63,336 @@ GL_FIRST = ["Aman", "Nikhil", "Rohit", "Kabir", "Zayn", "Omar", "Leo", "Max", "A
             "Luca", "Diego", "Mateo", "Ali", "Hamza", "Tariq", "Imran", "Yash", "Ivan", "Tomas", "Emre", "Joao", "Kenji", "Minho", "Adam", "Felix"]
 WORDS = ["Kaala", "Thalaivar", "Singam", "Veeran", "Mass", "Rowdy", "Kutty", "Thambi", "Machan", "Vettri", "Thunder", "Tiger", "Sniper", "Ghost",
          "Beast", "Legend", "Hunter", "Warrior", "Killer", "Destroyer", "Boss", "Gamer", "Star", "Ninja", "Rider", "Hawk", "Dragon", "Wolf"]
-COUNTRY = {"IN": "India", "US": "United States", "ID": "Indonesia", "BR": "Brazil", "DE": "Germany", "TR": "Turkey", "SA": "Saudi Arabia", "FR": "France",
-           "PH": "Philippines", "MY": "Malaysia", "GB": "United Kingdom", "ES": "Spain", "PK": "Pakistan", "BD": "Bangladesh", "LK": "Sri Lanka",
-           "RU": "Russia", "EG": "Egypt", "MX": "Mexico", "VN": "Vietnam", "TH": "Thailand", "AE": "United Arab Emirates", "CA": "Canada", "AU": "Australia",
-           "JP": "Japan", "KR": "South Korea"}
-OTHER_CC = [c for c in COUNTRY if c != "IN"]
-LANG = {"IN": ["Tamil", "Tamil", "Tamil", "English", "Hindi", "Telugu", "Malayalam"], "US": ["English"], "ID": ["Indonesian"], "BR": ["Portuguese"],
-        "DE": ["German", "English"], "TR": ["Turkish"], "SA": ["Arabic"], "FR": ["French"], "PH": ["Filipino", "English"], "MY": ["Malay", "English"],
-        "GB": ["English"], "ES": ["Spanish"], "PK": ["Urdu", "English"], "BD": ["Bengali"], "LK": ["Tamil", "English"], "RU": ["Russian"], "EG": ["Arabic"],
-        "MX": ["Spanish"], "VN": ["Vietnamese"], "TH": ["Thai"], "AE": ["Arabic", "English"], "CA": ["English", "French"], "AU": ["English"],
-        "JP": ["Japanese"], "KR": ["Korean"]}
-POOL = 250
-CLANLV = {1: 3, 2: 4, 3: 2, 4: 8, 5: 2, 6: 2, 7: 12, 8: 4, 9: 12, 10: 9, 11: 7, 12: 4, 13: 8, 14: 13, 15: 9, 16: 8, 17: 10, 18: 11, 19: 9, 20: 7, 21: 8, 22: 5, 23: 5, 24: 4, 25: 6, 26: 6, 27: 6, 28: 6, 29: 8, 30: 4}      # clan-level badge pictures in img/clanlv: L<level>-1.webp ... (the real clan badge frame of that level)
+# country -> name, languages. The bot clans follow the player share of every country (PCT below, 195 countries) by population.
+COUNTRY = {
+    "IN": "India",
+    "CN": "China",
+    "US": "United States",
+    "ID": "Indonesia",
+    "PK": "Pakistan",
+    "NG": "Nigeria",
+    "BR": "Brazil",
+    "BD": "Bangladesh",
+    "RU": "Russia",
+    "ET": "Ethiopia",
+    "MX": "Mexico",
+    "JP": "Japan",
+    "EG": "Egypt",
+    "PH": "Philippines",
+    "CD": "DR Congo",
+    "VN": "Vietnam",
+    "IR": "Iran",
+    "TR": "Turkey",
+    "DE": "Germany",
+    "TH": "Thailand",
+    "GB": "United Kingdom",
+    "TZ": "Tanzania",
+    "FR": "France",
+    "ZA": "South Africa",
+    "IT": "Italy",
+    "KE": "Kenya",
+    "MM": "Myanmar",
+    "CO": "Colombia",
+    "KR": "South Korea",
+    "ES": "Spain",
+    "DZ": "Algeria",
+    "AR": "Argentina",
+    "IQ": "Iraq",
+    "AF": "Afghanistan",
+    "CA": "Canada",
+    "PL": "Poland",
+    "MA": "Morocco",
+    "UA": "Ukraine",
+    "SA": "Saudi Arabia",
+    "PE": "Peru",
+    "UZ": "Uzbekistan",
+    "MY": "Malaysia",
+    "GH": "Ghana",
+    "NP": "Nepal",
+    "VE": "Venezuela",
+    "AU": "Australia",
+    "LK": "Sri Lanka",
+    "CL": "Chile",
+    "KZ": "Kazakhstan",
+    "NL": "Netherlands",
+    "AE": "United Arab Emirates"
+}
+COUNTRY.update({
+    "AD": "Andorra",
+    "AG": "Antigua & Barbuda",
+    "AL": "Albania",
+    "AM": "Armenia",
+    "AO": "Angola",
+    "AT": "Austria",
+    "AZ": "Azerbaijan",
+    "BA": "Bosnia & Herzegovina",
+    "BB": "Barbados",
+    "BE": "Belgium",
+    "BF": "Burkina Faso",
+    "BG": "Bulgaria",
+    "BH": "Bahrain",
+    "BI": "Burundi",
+    "BJ": "Benin",
+    "BN": "Brunei",
+    "BO": "Bolivia",
+    "BS": "Bahamas",
+    "BT": "Bhutan",
+    "BW": "Botswana",
+    "BY": "Belarus",
+    "BZ": "Belize",
+    "CF": "Central African Republic",
+    "CG": "Republic of the Congo",
+    "CH": "Switzerland",
+    "CI": "Ivory Coast",
+    "CM": "Cameroon",
+    "CR": "Costa Rica",
+    "CU": "Cuba",
+    "CV": "Cape Verde",
+    "CY": "Cyprus",
+    "CZ": "Czech Republic",
+    "DJ": "Djibouti",
+    "DK": "Denmark",
+    "DM": "Dominica",
+    "DO": "Dominican Republic",
+    "EC": "Ecuador",
+    "EE": "Estonia",
+    "ER": "Eritrea",
+    "FI": "Finland",
+    "FJ": "Fiji",
+    "FM": "Micronesia",
+    "GA": "Gabon",
+    "GD": "Grenada",
+    "GE": "Georgia",
+    "GM": "Gambia",
+    "GN": "Guinea",
+    "GQ": "Equatorial Guinea",
+    "GR": "Greece",
+    "GT": "Guatemala",
+    "GW": "Guinea-Bissau",
+    "GY": "Guyana",
+    "HN": "Honduras",
+    "HR": "Croatia",
+    "HT": "Haiti",
+    "HU": "Hungary",
+    "IE": "Ireland",
+    "IL": "Israel",
+    "IS": "Iceland",
+    "JM": "Jamaica",
+    "JO": "Jordan",
+    "KG": "Kyrgyzstan",
+    "KH": "Cambodia",
+    "KI": "Kiribati",
+    "KM": "Comoros",
+    "KN": "Saint Kitts & Nevis",
+    "KP": "North Korea",
+    "KW": "Kuwait",
+    "LA": "Laos",
+    "LB": "Lebanon",
+    "LC": "Saint Lucia",
+    "LI": "Liechtenstein",
+    "LR": "Liberia",
+    "LS": "Lesotho",
+    "LT": "Lithuania",
+    "LU": "Luxembourg",
+    "LV": "Latvia",
+    "LY": "Libya",
+    "MC": "Monaco",
+    "MD": "Moldova",
+    "ME": "Montenegro",
+    "MG": "Madagascar",
+    "MH": "Marshall Islands",
+    "MK": "North Macedonia",
+    "ML": "Mali",
+    "MN": "Mongolia",
+    "MR": "Mauritania",
+    "MT": "Malta",
+    "MU": "Mauritius",
+    "MV": "Maldives",
+    "MW": "Malawi",
+    "MZ": "Mozambique",
+    "NA": "Namibia",
+    "NE": "Niger",
+    "NI": "Nicaragua",
+    "NO": "Norway",
+    "NR": "Nauru",
+    "NZ": "New Zealand",
+    "OM": "Oman",
+    "PA": "Panama",
+    "PG": "Papua New Guinea",
+    "PS": "Palestine",
+    "PT": "Portugal",
+    "PW": "Palau",
+    "PY": "Paraguay",
+    "QA": "Qatar",
+    "RO": "Romania",
+    "RS": "Serbia",
+    "RW": "Rwanda",
+    "SB": "Solomon Islands",
+    "SC": "Seychelles",
+    "SD": "Sudan",
+    "SE": "Sweden",
+    "SG": "Singapore",
+    "SI": "Slovenia",
+    "SK": "Slovakia",
+    "SL": "Sierra Leone",
+    "SM": "San Marino",
+    "SN": "Senegal",
+    "SO": "Somalia",
+    "SR": "Suriname",
+    "SS": "South Sudan",
+    "ST": "Sao Tome & Principe",
+    "SV": "El Salvador",
+    "SY": "Syria",
+    "SZ": "Eswatini",
+    "TD": "Chad",
+    "TG": "Togo",
+    "TJ": "Tajikistan",
+    "TL": "Timor-Leste",
+    "TM": "Turkmenistan",
+    "TN": "Tunisia",
+    "TO": "Tonga",
+    "TT": "Trinidad & Tobago",
+    "TV": "Tuvalu",
+    "UG": "Uganda",
+    "UY": "Uruguay",
+    "VA": "Vatican City",
+    "VC": "St. Vincent & Grenadines",
+    "VU": "Vanuatu",
+    "WS": "Samoa",
+    "YE": "Yemen",
+    "ZM": "Zambia",
+    "ZW": "Zimbabwe",
+})   # the rest of the 195 countries of the player-share list
+LANG = {
+    "IN": ['Tamil', 'Tamil', 'Tamil', 'English', 'Hindi', 'Telugu', 'Malayalam'],
+    "CN": ['Chinese'],
+    "US": ['English'],
+    "ID": ['Indonesian'],
+    "PK": ['Urdu', 'English'],
+    "NG": ['English'],
+    "BR": ['Portuguese'],
+    "BD": ['Bengali'],
+    "RU": ['Russian'],
+    "ET": ['English'],
+    "MX": ['Spanish'],
+    "JP": ['Japanese'],
+    "EG": ['Arabic'],
+    "PH": ['Filipino', 'English'],
+    "CD": ['French'],
+    "VN": ['Vietnamese'],
+    "IR": ['Persian'],
+    "TR": ['Turkish'],
+    "DE": ['German', 'English'],
+    "TH": ['Thai'],
+    "GB": ['English'],
+    "TZ": ['English'],
+    "FR": ['French'],
+    "ZA": ['English'],
+    "IT": ['Italian'],
+    "KE": ['English'],
+    "MM": ['English'],
+    "CO": ['Spanish'],
+    "KR": ['Korean'],
+    "ES": ['Spanish'],
+    "DZ": ['Arabic', 'French'],
+    "AR": ['Spanish'],
+    "IQ": ['Arabic'],
+    "AF": ['English'],
+    "CA": ['English', 'French'],
+    "PL": ['Polish'],
+    "MA": ['Arabic', 'French'],
+    "UA": ['Ukrainian', 'Russian'],
+    "SA": ['Arabic'],
+    "PE": ['Spanish'],
+    "UZ": ['Russian'],
+    "MY": ['Malay', 'English'],
+    "GH": ['English'],
+    "NP": ['English'],
+    "VE": ['Spanish'],
+    "AU": ['English'],
+    "LK": ['Tamil', 'English'],
+    "CL": ['Spanish'],
+    "KZ": ['Russian'],
+    "NL": ['Dutch', 'English'],
+    "AE": ['Arabic', 'English']
+}
+# Share of the Clash of Clans players of each country, in % (the "195 countries player percentage" list: the top 7 are verified, the rest estimated;
+# "<0.01" is written as 0.01). The bot clans are split by these numbers, so the shares do not have to add up to exactly 100.
+PCT = {
+    "US": 15.5, "IN": 13.1, "ID": 10.0, "TR": 6.0, "BR": 5.6, "DE": 3.5, "CN": 3.2, "GB": 3.0, "RU": 2.5, "PH": 2.4, "MX": 2.3, "JP": 1.9, "FR": 1.8,
+    "IR": 1.6, "CA": 1.5, "VN": 1.3, "ES": 1.3, "SA": 1.1, "IT": 1.1, "EG": 1.1, "AU": 1.05, "KR": 1.0, "MY": 0.85, "PL": 0.85, "AR": 0.85, "TH": 0.8,
+    "CO": 0.8, "IQ": 0.7, "PK": 0.65, "MA": 0.65, "BD": 0.55, "NL": 0.55, "DZ": 0.55, "MM": 0.5, "UA": 0.45, "CL": 0.45, "ZA": 0.45, "PE": 0.4,
+    "NP": 0.35, "RO": 0.35, "LK": 0.3, "SE": 0.3, "VE": 0.3, "NG": 0.3, "AE": 0.28, "BE": 0.25, "AF": 0.22, "GR": 0.22, "EC": 0.22, "TN": 0.22,
+    "NZ": 0.22, "CZ": 0.2, "SY": 0.18, "PT": 0.18, "AT": 0.16, "CH": 0.15, "DO": 0.15, "JO": 0.14, "HU": 0.14, "FI": 0.14, "DK": 0.13, "LB": 0.12,
+    "NO": 0.12, "GT": 0.12, "LY": 0.12, "KH": 0.11, "IE": 0.11, "SG": 0.1, "CR": 0.1, "KE": 0.1, "BO": 0.09, "KZ": 0.08, "RS": 0.08, "SV": 0.08,
+    "UZ": 0.07, "BG": 0.07, "HN": 0.07, "GH": 0.07, "KW": 0.06, "HR": 0.06, "PA": 0.06, "PY": 0.06, "UY": 0.06, "OM": 0.05, "QA": 0.05, "SK": 0.05,
+    "BY": 0.05, "NI": 0.05, "ET": 0.05, "YE": 0.04, "CU": 0.04, "SD": 0.04, "AZ": 0.03, "LT": 0.03, "SI": 0.03, "JM": 0.03, "CI": 0.03, "SN": 0.03,
+    "KG": 0.02, "IL": 0.02, "LV": 0.02, "EE": 0.02, "BA": 0.02, "AL": 0.02, "TT": 0.02, "HT": 0.02, "CM": 0.02, "TZ": 0.02, "UG": 0.02, "BH": 0.01,
+    "GE": 0.01, "AM": 0.01, "MN": 0.01, "LA": 0.01, "TJ": 0.01, "TM": 0.01, "BN": 0.01, "MV": 0.01, "BT": 0.01, "TL": 0.01, "PS": 0.01, "MK": 0.01,
+    "MD": 0.01, "CY": 0.01, "LU": 0.01, "MT": 0.01, "IS": 0.01, "ME": 0.01, "AD": 0.01, "MC": 0.01, "LI": 0.01, "SM": 0.01, "VA": 0.01, "BS": 0.01,
+    "BB": 0.01, "BZ": 0.01, "GY": 0.01, "SR": 0.01, "LC": 0.01, "GD": 0.01, "VC": 0.01, "AG": 0.01, "DM": 0.01, "KN": 0.01, "AO": 0.01, "ZW": 0.01,
+    "ZM": 0.01, "MZ": 0.01, "MG": 0.01, "MU": 0.01, "BW": 0.01, "NA": 0.01, "ML": 0.01, "BF": 0.01, "NE": 0.01, "GN": 0.01, "BJ": 0.01, "TG": 0.01,
+    "RW": 0.01, "SO": 0.01, "MR": 0.01, "GA": 0.01, "CG": 0.01, "CD": 0.01, "MW": 0.01, "SL": 0.01, "LR": 0.01, "TD": 0.01, "CF": 0.01, "ER": 0.01,
+    "SS": 0.01, "DJ": 0.01, "GM": 0.01, "GW": 0.01, "GQ": 0.01, "LS": 0.01, "SZ": 0.01, "BI": 0.01, "KM": 0.01, "CV": 0.01, "ST": 0.01, "SC": 0.01,
+    "PG": 0.01, "FJ": 0.01, "SB": 0.01, "VU": 0.01, "WS": 0.01, "KI": 0.01, "FM": 0.01, "TO": 0.01, "MH": 0.01, "PW": 0.01, "TV": 0.01, "NR": 0.01,
+    "KP": 0.0,
+}
+CCV = 5          # version of the country split below (changing it re-splits every bot clan)
+
+
+
+def cc_weights():
+    tot = sum(PCT.values())
+    return {c: v / tot for c, v in PCT.items()}
+
+
+def cc_pick(r):
+    x, acc = r.random(), 0.0
+    for c, w in cc_weights().items():
+        acc += w
+        if x < acc:
+            return c
+    return "IN"
+
+
+def cc_split(tags):
+    """{tag: country} for ALL the given bot clans: by the player share of every country in PCT (largest-remainder), shuffled by tag so it never follows strength."""
+    n = len(tags)
+    w = cc_weights()
+    base = {c: int(w[c] * n) for c in w}
+    for c in sorted(w, key=lambda c: -(w[c] * n - base[c]))[: n - sum(base.values())]:
+        base[c] += 1
+    slots = [c for c in sorted(base) for _ in range(base[c])]
+    _rng("ccslots", n).shuffle(slots)
+    order = sorted(tags, key=lambda t: hashlib.md5(("cc|" + t).encode()).hexdigest())
+    return dict(zip(order, slots))
+
+
+POOL = 360
+# The badge pictures that really exist in img/clanlv (level -> picture numbers). A level with no picture uses the nearest level that has some.
+# When you add pictures to img/clanlv, add them here too.
+CLANLV = {1: [1, 2, 3], 2: [1, 2, 3, 4], 3: [1, 2], 4: [1, 2, 3, 4, 5, 6, 7, 8], 5: [1, 2], 6: [1, 2], 7: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], 8: [1, 2, 3, 4], 9: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], 10: [1, 2, 3, 4, 5, 6, 7, 8, 9], 11: [1, 2, 3, 4, 5, 6, 7], 12: [1, 2, 3, 4], 13: [1, 2, 3, 4, 5, 6, 7, 8], 14: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13], 15: [1, 2, 3, 4, 5, 6, 7, 8, 9], 16: [1, 2, 3, 4, 5, 6, 7, 8], 17: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], 18: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], 19: [1, 2, 3, 4, 5, 6, 7, 8, 9], 20: [1, 2, 3, 4, 5, 6, 7], 21: [1, 2, 3, 4, 5, 6, 7, 8], 22: [1, 2, 3, 4, 5], 23: [1, 2, 3, 4, 5], 24: [1, 2, 3, 4], 25: [1, 2, 3, 4, 5, 6], 26: [1, 2, 3, 4, 5, 6], 27: [1, 2, 3, 4, 5, 6], 28: [1, 2, 3, 4, 5, 6], 29: [1, 2, 3, 4, 5, 6, 7, 8], 30: [1, 2, 3, 4]}
+
+
+def _badge_pool(lv):
+    if CLANLV.get(lv):
+        return [(lv, k) for k in CLANLV[lv]]
+    pool = []
+    for L in sorted(CLANLV, key=lambda x: (abs(x - lv), -x)):
+        pool += [(L, k) for k in CLANLV[L]]
+        if len(pool) >= 6:
+            break
+    return pool
 
 
 def badge_for(tag, level):
-    """The badge picture of a bot clan: always a picture of ITS clan level, picked by the tag so it never changes."""
+    """The badge picture of a bot clan: a picture of ITS clan level (or the nearest level that has pictures), picked by the tag so it never changes."""
     lv = max(1, min(30, int(level or 10)))
-    n = CLANLV.get(lv, 0)
-    return f"img/clanlv/L{lv}-{int(hashlib.md5(str(tag).encode()).hexdigest(), 16) % n + 1}.webp" if n else ""
+    pool = _badge_pool(lv)
+    if not pool:
+        return ""
+    L, k = pool[int(hashlib.md5(str(tag).encode()).hexdigest(), 16) % len(pool)]
+    return f"img/clanlv/L{L}-{k}.webp"
 
 
 OPEN_STRONG = ["Serious war & CWL clan.", "Top Tamil war clan.", "Max base only, no rushed bases.", "Competitive clan, daily wars, CWL Champion push.",
@@ -112,14 +423,85 @@ def week_of(now=None):
     return (d - EPOCH).days // 7
 
 
+def _recountry(d):
+    """One-off (and for new bots): give every bot clan its country from cc_split(). A bot that moves between the Tamil and the non-Tamil group gets new player names
+    (same tags, same stats) and a matching description, so a Brazilian clan does not keep Tamil names."""
+    tags = list(d["bots"])
+    want = cc_split(tags)
+    for t, x in d["bots"].items():
+        cc = want[t]
+        old = x.get("cc") or ""
+        if cc != old:
+            x["cc"], x["loc"] = cc, COUNTRY[cc]
+            x["lang"] = _rng("lang", t, cc).choice(LANG.get(cc, ["English"]))
+            if (cc in ("IN", "LK")) != (old in ("IN", "LK")):
+                r = _rng("rename", t, cc)
+                used = set()
+                for m in x.get("members", []):
+                    m["n"] = _name(r, used, cc in ("IN", "LK"))
+                x["desc"] = _desc(r, x.get("level", 4), cc in ("IN", "LK"))
+        x["ccv"] = CCV
+
+
+PARTS = 6
+PART_FMT = "bots_{}.json"                  # bots.json is kept in 6 parts: part 1 also holds plan, frozen, ramp and pool
+_SAVED = {}
+
+
+def _shard(tag):
+    return sum(ord(c) for c in str(tag).upper().lstrip("#")) % PARTS + 1
+
+
+def _part_names():
+    return [PART_FMT.format(i) for i in range(1, PARTS + 1)]
+
+
+def _read_parts():
+    names = _part_names()
+    if not os.path.exists(names[0]):          # not split yet: read the old single file once
+        try:
+            return json.load(open(FILE, encoding="utf-8"))
+        except (OSError, ValueError):
+            return {}
+    d = {"bots": {}, "wars": {}}
+    for i, n in enumerate(names):
+        try:
+            part = json.load(open(n, encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        d["bots"].update(part.get("bots") or {})
+        d["wars"].update(part.get("wars") or {})
+        if i == 0:
+            d.update({k: v for k, v in part.items() if k not in ("bots", "wars")})
+    return d
+
+
+def _stamp():
+    out = []
+    for n in _part_names() + [FILE]:
+        try:
+            st = os.stat(n)
+            out.append((st.st_mtime_ns, st.st_size))
+        except OSError:
+            out.append(None)
+    return tuple(out)
+
+
+def _cached():
+    """The bot data, read again only when a file changed (read-only use: info() and war())."""
+    st = _stamp()
+    if _WC["B"] is None or _WC["stamp"] != st:
+        _WC["B"], _WC["stamp"] = load(), st
+    return _WC["B"]
+
+
 def load():
-    try:
-        d = json.load(open(FILE, encoding="utf-8"))
-    except (OSError, ValueError):
-        d = {}
+    d = _read_parts()
     for k in ("bots", "plan", "frozen", "wars"):
         d.setdefault(k, {})
     d.setdefault("pool", [])
+    if any(x.get("ccv") != CCV for x in d["bots"].values()):
+        _recountry(d)
     for t, x in d["bots"].items():                  # every bot shows the badge of its own clan level
         want = badge_for(t, x.get("clanLevel"))
         if want and x.get("badge") != want:
@@ -128,11 +510,24 @@ def load():
 
 
 def save(d):
-    json.dump(d, open(FILE, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    parts = [{"bots": {}, "wars": {}} for _ in range(PARTS)]
+    for t, b in d.get("bots", {}).items():
+        parts[_shard(t) - 1]["bots"][t] = b
+    for k, w in d.get("wars", {}).items():
+        parts[_shard(k.split("|")[0]) - 1]["wars"][k] = w
+    for k, v in d.items():
+        if k not in ("bots", "wars"):
+            parts[0][k] = v
+    for i, part in enumerate(parts):
+        n = PART_FMT.format(i + 1)
+        txt = json.dumps(part, ensure_ascii=False, separators=(",", ":"))
+        if _SAVED.get(n) != txt:                      # only a changed part is written (and committed)
+            open(n, "w", encoding="utf-8").write(txt)
+            _SAVED[n] = txt
 
 
 def info(tag, B=None):
-    return ((B or load())["bots"]).get(str(tag).upper())
+    return ((B or _cached())["bots"]).get(str(tag).upper())
 
 
 # ---------------------------------------------------------------- strength levels
@@ -180,7 +575,7 @@ def _name(r, used, tamil):
         elif s == 15: v = f"Mr_{n}"
         elif s == 16: v = f"{n}_{r.choice(['07', '18', '24', '99', '777'])}"
         else: v = f"{r.choice(WORDS)}_{r.randint(1, 999)}"
-        if not v[-1].isdigit() and r.random() < .85:                  # most gamer names carry a number: far fewer doubles over 250 clans
+        if not v[-1].isdigit() and r.random() < .85:                  # most gamer names carry a number: far fewer doubles over 360 clans
             v += r.choice(["", "_"]) + str(r.choice([r.randint(1, 99), r.randint(100, 9999)]))
         if v not in used:
             used.add(v)
@@ -355,7 +750,7 @@ def build(tag, name, level, badge="", cc=None, wk=None, fk="pool"):
     r = _rng("bot2", tag)
     wk = week_of() if wk is None else wk
     if not cc:
-        cc = "IN" if r.random() < .68 else r.choice(OTHER_CC)
+        cc = cc_pick(_rng("cc", tag))
     tamil = cc in ("IN", "LK")
     lo, hi = {1: (35, 46), 2: (36, 47), 3: (38, 48), 4: (40, 49), 5: (42, 50), 6: (44, 50), 7: (46, 50)}[level]
     n = r.randint(lo, hi)
@@ -366,7 +761,7 @@ def build(tag, name, level, badge="", cc=None, wk=None, fk="pool"):
         members.append(_player(r, f"#BOT{tag[4:]}{j:02d}", _name(r, used, tamil if r.random() < .93 else not tamil), th, rushed))
     age = max(.5, r.uniform(.6, 2.6) + (level - 1) * .38 + r.uniform(-.3, .3))
     created = (datetime.date(2026, 12, 1) - datetime.timedelta(days=int(age * 365))).isoformat()
-    c = dict(tag=tag, name=name, level=level, badge=badge, cc=cc, members=members, bot=True, ver=VER, wk=wk, nx=n, cr=created)
+    c = dict(tag=tag, name=name, level=level, badge=badge, cc=cc, members=members, bot=True, ver=VER, wk=wk, nx=n, cr=created, ccv=CCV)
     _assign(r, c)
     ms = c["members"]
     med = sorted(m["tr"] for m in ms)[len(ms) // 4]
@@ -413,21 +808,43 @@ def upgrade(B):
 
 
 def ensure_pool(B=None, n=POOL):
-    """The permanent pool of 250 bot clans (shown in the Teams list). Always the same clans, created once and kept in bots.json."""
+    """The permanent pool of 360 bot clans (shown in the Teams list). Always the same clans, created once and kept in bots.json."""
     own = B is None
     B = B or load()
     if B.get("ver") != VER and B["bots"]:
         upgrade(B)
     changed = False
     if len(B["pool"]) < n:
-        plv = _pool_levels(n)
-        for i in range(n):
-            tag = "#BOT" + hashlib.sha256(f"pool|{i}".encode()).hexdigest()[:6].upper()
+        tags = ["#BOT" + hashlib.sha256(f"pool|{i}".encode()).hexdigest()[:6].upper() for i in range(n)]
+        new = [i for i, t in enumerate(tags) if t not in B["pool"]]
+        q = _quota(n, [LV[k]["share"] for k in range(1, 8)])        # the whole pool follows the bell curve: the new bots get the levels that are still missing
+        have = {k: 0 for k in range(1, 8)}
+        for t in B["pool"]:
+            lv = (B["bots"].get(t) or {}).get("level")
+            if lv in have:
+                have[lv] += 1
+        plv = {}
+        lack = [k for k in range(1, 8) for _ in range(max(0, q[k - 1] - have[k]))]
+        if len(lack) != len(new):
+            lack = _pool_levels(n)[: len(new)]
+        _rng("lvnew", n, len(new)).shuffle(lack)
+        for i, lv in zip(new, lack):
+            plv[i] = lv
+        taken = {x.get("name") for x in B["bots"].values()}
+        for i in new:
+            tag = tags[i]
             if tag not in B["pool"]:
                 b = make("pool", i, plv[i])
+                r = _rng("pname", tag)                                   # a new clan never takes a name that another bot clan already has
+                for _ in range(60):
+                    if b["name"] not in taken:
+                        break
+                    b["name"] = f"{r.choice(CITY)} {r.choice(TAIL_C)}" if r.random() < .6 else f"{r.choice(FIRST)} {r.choice(SECOND)}"
+                taken.add(b["name"])
                 B["bots"].setdefault(b["tag"], b)
                 B["pool"].append(b["tag"])
         B["ver"] = VER
+        _recountry(B)                                                    # the countries of the whole pool follow the PCT shares exactly
         changed = True
     if own and changed:
         save(B)
@@ -643,15 +1060,15 @@ def ramp_tick(B, fk, cap, nreal, now):
     return [p["tag"] for p in joined.get(fk, [])][: max(0, cap - nreal)]
 
 
-def fill(key, real, cap, month, now):
+def fill(key, real, cap, month, now, day=11, taken=()):
     """Final clan list of one tournament. real = registered clan tags, cap = clans needed, month = 'YYYY-MM' (None = no bots),
-    now = UTC string. Bots join one by one between 10:00 and 12:00 UTC on the 11th (a few earlier). At 12:00 the list is frozen."""
+    now = UTC string. Bots join one by one between 09:00 and 11:00 UTC on the given day (default the 11th; Academy uses the 21st) (a few earlier). At 11:00 the list is frozen."""
     real = list(real)
     if not month:
         return real
     try:
         y, m = map(int, month.split("-"))
-        start = datetime.datetime(y, m, 11, 10, tzinfo=datetime.timezone.utc)
+        start = datetime.datetime(y, m, day, 9, tzinfo=datetime.timezone.utc)      # registration closes at 11:00 UTC, the league starts at 12:00
     except (ValueError, AttributeError):
         return real
     end = start + datetime.timedelta(hours=2)
@@ -666,12 +1083,13 @@ def fill(key, real, cap, month, now):
     if fr:
         return fr["real"] + fr["bots"]
     real = real[:cap]
-    ramp = ramp_tick(B, fk, cap, len(real), now)          # bots that joined during the registration days
+    taken = set(taken) | set(real)                    # a filler is never a clan that is already in this list or ranked elsewhere
+    ramp = [t for t in ramp_tick(B, fk, cap, len(real), now) if t not in taken]          # bots that joined during the registration days
     if n < start:
         if ramp:
             save(B)
         return real + ramp
-    ramp_plan = [dict(tag=t, at=p["at"]) for t, p in zip(ramp, B["ramp"]["joined"].get(fk, []))]
+    ramp_plan = [p for p in B["ramp"]["joined"].get(fk, []) if p["tag"] in ramp]
     need = cap - len(real)
     if need <= 0:
         if n >= end:
@@ -681,14 +1099,18 @@ def fill(key, real, cap, month, now):
     plan = B["plan"].get(fk)
     if not plan:
         r = _rng("join", fk)
-        offs = sorted(r.uniform(4, 116) for _ in range(cap))        # minutes after 10:00: a few at a time, never all together
+        offs = sorted(r.uniform(4, 116) for _ in range(cap))        # minutes after 09:00: a few at a time, never all together
         lv = _levels(cap, fk)
         plan = B["plan"][fk] = list(ramp_plan)                       # the bots that already joined stay; the rest join on the start day
         for i in range(len(plan), cap):
-            b = _take(B, fk, i, lv[i], extra=[p["tag"] for p in plan])
+            b = _take(B, fk, i, lv[i], extra=[p["tag"] for p in plan] + list(taken))
             plan.append(dict(tag=b["tag"], at=(start + datetime.timedelta(minutes=offs[i])).strftime(UTC)))
         save(B)
-    use = plan[:need]
+    while sum(p["tag"] not in taken for p in plan) < need:             # a planned bot that is ranked elsewhere is replaced
+        b = _take(B, fk, len(plan), 4, extra=[p["tag"] for p in plan] + list(taken))
+        plan.append(dict(tag=b["tag"], at=start.strftime(UTC)))
+        save(B)
+    use = [p for p in plan if p["tag"] not in taken][:need]
     if n >= end:
         B["frozen"][fk] = dict(real=real, bots=[p["tag"] for p in use])
         save(B)
@@ -697,15 +1119,18 @@ def fill(key, real, cap, month, now):
 
 
 # ---------------------------------------------------------------- wars
+_WC = {"stamp": None, "B": None}
+
+
 def war(tag, w, now, size):
     """The simulated war of a bot in a fixture window w = (start, end) UTC strings. None while the window is still open."""
-    B = load()
+    B = _cached()                                          # the bot files are big: read again only when a file changed
     b = (B["bots"]).get(str(tag).upper())
     if not b or not w or now <= w[1]:
         return None
     key = f"{str(tag).upper()}|{w[0]}|{int(size)}"
     if key in B["wars"]:                                   # a finished bot war is stored forever, like a real clan's war
-        return B["wars"][key]
+        return json.loads(json.dumps(B["wars"][key]))
     if b.get("ver") != VER:
         ensure_pool(B)
         b = B["bots"][str(tag).upper()]
@@ -713,7 +1138,8 @@ def war(tag, w, now, size):
     res = _simulate(b, tag, w, size)
     B["wars"][key] = res
     save(B)
-    return res
+    _WC["stamp"] = _stamp()
+    return json.loads(json.dumps(res))
 
 
 def _p(att_th, def_th, skill, lvl, form, hot):
