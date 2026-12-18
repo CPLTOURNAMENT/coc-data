@@ -87,6 +87,8 @@ jobs:
         run: python fantasy_notify.py || true
         env:
           FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+      - name: Stamp status.json (tells the site whether data.json changed)
+        run: python status_stamp.py
       - run: |
           git config user.name "tcpl-bot"
           git config user.email "bot@users.noreply.github.com"
