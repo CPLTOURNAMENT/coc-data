@@ -1,97 +1,97 @@
 WarID,Tournament,Stage,War start (UTC),Team A,Team B,Stars A,Stars B,Destruction A %,Destruction B %,State,Attacks per member
-15-01,15,league,2026-12-11T12:00:00.000Z,Wild Barbarians,Iron Sharks,27,31,66.33,77.13,Final,2
-15-02,15,league,2026-12-11T12:00:00.000Z,Royal Giants,Lunar Reapers,23,32,62.87,80.8,Final,2
-15-03,15,league,2026-12-11T12:00:00.000Z,Night Wolves,Blazing Wolves,33,12,80.27,38.73,Final,2
-15-04,15,league,2026-12-11T12:00:00.000Z,Brave Eagles,Dark Archers,23,27,63.2,68.2,Final,2
-15-05,15,league,2026-12-13T12:00:00.000Z,Wild Barbarians,Lunar Reapers,30,22,71,59.2,Final,2
-15-06,15,league,2026-12-13T12:00:00.000Z,Iron Sharks,Blazing Wolves,36,19,85.93,52.73,Final,2
-15-07,15,league,2026-12-13T12:00:00.000Z,Royal Giants,Dark Archers,37,44,85.73,99,Final,2
-15-08,15,league,2026-12-13T12:00:00.000Z,Night Wolves,Brave Eagles,26,30,66,74.8,Final,2
-15-09,15,league,2026-12-15T12:00:00.000Z,Wild Barbarians,Blazing Wolves,18,19,48.27,51.27,Final,2
-15-10,15,league,2026-12-15T12:00:00.000Z,Lunar Reapers,Dark Archers,35,25,80.53,64,Final,2
-15-11,15,league,2026-12-15T12:00:00.000Z,Iron Sharks,Brave Eagles,37,23,85.73,61.53,Final,2
-15-12,15,league,2026-12-15T12:00:00.000Z,Royal Giants,Night Wolves,28,35,67.67,80.67,Final,2
-15-13,15,league,2026-12-17T12:00:00.000Z,Wild Barbarians,Dark Archers,31,45,75.4,100,Final,2
-15-14,15,league,2026-12-17T12:00:00.000Z,Blazing Wolves,Brave Eagles,11,30,35.93,71.87,Final,2
-15-15,15,league,2026-12-17T12:00:00.000Z,Lunar Reapers,Night Wolves,27,30,66.33,70.87,Final,2
-15-16,15,league,2026-12-17T12:00:00.000Z,Iron Sharks,Royal Giants,30,25,72.73,61.8,Final,2
-20-01,20,league,2026-12-11T12:00:00.000Z,Crimson Eagles,Night Sharks,38,30,69.8,59.1,Final,2
-20-02,20,league,2026-12-11T12:00:00.000Z,Ember Phoenix,Ancient Wizards #BOT41F09F,41,32,73.5,59.85,Final,2
-20-03,20,league,2026-12-11T12:00:00.000Z,Ancient Wizards,Royal Sharks,37,58,66.1,97.8,Final,2
-20-04,20,league,2026-12-11T12:00:00.000Z,Wicked Sharks,Blazing Raiders,11,32,30.75,64.25,Final,2
-20-05,20,league,2026-12-13T12:00:00.000Z,Crimson Eagles,Ancient Wizards #BOT41F09F,45,38,79.65,71.4,Final,2
-20-06,20,league,2026-12-13T12:00:00.000Z,Night Sharks,Royal Sharks,51,35,88.7,66.45,Final,2
-20-07,20,league,2026-12-13T12:00:00.000Z,Ember Phoenix,Blazing Raiders,32,49,58.35,83.8,Final,2
-20-08,20,league,2026-12-13T12:00:00.000Z,Ancient Wizards,Wicked Sharks,30,20,57.7,44.55,Final,2
-20-09,20,league,2026-12-15T12:00:00.000Z,Crimson Eagles,Royal Sharks,32,49,61.65,86.2,Final,2
-20-10,20,league,2026-12-15T12:00:00.000Z,Ancient Wizards #BOT41F09F,Blazing Raiders,41,36,73.8,64.7,Final,2
-20-11,20,league,2026-12-15T12:00:00.000Z,Night Sharks,Wicked Sharks,52,16,88.85,39.75,Final,2
-20-12,20,league,2026-12-15T12:00:00.000Z,Ember Phoenix,Ancient Wizards,48,30,83.95,57.4,Final,2
-20-13,20,league,2026-12-17T12:00:00.000Z,Crimson Eagles,Blazing Raiders,52,43,90.5,76.7,Final,2
-20-14,20,league,2026-12-17T12:00:00.000Z,Royal Sharks,Wicked Sharks,37,20,67.8,46.55,Final,2
-20-15,20,league,2026-12-17T12:00:00.000Z,Ancient Wizards #BOT41F09F,Ancient Wizards,39,54,68.05,93.45,Final,2
-20-16,20,league,2026-12-17T12:00:00.000Z,Night Sharks,Ember Phoenix,41,31,77.75,60.7,Final,2
-25-01,25,league,2026-12-11T12:00:00.000Z,Ancient Hunters,Venom Hunters,48,36,71.08,55.84,Final,2
-25-02,25,league,2026-12-11T12:00:00.000Z,Royal Giants,Wild Lions,53,44,77.2,69.32,Final,2
-25-03,25,league,2026-12-11T12:00:00.000Z,Ember Warriors,Solar Cobras,51,45,76.24,65.84,Final,2
-25-04,25,league,2026-12-11T12:00:00.000Z,Ancient Lions,Brave Cobras,42,12,63.04,29.24,Final,2
-25-05,25,league,2026-12-13T12:00:00.000Z,Ancient Hunters,Wild Lions,46,39,64.92,60.8,Final,2
-25-06,25,league,2026-12-13T12:00:00.000Z,Venom Hunters,Solar Cobras,71,38,94.96,59.36,Final,2
-25-07,25,league,2026-12-13T12:00:00.000Z,Royal Giants,Brave Cobras,58,29,81.32,46.8,Final,2
-25-08,25,league,2026-12-13T12:00:00.000Z,Ember Warriors,Ancient Lions,46,74,66.12,99.84,Final,2
-25-09,25,league,2026-12-15T12:00:00.000Z,Ancient Hunters,Solar Cobras,38,43,60.16,66.04,Final,2
-25-10,25,league,2026-12-15T12:00:00.000Z,Wild Lions,Brave Cobras,64,21,89.2,37.6,Final,2
-25-11,25,league,2026-12-15T12:00:00.000Z,Venom Hunters,Ancient Lions,38,47,59.08,67.64,Final,2
-25-12,25,league,2026-12-15T12:00:00.000Z,Royal Giants,Ember Warriors,50,48,74.12,71.76,Final,2
-25-13,25,league,2026-12-17T12:00:00.000Z,Ancient Hunters,Brave Cobras,46,19,66.6,37.88,Final,2
-25-14,25,league,2026-12-17T12:00:00.000Z,Solar Cobras,Ancient Lions,43,62,65.08,87.36,Final,2
-25-15,25,league,2026-12-17T12:00:00.000Z,Wild Lions,Ember Warriors,52,48,74.32,71.68,Final,2
-25-16,25,league,2026-12-17T12:00:00.000Z,Venom Hunters,Royal Giants,43,41,64.16,62.96,Final,2
-30-01,30,league,2026-12-11T12:00:00.000Z,Ember Titans,Solar Rebels,40,69,51.97,82.4,Final,2
-30-02,30,league,2026-12-11T12:00:00.000Z,Crimson Warriors,Storm Ninjas,42,52,55.03,64.6,Final,2
-30-03,30,league,2026-12-11T12:00:00.000Z,Phantom Archers,Steel Sharks,61,66,76.5,76.97,Final,2
-30-04,30,league,2026-12-11T12:00:00.000Z,Night Sharks,Lunar Reapers,74,44,85.3,59,Final,2
-30-05,30,league,2026-12-13T12:00:00.000Z,Ember Titans,Storm Ninjas,30,45,43.87,56,Final,2
-30-06,30,league,2026-12-13T12:00:00.000Z,Solar Rebels,Steel Sharks,64,55,76.2,66.77,Final,2
-30-07,30,league,2026-12-13T12:00:00.000Z,Crimson Warriors,Lunar Reapers,55,59,66.97,73.47,Final,2
-30-08,30,league,2026-12-13T12:00:00.000Z,Phantom Archers,Night Sharks,57,45,69.4,60.13,Final,2
-30-09,30,league,2026-12-15T12:00:00.000Z,Ember Titans,Steel Sharks,32,61,46.87,74.3,Final,2
-30-10,30,league,2026-12-15T12:00:00.000Z,Storm Ninjas,Lunar Reapers,60,68,72.3,84.43,Final,2
-30-11,30,league,2026-12-15T12:00:00.000Z,Solar Rebels,Night Sharks,44,66,57.87,78.97,Final,2
-30-12,30,league,2026-12-15T12:00:00.000Z,Crimson Warriors,Phantom Archers,72,59,83.1,72.33,Final,2
-30-13,30,league,2026-12-17T12:00:00.000Z,Ember Titans,Lunar Reapers,33,53,47.5,65.87,Final,2
-30-14,30,league,2026-12-17T12:00:00.000Z,Steel Sharks,Night Sharks,60,51,72.5,67.37,Final,2
-30-15,30,league,2026-12-17T12:00:00.000Z,Storm Ninjas,Phantom Archers,87,63,97.17,74.73,Final,2
-30-16,30,league,2026-12-17T12:00:00.000Z,Solar Rebels,Crimson Warriors,60,64,75.07,79.27,Final,2
-40-01,40,league,2026-12-11T12:00:00.000Z,Frost Ninjas,Titan Archers,61,30,59.2,37.7,Final,2
-40-02,40,league,2026-12-11T12:00:00.000Z,Golden Wizards,Grand Archers,85,91,76.92,83.28,Final,2
-40-03,40,league,2026-12-11T12:00:00.000Z,Ember Vikings,Shadow Knights,66,67,61.27,63.8,Final,2
-40-04,40,league,2026-12-11T12:00:00.000Z,Wicked Kings,Night Ninjas,83,100,76.35,87.03,Final,2
-40-05,40,league,2026-12-13T12:00:00.000Z,Frost Ninjas,Grand Archers,73,72,68.03,68.53,Final,2
-40-06,40,league,2026-12-13T12:00:00.000Z,Titan Archers,Shadow Knights,30,78,35.88,70.65,Final,2
-40-07,40,league,2026-12-13T12:00:00.000Z,Golden Wizards,Night Ninjas,83,79,74.58,72.9,Final,2
-40-08,40,league,2026-12-13T12:00:00.000Z,Ember Vikings,Wicked Kings,94,76,83.08,68.25,Final,2
-40-09,40,league,2026-12-15T12:00:00.000Z,Frost Ninjas,Shadow Knights,88,56,79.35,56.6,Final,2
-40-10,40,league,2026-12-15T12:00:00.000Z,Grand Archers,Night Ninjas,62,81,61.27,73.4,Final,2
-40-11,40,league,2026-12-15T12:00:00.000Z,Titan Archers,Wicked Kings,28,66,33.77,60.9,Final,2
-40-12,40,league,2026-12-15T12:00:00.000Z,Golden Wizards,Ember Vikings,111,61,94.12,57.6,Final,2
-40-13,40,league,2026-12-17T12:00:00.000Z,Frost Ninjas,Night Ninjas,81,109,73.72,92.03,Final,2
-40-14,40,league,2026-12-17T12:00:00.000Z,Shadow Knights,Wicked Kings,77,88,70.4,78.25,Final,2
-40-15,40,league,2026-12-17T12:00:00.000Z,Grand Archers,Ember Vikings,67,79,62.23,72.47,Final,2
-40-16,40,league,2026-12-17T12:00:00.000Z,Titan Archers,Golden Wizards,30,109,35.15,94.55,Final,2
-50-01,50,league,2026-12-11T12:00:00.000Z,Crimson Phoenix,Brave Wizards,118,126,82.46,86.62,Final,2
-50-02,50,league,2026-12-11T12:00:00.000Z,Silent Raiders,Iron Reapers,118,85,82.88,63.68,Final,2
-50-03,50,league,2026-12-11T12:00:00.000Z,Shadow Kings,Lunar Warriors,69,118,54.8,83.32,Final,2
-50-04,50,league,2026-12-11T12:00:00.000Z,Venom Rebels,Shadow Guardians,84,97,64.88,69.9,Final,2
-50-05,50,league,2026-12-13T12:00:00.000Z,Crimson Phoenix,Iron Reapers,142,90,96.66,66.4,Final,2
-50-06,50,league,2026-12-13T12:00:00.000Z,Brave Wizards,Lunar Warriors,88,103,66.84,75.24,Final,2
-50-07,50,league,2026-12-13T12:00:00.000Z,Silent Raiders,Shadow Guardians,110,91,78.06,68.76,Final,2
-50-08,50,league,2026-12-13T12:00:00.000Z,Shadow Kings,Venom Rebels,105,52,76.18,45.18,Final,2
-50-09,50,league,2026-12-15T12:00:00.000Z,Crimson Phoenix,Lunar Warriors,101,98,72.3,72.04,Final,2
-50-10,50,league,2026-12-15T12:00:00.000Z,Iron Reapers,Shadow Guardians,110,92,81,69.92,Final,2
-50-11,50,league,2026-12-15T12:00:00.000Z,Brave Wizards,Venom Rebels,94,49,72,44.92,Final,2
-50-12,50,league,2026-12-15T12:00:00.000Z,Silent Raiders,Shadow Kings,99,109,70.34,79.7,Final,2
-50-13,50,league,2026-12-17T12:00:00.000Z,Crimson Phoenix,Shadow Guardians,112,85,80.04,63.68,Final,2
-50-14,50,league,2026-12-17T12:00:00.000Z,Lunar Warriors,Venom Rebels,117,47,82.64,42.54,Final,2
-50-15,50,league,2026-12-17T12:00:00.000Z,Iron Reapers,Shadow Kings,101,108,72.7,78.3,Final,2
-50-16,50,league,2026-12-17T12:00:00.000Z,Brave Wizards,Silent Raiders,77,133,60.08,90.76,Final,2
+15-01,15,league,2026-12-11T12:00:00.000Z,Liberty Legends,Atlanta Apex,27,31,66.33,77.13,Final,2
+15-02,15,league,2026-12-11T12:00:00.000Z,American Outlaws,Freedom Fighters,23,32,62.87,80.8,Final,2
+15-03,15,league,2026-12-11T12:00:00.000Z,Seattle Storm,Dallas Dynamos,33,12,80.27,38.73,Final,2
+15-04,15,league,2026-12-11T12:00:00.000Z,Yankee Raiders,Denver Dragoons,23,27,63.2,68.2,Final,2
+15-05,15,league,2026-12-13T12:00:00.000Z,Liberty Legends,Freedom Fighters,30,22,71,59.2,Final,2
+15-06,15,league,2026-12-13T12:00:00.000Z,Atlanta Apex,Dallas Dynamos,36,19,85.93,52.73,Final,2
+15-07,15,league,2026-12-13T12:00:00.000Z,American Outlaws,Denver Dragoons,37,44,85.73,99,Final,2
+15-08,15,league,2026-12-13T12:00:00.000Z,Seattle Storm,Yankee Raiders,26,30,66,74.8,Final,2
+15-09,15,league,2026-12-15T12:00:00.000Z,Liberty Legends,Dallas Dynamos,18,19,48.27,51.27,Final,2
+15-10,15,league,2026-12-15T12:00:00.000Z,Freedom Fighters,Denver Dragoons,35,25,80.53,64,Final,2
+15-11,15,league,2026-12-15T12:00:00.000Z,Atlanta Apex,Yankee Raiders,37,23,85.73,61.53,Final,2
+15-12,15,league,2026-12-15T12:00:00.000Z,American Outlaws,Seattle Storm,28,35,67.67,80.67,Final,2
+15-13,15,league,2026-12-17T12:00:00.000Z,Liberty Legends,Denver Dragoons,31,45,75.4,100,Final,2
+15-14,15,league,2026-12-17T12:00:00.000Z,Dallas Dynamos,Yankee Raiders,11,30,35.93,71.87,Final,2
+15-15,15,league,2026-12-17T12:00:00.000Z,Freedom Fighters,Seattle Storm,27,30,66.33,70.87,Final,2
+15-16,15,league,2026-12-17T12:00:00.000Z,Atlanta Apex,American Outlaws,30,25,72.73,61.8,Final,2
+20-01,20,league,2026-12-11T12:00:00.000Z,US Warlords,Capitol Crushers,38,30,69.8,59.1,Final,2
+20-02,20,league,2026-12-11T12:00:00.000Z,Crimson Tide US,Red White & Boom,41,32,73.5,59.85,Final,2
+20-03,20,league,2026-12-11T12:00:00.000Z,Rogue Squadron US,Arizona Renegades,37,58,66.1,97.8,Final,2
+20-04,20,league,2026-12-11T12:00:00.000Z,Eagle Empire,Omega Americans,11,32,30.75,64.25,Final,2
+20-05,20,league,2026-12-13T12:00:00.000Z,US Warlords,Red White & Boom,45,38,79.65,71.4,Final,2
+20-06,20,league,2026-12-13T12:00:00.000Z,Capitol Crushers,Arizona Renegades,51,35,88.7,66.45,Final,2
+20-07,20,league,2026-12-13T12:00:00.000Z,Crimson Tide US,Omega Americans,32,49,58.35,83.8,Final,2
+20-08,20,league,2026-12-13T12:00:00.000Z,Rogue Squadron US,Eagle Empire,30,20,57.7,44.55,Final,2
+20-09,20,league,2026-12-15T12:00:00.000Z,US Warlords,Arizona Renegades,32,49,61.65,86.2,Final,2
+20-10,20,league,2026-12-15T12:00:00.000Z,Red White & Boom,Omega Americans,41,36,73.8,64.7,Final,2
+20-11,20,league,2026-12-15T12:00:00.000Z,Capitol Crushers,Eagle Empire,52,16,88.85,39.75,Final,2
+20-12,20,league,2026-12-15T12:00:00.000Z,Crimson Tide US,Rogue Squadron US,48,30,83.95,57.4,Final,2
+20-13,20,league,2026-12-17T12:00:00.000Z,US Warlords,Omega Americans,52,43,90.5,76.7,Final,2
+20-14,20,league,2026-12-17T12:00:00.000Z,Arizona Renegades,Eagle Empire,37,20,67.8,46.55,Final,2
+20-15,20,league,2026-12-17T12:00:00.000Z,Red White & Boom,Rogue Squadron US,39,54,68.05,93.45,Final,2
+20-16,20,league,2026-12-17T12:00:00.000Z,Capitol Crushers,Crimson Tide US,41,31,77.75,60.7,Final,2
+25-01,25,league,2026-12-11T12:00:00.000Z,Titan Legion US,Shadow Ops USA,48,36,71.08,55.84,Final,2
+25-02,25,league,2026-12-11T12:00:00.000Z,West Coast Warriors,Route 66 Raiders,53,44,77.2,69.32,Final,2
+25-03,25,league,2026-12-11T12:00:00.000Z,Founding Fathers,Midwest Madness,51,45,76.24,65.84,Final,2
+25-04,25,league,2026-12-11T12:00:00.000Z,Vanguard US,Dominators US,42,12,63.04,29.24,Final,2
+25-05,25,league,2026-12-13T12:00:00.000Z,Titan Legion US,Route 66 Raiders,46,39,64.92,60.8,Final,2
+25-06,25,league,2026-12-13T12:00:00.000Z,Shadow Ops USA,Midwest Madness,71,38,94.96,59.36,Final,2
+25-07,25,league,2026-12-13T12:00:00.000Z,West Coast Warriors,Dominators US,58,29,81.32,46.8,Final,2
+25-08,25,league,2026-12-13T12:00:00.000Z,Founding Fathers,Vanguard US,46,74,66.12,99.84,Final,2
+25-09,25,league,2026-12-15T12:00:00.000Z,Titan Legion US,Midwest Madness,38,43,60.16,66.04,Final,2
+25-10,25,league,2026-12-15T12:00:00.000Z,Route 66 Raiders,Dominators US,64,21,89.2,37.6,Final,2
+25-11,25,league,2026-12-15T12:00:00.000Z,Shadow Ops USA,Vanguard US,38,47,59.08,67.64,Final,2
+25-12,25,league,2026-12-15T12:00:00.000Z,West Coast Warriors,Founding Fathers,50,48,74.12,71.76,Final,2
+25-13,25,league,2026-12-17T12:00:00.000Z,Titan Legion US,Dominators US,46,19,66.6,37.88,Final,2
+25-14,25,league,2026-12-17T12:00:00.000Z,Midwest Madness,Vanguard US,43,62,65.08,87.36,Final,2
+25-15,25,league,2026-12-17T12:00:00.000Z,Route 66 Raiders,Founding Fathers,52,48,74.32,71.68,Final,2
+25-16,25,league,2026-12-17T12:00:00.000Z,Shadow Ops USA,West Coast Warriors,43,41,64.16,62.96,Final,2
+30-01,30,league,2026-12-11T12:00:00.000Z,Northern Ice CoC,Mayan Warriors,40,69,51.97,82.4,Final,2
+30-02,30,league,2026-12-11T12:00:00.000Z,Midnight Cowboys,Silicon Valley CoC,42,52,55.03,64.6,Final,2
+30-03,30,league,2026-12-11T12:00:00.000Z,Valor USA,Tijuana Tornadoes,61,66,76.5,76.97,Final,2
+30-04,30,league,2026-12-11T12:00:00.000Z,Havoc US,Vancouver Vipers,74,44,85.3,59,Final,2
+30-05,30,league,2026-12-13T12:00:00.000Z,Northern Ice CoC,Silicon Valley CoC,30,45,43.87,56,Final,2
+30-06,30,league,2026-12-13T12:00:00.000Z,Mayan Warriors,Tijuana Tornadoes,64,55,76.2,66.77,Final,2
+30-07,30,league,2026-12-13T12:00:00.000Z,Midnight Cowboys,Vancouver Vipers,55,59,66.97,73.47,Final,2
+30-08,30,league,2026-12-13T12:00:00.000Z,Valor USA,Havoc US,57,45,69.4,60.13,Final,2
+30-09,30,league,2026-12-15T12:00:00.000Z,Northern Ice CoC,Tijuana Tornadoes,32,61,46.87,74.3,Final,2
+30-10,30,league,2026-12-15T12:00:00.000Z,Silicon Valley CoC,Vancouver Vipers,60,68,72.3,84.43,Final,2
+30-11,30,league,2026-12-15T12:00:00.000Z,Mayan Warriors,Havoc US,44,66,57.87,78.97,Final,2
+30-12,30,league,2026-12-15T12:00:00.000Z,Midnight Cowboys,Valor USA,72,59,83.1,72.33,Final,2
+30-13,30,league,2026-12-17T12:00:00.000Z,Northern Ice CoC,Vancouver Vipers,33,53,47.5,65.87,Final,2
+30-14,30,league,2026-12-17T12:00:00.000Z,Tijuana Tornadoes,Havoc US,60,51,72.5,67.37,Final,2
+30-15,30,league,2026-12-17T12:00:00.000Z,Silicon Valley CoC,Valor USA,87,63,97.17,74.73,Final,2
+30-16,30,league,2026-12-17T12:00:00.000Z,Mayan Warriors,Midnight Cowboys,60,64,75.07,79.27,Final,2
+40-01,40,league,2026-12-11T12:00:00.000Z,El Chapo's Army,Andes Assassins,61,30,59.2,37.7,Final,2
+40-02,40,league,2026-12-11T12:00:00.000Z,Empire State CoC,Sao Paulo Syndicate,85,91,76.92,83.28,Final,2
+40-03,40,league,2026-12-11T12:00:00.000Z,Ottawa Outlaws,Samba Strikers,66,67,61.27,63.8,Final,2
+40-04,40,league,2026-12-11T12:00:00.000Z,Pacific Northwest,Heartland Heroes,83,100,76.35,87.03,Final,2
+40-05,40,league,2026-12-13T12:00:00.000Z,El Chapo's Army,Sao Paulo Syndicate,73,72,68.03,68.53,Final,2
+40-06,40,league,2026-12-13T12:00:00.000Z,Andes Assassins,Samba Strikers,30,78,35.88,70.65,Final,2
+40-07,40,league,2026-12-13T12:00:00.000Z,Empire State CoC,Heartland Heroes,83,79,74.58,72.9,Final,2
+40-08,40,league,2026-12-13T12:00:00.000Z,Ottawa Outlaws,Pacific Northwest,94,76,83.08,68.25,Final,2
+40-09,40,league,2026-12-15T12:00:00.000Z,El Chapo's Army,Samba Strikers,88,56,79.35,56.6,Final,2
+40-10,40,league,2026-12-15T12:00:00.000Z,Sao Paulo Syndicate,Heartland Heroes,62,81,61.27,73.4,Final,2
+40-11,40,league,2026-12-15T12:00:00.000Z,Andes Assassins,Pacific Northwest,28,66,33.77,60.9,Final,2
+40-12,40,league,2026-12-15T12:00:00.000Z,Empire State CoC,Ottawa Outlaws,111,61,94.12,57.6,Final,2
+40-13,40,league,2026-12-17T12:00:00.000Z,El Chapo's Army,Heartland Heroes,81,109,73.72,92.03,Final,2
+40-14,40,league,2026-12-17T12:00:00.000Z,Samba Strikers,Pacific Northwest,77,88,70.4,78.25,Final,2
+40-15,40,league,2026-12-17T12:00:00.000Z,Sao Paulo Syndicate,Ottawa Outlaws,67,79,62.23,72.47,Final,2
+40-16,40,league,2026-12-17T12:00:00.000Z,Andes Assassins,Empire State CoC,30,109,35.15,94.55,Final,2
+50-01,50,league,2026-12-11T12:00:00.000Z,Aztec Empire,Selva Savages,118,126,82.46,86.62,Final,2
+50-02,50,league,2026-12-11T12:00:00.000Z,Amazon Apex,Patagonia Predators,118,85,82.88,63.68,Final,2
+50-03,50,league,2026-12-11T12:00:00.000Z,Favela Fighters,Buenos Aires Brawlers,69,118,54.8,83.32,Final,2
+50-04,50,league,2026-12-11T12:00:00.000Z,Lima Legends,Tango Titans,84,97,64.88,69.9,Final,2
+50-05,50,league,2026-12-13T12:00:00.000Z,Aztec Empire,Patagonia Predators,142,90,96.66,66.4,Final,2
+50-06,50,league,2026-12-13T12:00:00.000Z,Selva Savages,Buenos Aires Brawlers,88,103,66.84,75.24,Final,2
+50-07,50,league,2026-12-13T12:00:00.000Z,Amazon Apex,Tango Titans,110,91,78.06,68.76,Final,2
+50-08,50,league,2026-12-13T12:00:00.000Z,Favela Fighters,Lima Legends,105,52,76.18,45.18,Final,2
+50-09,50,league,2026-12-15T12:00:00.000Z,Aztec Empire,Buenos Aires Brawlers,101,98,72.3,72.04,Final,2
+50-10,50,league,2026-12-15T12:00:00.000Z,Patagonia Predators,Tango Titans,110,92,81,69.92,Final,2
+50-11,50,league,2026-12-15T12:00:00.000Z,Selva Savages,Lima Legends,94,49,72,44.92,Final,2
+50-12,50,league,2026-12-15T12:00:00.000Z,Amazon Apex,Favela Fighters,99,109,70.34,79.7,Final,2
+50-13,50,league,2026-12-17T12:00:00.000Z,Aztec Empire,Tango Titans,112,85,80.04,63.68,Final,2
+50-14,50,league,2026-12-17T12:00:00.000Z,Buenos Aires Brawlers,Lima Legends,117,47,82.64,42.54,Final,2
+50-15,50,league,2026-12-17T12:00:00.000Z,Patagonia Predators,Favela Fighters,101,108,72.7,78.3,Final,2
+50-16,50,league,2026-12-17T12:00:00.000Z,Selva Savages,Amazon Apex,77,133,60.08,90.76,Final,2
