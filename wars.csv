@@ -19,6 +19,10 @@ WarID,Tournament,Stage,War start (UTC),Team A,Team B,Stars A,Stars B,Destruction
 15-18,15,league,2026-12-19T12:00:00.000Z,Denver Dragoons,Seattle Storm,32,37,78.67,84.4,Final,2
 15-19,15,league,2026-12-19T12:00:00.000Z,Dallas Dynamos,American Outlaws,11,30,33.2,71.27,Final,2
 15-20,15,league,2026-12-19T12:00:00.000Z,Freedom Fighters,Atlanta Apex,25,27,62.73,69.13,Final,2
+15-21,15,league,2026-12-21T12:00:00.000Z,Liberty Legends,Seattle Storm,30,44,74.33,98.07,Final,2
+15-22,15,league,2026-12-21T12:00:00.000Z,Yankee Raiders,American Outlaws,33,26,78.07,64,Final,2
+15-23,15,league,2026-12-21T12:00:00.000Z,Denver Dragoons,Atlanta Apex,31,33,75.27,80.6,Final,2
+15-24,15,league,2026-12-21T12:00:00.000Z,Dallas Dynamos,Freedom Fighters,14,35,43.13,83.47,Final,2
 20-01,20,league,2026-12-11T12:00:00.000Z,US Warlords,Capitol Crushers,38,30,69.8,59.1,Final,2
 20-02,20,league,2026-12-11T12:00:00.000Z,Crimson Tide US,Red White & Boom,41,32,73.5,59.85,Final,2
 20-03,20,league,2026-12-11T12:00:00.000Z,Rogue Squadron US,Arizona Renegades,37,58,66.1,97.8,Final,2
@@ -39,6 +43,10 @@ WarID,Tournament,Stage,War start (UTC),Team A,Team B,Stars A,Stars B,Destruction
 20-18,20,league,2026-12-19T12:00:00.000Z,Omega Americans,Rogue Squadron US,34,31,64.5,62.55,Final,2
 20-19,20,league,2026-12-19T12:00:00.000Z,Arizona Renegades,Crimson Tide US,33,38,59.1,71.15,Final,2
 20-20,20,league,2026-12-19T12:00:00.000Z,Red White & Boom,Capitol Crushers,42,40,78.15,74.25,Final,2
+20-21,20,league,2026-12-21T12:00:00.000Z,US Warlords,Rogue Squadron US,33,39,62.1,72.35,Final,2
+20-22,20,league,2026-12-21T12:00:00.000Z,Eagle Empire,Crimson Tide US,17,31,40.95,60.4,Final,2
+20-23,20,league,2026-12-21T12:00:00.000Z,Omega Americans,Capitol Crushers,45,41,81.7,76.8,Final,2
+20-24,20,league,2026-12-21T12:00:00.000Z,Arizona Renegades,Red White & Boom,49,45,86.5,81.7,Final,2
 25-01,25,league,2026-12-11T12:00:00.000Z,Titan Legion US,Shadow Ops USA,48,36,71.08,55.84,Final,2
 25-02,25,league,2026-12-11T12:00:00.000Z,West Coast Warriors,Route 66 Raiders,53,44,77.2,69.32,Final,2
 25-03,25,league,2026-12-11T12:00:00.000Z,Founding Fathers,Midwest Madness,51,45,76.24,65.84,Final,2
@@ -59,6 +67,10 @@ WarID,Tournament,Stage,War start (UTC),Team A,Team B,Stars A,Stars B,Destruction
 25-18,25,league,2026-12-19T12:00:00.000Z,Dominators US,Founding Fathers,26,46,43.88,67.08,Final,2
 25-19,25,league,2026-12-19T12:00:00.000Z,Midwest Madness,West Coast Warriors,49,43,71.52,62.88,Final,2
 25-20,25,league,2026-12-19T12:00:00.000Z,Route 66 Raiders,Shadow Ops USA,50,47,74.04,68.36,Final,2
+25-21,25,league,2026-12-21T12:00:00.000Z,Titan Legion US,Founding Fathers,44,45,67.72,67.24,Final,2
+25-22,25,league,2026-12-21T12:00:00.000Z,Vanguard US,West Coast Warriors,42,40,65.92,59.12,Final,2
+25-23,25,league,2026-12-21T12:00:00.000Z,Dominators US,Shadow Ops USA,37,46,60.92,69.8,Final,2
+25-24,25,league,2026-12-21T12:00:00.000Z,Midwest Madness,Route 66 Raiders,38,46,59.68,68.68,Final,2
 30-01,30,league,2026-12-11T12:00:00.000Z,Northern Ice CoC,Mayan Warriors,40,69,51.97,82.4,Final,2
 30-02,30,league,2026-12-11T12:00:00.000Z,Midnight Cowboys,Silicon Valley CoC,42,52,55.03,64.6,Final,2
 30-03,30,league,2026-12-11T12:00:00.000Z,Valor USA,Tijuana Tornadoes,61,66,76.5,76.97,Final,2
@@ -79,6 +91,10 @@ WarID,Tournament,Stage,War start (UTC),Team A,Team B,Stars A,Stars B,Destruction
 30-18,30,league,2026-12-19T12:00:00.000Z,Vancouver Vipers,Valor USA,48,66,60.37,78.93,Final,2
 30-19,30,league,2026-12-19T12:00:00.000Z,Tijuana Tornadoes,Midnight Cowboys,71,40,83.33,53.83,Final,2
 30-20,30,league,2026-12-19T12:00:00.000Z,Silicon Valley CoC,Mayan Warriors,49,62,61.6,76.37,Final,2
+30-21,30,league,2026-12-21T12:00:00.000Z,Northern Ice CoC,Valor USA,33,0,48.17,0,Final,2
+30-22,30,league,2026-12-21T12:00:00.000Z,Havoc US,Midnight Cowboys,59,56,69.9,70.7,Final,2
+30-23,30,league,2026-12-21T12:00:00.000Z,Vancouver Vipers,Mayan Warriors,50,55,63.27,68.27,Final,2
+30-24,30,league,2026-12-21T12:00:00.000Z,Tijuana Tornadoes,Silicon Valley CoC,50,54,65.9,70.17,Final,2
 40-01,40,league,2026-12-11T12:00:00.000Z,El Chapo's Army,Andes Assassins,61,30,59.2,37.7,Final,2
 40-02,40,league,2026-12-11T12:00:00.000Z,Empire State CoC,Sao Paulo Syndicate,85,91,76.92,83.28,Final,2
 40-03,40,league,2026-12-11T12:00:00.000Z,Ottawa Outlaws,Samba Strikers,66,67,61.27,63.8,Final,2
@@ -99,6 +115,10 @@ WarID,Tournament,Stage,War start (UTC),Team A,Team B,Stars A,Stars B,Destruction
 40-18,40,league,2026-12-19T12:00:00.000Z,Heartland Heroes,Ottawa Outlaws,106,0,91.38,0,Final,2
 40-19,40,league,2026-12-19T12:00:00.000Z,Samba Strikers,Empire State CoC,86,90,80.67,80.88,Final,2
 40-20,40,league,2026-12-19T12:00:00.000Z,Sao Paulo Syndicate,Andes Assassins,61,37,58.77,41.88,Final,2
+40-21,40,league,2026-12-21T12:00:00.000Z,El Chapo's Army,Ottawa Outlaws,62,52,61.25,51.77,Final,2
+40-22,40,league,2026-12-21T12:00:00.000Z,Pacific Northwest,Empire State CoC,76,84,71.83,75.17,Final,2
+40-23,40,league,2026-12-21T12:00:00.000Z,Heartland Heroes,Andes Assassins,62,38,60.67,42.7,Final,2
+40-24,40,league,2026-12-21T12:00:00.000Z,Samba Strikers,Sao Paulo Syndicate,70,86,67.03,76.35,Final,2
 50-01,50,league,2026-12-11T12:00:00.000Z,Aztec Empire,Selva Savages,118,126,82.46,86.62,Final,2
 50-02,50,league,2026-12-11T12:00:00.000Z,Amazon Apex,Patagonia Predators,118,85,82.88,63.68,Final,2
 50-03,50,league,2026-12-11T12:00:00.000Z,Favela Fighters,Buenos Aires Brawlers,69,118,54.8,83.32,Final,2
@@ -119,3 +139,7 @@ WarID,Tournament,Stage,War start (UTC),Team A,Team B,Stars A,Stars B,Destruction
 50-18,50,league,2026-12-19T12:00:00.000Z,Tango Titans,Favela Fighters,0,92,0,65.6,Final,2
 50-19,50,league,2026-12-19T12:00:00.000Z,Buenos Aires Brawlers,Amazon Apex,93,106,68.9,75.88,Final,2
 50-20,50,league,2026-12-19T12:00:00.000Z,Patagonia Predators,Selva Savages,81,92,62.12,69.22,Final,2
+50-21,50,league,2026-12-21T12:00:00.000Z,Aztec Empire,Favela Fighters,86,90,63.64,67.68,Final,2
+50-22,50,league,2026-12-21T12:00:00.000Z,Lima Legends,Amazon Apex,29,78,29.5,57.36,Final,2
+50-23,50,league,2026-12-21T12:00:00.000Z,Tango Titans,Selva Savages,97,86,69,65.02,Final,2
+50-24,50,league,2026-12-21T12:00:00.000Z,Buenos Aires Brawlers,Patagonia Predators,93,87,72.2,67.76,Final,2
