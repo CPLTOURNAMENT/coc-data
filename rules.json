@@ -3,7 +3,7 @@
   "section": "About MSK Tournaments",
   "items": [
    "MSK Tournaments runs Clash of Clans clan-war leagues and cups. A clan plays its own real wars in the game, and this site reads the results from the official Clash of Clans API. Nobody types a score by hand.",
-   "There are four parts. CPL (Clash Premier League) has 6 formats: CPL 15, 20, 25, 30, 40 and 50, where the number is the war size (for example CPL 15 = 15 vs 15). Each format is played in 6 regional leagues (US, Americas, South Asia, Asia-Pacific, Europe, MENA & Africa) with 8 clans in each league. The Academy has 5v5 and 10v10 friendly-war tournaments. Internal 5v5 is a tournament inside your own clan. The MSK Trophy has the World Cup 30v30, the Mini World Cup 15v15, the Knockout and the Foursquare.",
+   "There are five parts. CPL (Clan Premier League) has only two tournaments, CPL 15v15 and CPL 30v30, played in March, June, September and December. The Leagues are 6 regional leagues (US, Americas, South Asia, Asia-Pacific, Europe, MENA & Africa), each with war sizes 15, 20, 25, 30, 40 and 50 and 8 clans in each. The Academy has 5v5 and 10v10 friendly-war tournaments. Internal 5v5 is a tournament inside your own clan. The MSK Trophy has the World Cup 30v30, the Mini World Cup 15v15, the Knockout and the Foursquare.",
    "By taking part, a clan agrees to all of these rules. The admin can update the rules; the version on this page is the one that counts."
   ]
  },
@@ -65,8 +65,8 @@
  {
   "section": "War days and war time",
   "items": [
-   "CPL wars are started between 12:00 and 18:00 UTC. The site shows every time in YOUR OWN time zone, taken from your phone or computer. For example 12:00–18:00 UTC is 5:30 pm to 11:30 pm in India, and 12:00 noon to 6:00 pm in London (winter). The time zone name is written next to the time.",
-   "CPL wars are on every second day, the odd days from the 11th to the 27th of the month. A league has 28 fixtures in total, so 7 for each clan.",
+   "League wars are started between 12:00 and 18:00 UTC. The site shows every time in YOUR OWN time zone, taken from your phone or computer. For example 12:00–18:00 UTC is 5:30 pm to 11:30 pm in India, and 12:00 noon to 6:00 pm in London (winter). The time zone name is written next to the time.",
+   "League wars are on every second day, the odd days from the 11th to the 27th of the month. A league has 28 fixtures in total, so 7 for each clan.",
    "Academy 5v5 is played every day from the 11th to the 20th, and Academy 10v10 every day from the 21st to the 30th. Academy wars are friendly wars (see the Academy section).",
    "MSK Trophy: the qualification and the World Cup start on the 11th (see MSK Trophy), the Knockout is played from the 11th to the 19th and the Foursquare starts on the 21st. Every war must start inside the slot of its round.",
    "The next month opens for selection when a month is over, so you always see 3 months ahead."
@@ -102,7 +102,7 @@
    "5v5 is played from the 11th to the 20th and 10v10 from the 21st to the 30th, one war every day.",
    "Only clans approved by the admin or a co-admin can play in the Academy.",
    "Only FRIENDLY wars count. A friendly war is started between 00:00 and 03:00 UTC, the preparation ends between 03:00 and 06:00 UTC and the battle ends by 24:00 UTC. A regular war, or a friendly war outside these times, scores 0.",
-   "An Academy clan can join CPL, MSK Trophy or Internal 5v5 only with the approval of an admin."
+   "An Academy clan can join a League, MSK Trophy or Internal 5v5 only with the approval of an admin."
   ]
  },
  {
