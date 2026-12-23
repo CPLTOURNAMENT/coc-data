@@ -1,145 +1,865 @@
 WarID,Tournament,Stage,War start (UTC),Team A,Team B,Stars A,Stars B,Destruction A %,Destruction B %,State,Attacks per member
-15-01,15,league,2026-12-11T12:00:00.000Z,Liberty Legends,Atlanta Apex,27,31,66.33,77.13,Final,2
-15-02,15,league,2026-12-11T12:00:00.000Z,American Outlaws,Freedom Fighters,23,32,62.87,80.8,Final,2
-15-03,15,league,2026-12-11T12:00:00.000Z,Seattle Storm,Dallas Dynamos,33,12,80.27,38.73,Final,2
-15-04,15,league,2026-12-11T12:00:00.000Z,Yankee Raiders,Denver Dragoons,23,27,63.2,68.2,Final,2
-15-05,15,league,2026-12-13T12:00:00.000Z,Liberty Legends,Freedom Fighters,30,22,71,59.2,Final,2
-15-06,15,league,2026-12-13T12:00:00.000Z,Atlanta Apex,Dallas Dynamos,36,19,85.93,52.73,Final,2
-15-07,15,league,2026-12-13T12:00:00.000Z,American Outlaws,Denver Dragoons,37,44,85.73,99,Final,2
-15-08,15,league,2026-12-13T12:00:00.000Z,Seattle Storm,Yankee Raiders,26,30,66,74.8,Final,2
-15-09,15,league,2026-12-15T12:00:00.000Z,Liberty Legends,Dallas Dynamos,18,19,48.27,51.27,Final,2
-15-10,15,league,2026-12-15T12:00:00.000Z,Freedom Fighters,Denver Dragoons,35,25,80.53,64,Final,2
-15-11,15,league,2026-12-15T12:00:00.000Z,Atlanta Apex,Yankee Raiders,37,23,85.73,61.53,Final,2
-15-12,15,league,2026-12-15T12:00:00.000Z,American Outlaws,Seattle Storm,28,35,67.67,80.67,Final,2
-15-13,15,league,2026-12-17T12:00:00.000Z,Liberty Legends,Denver Dragoons,31,45,75.4,100,Final,2
-15-14,15,league,2026-12-17T12:00:00.000Z,Dallas Dynamos,Yankee Raiders,11,30,35.93,71.87,Final,2
-15-15,15,league,2026-12-17T12:00:00.000Z,Freedom Fighters,Seattle Storm,27,30,66.33,70.87,Final,2
-15-16,15,league,2026-12-17T12:00:00.000Z,Atlanta Apex,American Outlaws,30,25,72.73,61.8,Final,2
-15-17,15,league,2026-12-19T12:00:00.000Z,Liberty Legends,Yankee Raiders,32,29,77.27,75.87,Final,2
-15-18,15,league,2026-12-19T12:00:00.000Z,Denver Dragoons,Seattle Storm,32,37,78.67,84.4,Final,2
-15-19,15,league,2026-12-19T12:00:00.000Z,Dallas Dynamos,American Outlaws,11,30,33.2,71.27,Final,2
-15-20,15,league,2026-12-19T12:00:00.000Z,Freedom Fighters,Atlanta Apex,25,27,62.73,69.13,Final,2
-15-21,15,league,2026-12-21T12:00:00.000Z,Liberty Legends,Seattle Storm,30,44,74.33,98.07,Final,2
-15-22,15,league,2026-12-21T12:00:00.000Z,Yankee Raiders,American Outlaws,33,26,78.07,64,Final,2
-15-23,15,league,2026-12-21T12:00:00.000Z,Denver Dragoons,Atlanta Apex,31,33,75.27,80.6,Final,2
-15-24,15,league,2026-12-21T12:00:00.000Z,Dallas Dynamos,Freedom Fighters,14,35,43.13,83.47,Final,2
-20-01,20,league,2026-12-11T12:00:00.000Z,US Warlords,Capitol Crushers,38,30,69.8,59.1,Final,2
-20-02,20,league,2026-12-11T12:00:00.000Z,Crimson Tide US,Red White & Boom,41,32,73.5,59.85,Final,2
-20-03,20,league,2026-12-11T12:00:00.000Z,Rogue Squadron US,Arizona Renegades,37,58,66.1,97.8,Final,2
-20-04,20,league,2026-12-11T12:00:00.000Z,Eagle Empire,Omega Americans,11,32,30.75,64.25,Final,2
-20-05,20,league,2026-12-13T12:00:00.000Z,US Warlords,Red White & Boom,45,38,79.65,71.4,Final,2
-20-06,20,league,2026-12-13T12:00:00.000Z,Capitol Crushers,Arizona Renegades,51,35,88.7,66.45,Final,2
-20-07,20,league,2026-12-13T12:00:00.000Z,Crimson Tide US,Omega Americans,32,49,58.35,83.8,Final,2
-20-08,20,league,2026-12-13T12:00:00.000Z,Rogue Squadron US,Eagle Empire,30,20,57.7,44.55,Final,2
-20-09,20,league,2026-12-15T12:00:00.000Z,US Warlords,Arizona Renegades,32,49,61.65,86.2,Final,2
-20-10,20,league,2026-12-15T12:00:00.000Z,Red White & Boom,Omega Americans,41,36,73.8,64.7,Final,2
-20-11,20,league,2026-12-15T12:00:00.000Z,Capitol Crushers,Eagle Empire,52,16,88.85,39.75,Final,2
-20-12,20,league,2026-12-15T12:00:00.000Z,Crimson Tide US,Rogue Squadron US,48,30,83.95,57.4,Final,2
-20-13,20,league,2026-12-17T12:00:00.000Z,US Warlords,Omega Americans,52,43,90.5,76.7,Final,2
-20-14,20,league,2026-12-17T12:00:00.000Z,Arizona Renegades,Eagle Empire,37,20,67.8,46.55,Final,2
-20-15,20,league,2026-12-17T12:00:00.000Z,Red White & Boom,Rogue Squadron US,39,54,68.05,93.45,Final,2
-20-16,20,league,2026-12-17T12:00:00.000Z,Capitol Crushers,Crimson Tide US,41,31,77.75,60.7,Final,2
-20-17,20,league,2026-12-19T12:00:00.000Z,US Warlords,Eagle Empire,48,12,83.8,35.3,Final,2
-20-18,20,league,2026-12-19T12:00:00.000Z,Omega Americans,Rogue Squadron US,34,31,64.5,62.55,Final,2
-20-19,20,league,2026-12-19T12:00:00.000Z,Arizona Renegades,Crimson Tide US,33,38,59.1,71.15,Final,2
-20-20,20,league,2026-12-19T12:00:00.000Z,Red White & Boom,Capitol Crushers,42,40,78.15,74.25,Final,2
-20-21,20,league,2026-12-21T12:00:00.000Z,US Warlords,Rogue Squadron US,33,39,62.1,72.35,Final,2
-20-22,20,league,2026-12-21T12:00:00.000Z,Eagle Empire,Crimson Tide US,17,31,40.95,60.4,Final,2
-20-23,20,league,2026-12-21T12:00:00.000Z,Omega Americans,Capitol Crushers,45,41,81.7,76.8,Final,2
-20-24,20,league,2026-12-21T12:00:00.000Z,Arizona Renegades,Red White & Boom,49,45,86.5,81.7,Final,2
-25-01,25,league,2026-12-11T12:00:00.000Z,Titan Legion US,Shadow Ops USA,48,36,71.08,55.84,Final,2
-25-02,25,league,2026-12-11T12:00:00.000Z,West Coast Warriors,Route 66 Raiders,53,44,77.2,69.32,Final,2
-25-03,25,league,2026-12-11T12:00:00.000Z,Founding Fathers,Midwest Madness,51,45,76.24,65.84,Final,2
-25-04,25,league,2026-12-11T12:00:00.000Z,Vanguard US,Dominators US,42,12,63.04,29.24,Final,2
-25-05,25,league,2026-12-13T12:00:00.000Z,Titan Legion US,Route 66 Raiders,46,39,64.92,60.8,Final,2
-25-06,25,league,2026-12-13T12:00:00.000Z,Shadow Ops USA,Midwest Madness,71,38,94.96,59.36,Final,2
-25-07,25,league,2026-12-13T12:00:00.000Z,West Coast Warriors,Dominators US,58,29,81.32,46.8,Final,2
-25-08,25,league,2026-12-13T12:00:00.000Z,Founding Fathers,Vanguard US,46,74,66.12,99.84,Final,2
-25-09,25,league,2026-12-15T12:00:00.000Z,Titan Legion US,Midwest Madness,38,43,60.16,66.04,Final,2
-25-10,25,league,2026-12-15T12:00:00.000Z,Route 66 Raiders,Dominators US,64,21,89.2,37.6,Final,2
-25-11,25,league,2026-12-15T12:00:00.000Z,Shadow Ops USA,Vanguard US,38,47,59.08,67.64,Final,2
-25-12,25,league,2026-12-15T12:00:00.000Z,West Coast Warriors,Founding Fathers,50,48,74.12,71.76,Final,2
-25-13,25,league,2026-12-17T12:00:00.000Z,Titan Legion US,Dominators US,46,19,66.6,37.88,Final,2
-25-14,25,league,2026-12-17T12:00:00.000Z,Midwest Madness,Vanguard US,43,62,65.08,87.36,Final,2
-25-15,25,league,2026-12-17T12:00:00.000Z,Route 66 Raiders,Founding Fathers,52,48,74.32,71.68,Final,2
-25-16,25,league,2026-12-17T12:00:00.000Z,Shadow Ops USA,West Coast Warriors,43,41,64.16,62.96,Final,2
-25-17,25,league,2026-12-19T12:00:00.000Z,Titan Legion US,Vanguard US,49,57,72.68,78.72,Final,2
-25-18,25,league,2026-12-19T12:00:00.000Z,Dominators US,Founding Fathers,26,46,43.88,67.08,Final,2
-25-19,25,league,2026-12-19T12:00:00.000Z,Midwest Madness,West Coast Warriors,49,43,71.52,62.88,Final,2
-25-20,25,league,2026-12-19T12:00:00.000Z,Route 66 Raiders,Shadow Ops USA,50,47,74.04,68.36,Final,2
-25-21,25,league,2026-12-21T12:00:00.000Z,Titan Legion US,Founding Fathers,44,45,67.72,67.24,Final,2
-25-22,25,league,2026-12-21T12:00:00.000Z,Vanguard US,West Coast Warriors,42,40,65.92,59.12,Final,2
-25-23,25,league,2026-12-21T12:00:00.000Z,Dominators US,Shadow Ops USA,37,46,60.92,69.8,Final,2
-25-24,25,league,2026-12-21T12:00:00.000Z,Midwest Madness,Route 66 Raiders,38,46,59.68,68.68,Final,2
-30-01,30,league,2026-12-11T12:00:00.000Z,Northern Ice CoC,Mayan Warriors,40,69,51.97,82.4,Final,2
-30-02,30,league,2026-12-11T12:00:00.000Z,Midnight Cowboys,Silicon Valley CoC,42,52,55.03,64.6,Final,2
-30-03,30,league,2026-12-11T12:00:00.000Z,Valor USA,Tijuana Tornadoes,61,66,76.5,76.97,Final,2
-30-04,30,league,2026-12-11T12:00:00.000Z,Havoc US,Vancouver Vipers,74,44,85.3,59,Final,2
-30-05,30,league,2026-12-13T12:00:00.000Z,Northern Ice CoC,Silicon Valley CoC,30,45,43.87,56,Final,2
-30-06,30,league,2026-12-13T12:00:00.000Z,Mayan Warriors,Tijuana Tornadoes,64,55,76.2,66.77,Final,2
-30-07,30,league,2026-12-13T12:00:00.000Z,Midnight Cowboys,Vancouver Vipers,55,59,66.97,73.47,Final,2
-30-08,30,league,2026-12-13T12:00:00.000Z,Valor USA,Havoc US,57,45,69.4,60.13,Final,2
-30-09,30,league,2026-12-15T12:00:00.000Z,Northern Ice CoC,Tijuana Tornadoes,32,61,46.87,74.3,Final,2
-30-10,30,league,2026-12-15T12:00:00.000Z,Silicon Valley CoC,Vancouver Vipers,60,68,72.3,84.43,Final,2
-30-11,30,league,2026-12-15T12:00:00.000Z,Mayan Warriors,Havoc US,44,66,57.87,78.97,Final,2
-30-12,30,league,2026-12-15T12:00:00.000Z,Midnight Cowboys,Valor USA,72,59,83.1,72.33,Final,2
-30-13,30,league,2026-12-17T12:00:00.000Z,Northern Ice CoC,Vancouver Vipers,33,53,47.5,65.87,Final,2
-30-14,30,league,2026-12-17T12:00:00.000Z,Tijuana Tornadoes,Havoc US,60,51,72.5,67.37,Final,2
-30-15,30,league,2026-12-17T12:00:00.000Z,Silicon Valley CoC,Valor USA,87,63,97.17,74.73,Final,2
-30-16,30,league,2026-12-17T12:00:00.000Z,Mayan Warriors,Midnight Cowboys,60,64,75.07,79.27,Final,2
-30-17,30,league,2026-12-19T12:00:00.000Z,Northern Ice CoC,Havoc US,34,62,49.83,74.93,Final,2
-30-18,30,league,2026-12-19T12:00:00.000Z,Vancouver Vipers,Valor USA,48,66,60.37,78.93,Final,2
-30-19,30,league,2026-12-19T12:00:00.000Z,Tijuana Tornadoes,Midnight Cowboys,71,40,83.33,53.83,Final,2
-30-20,30,league,2026-12-19T12:00:00.000Z,Silicon Valley CoC,Mayan Warriors,49,62,61.6,76.37,Final,2
-30-21,30,league,2026-12-21T12:00:00.000Z,Northern Ice CoC,Valor USA,33,0,48.17,0,Final,2
-30-22,30,league,2026-12-21T12:00:00.000Z,Havoc US,Midnight Cowboys,59,56,69.9,70.7,Final,2
-30-23,30,league,2026-12-21T12:00:00.000Z,Vancouver Vipers,Mayan Warriors,50,55,63.27,68.27,Final,2
-30-24,30,league,2026-12-21T12:00:00.000Z,Tijuana Tornadoes,Silicon Valley CoC,50,54,65.9,70.17,Final,2
-40-01,40,league,2026-12-11T12:00:00.000Z,El Chapo's Army,Andes Assassins,61,30,59.2,37.7,Final,2
-40-02,40,league,2026-12-11T12:00:00.000Z,Empire State CoC,Sao Paulo Syndicate,85,91,76.92,83.28,Final,2
-40-03,40,league,2026-12-11T12:00:00.000Z,Ottawa Outlaws,Samba Strikers,66,67,61.27,63.8,Final,2
-40-04,40,league,2026-12-11T12:00:00.000Z,Pacific Northwest,Heartland Heroes,83,100,76.35,87.03,Final,2
-40-05,40,league,2026-12-13T12:00:00.000Z,El Chapo's Army,Sao Paulo Syndicate,73,72,68.03,68.53,Final,2
-40-06,40,league,2026-12-13T12:00:00.000Z,Andes Assassins,Samba Strikers,30,78,35.88,70.65,Final,2
-40-07,40,league,2026-12-13T12:00:00.000Z,Empire State CoC,Heartland Heroes,83,79,74.58,72.9,Final,2
-40-08,40,league,2026-12-13T12:00:00.000Z,Ottawa Outlaws,Pacific Northwest,94,76,83.08,68.25,Final,2
-40-09,40,league,2026-12-15T12:00:00.000Z,El Chapo's Army,Samba Strikers,88,56,79.35,56.6,Final,2
-40-10,40,league,2026-12-15T12:00:00.000Z,Sao Paulo Syndicate,Heartland Heroes,62,81,61.27,73.4,Final,2
-40-11,40,league,2026-12-15T12:00:00.000Z,Andes Assassins,Pacific Northwest,28,66,33.77,60.9,Final,2
-40-12,40,league,2026-12-15T12:00:00.000Z,Empire State CoC,Ottawa Outlaws,111,61,94.12,57.6,Final,2
-40-13,40,league,2026-12-17T12:00:00.000Z,El Chapo's Army,Heartland Heroes,81,109,73.72,92.03,Final,2
-40-14,40,league,2026-12-17T12:00:00.000Z,Samba Strikers,Pacific Northwest,77,88,70.4,78.25,Final,2
-40-15,40,league,2026-12-17T12:00:00.000Z,Sao Paulo Syndicate,Ottawa Outlaws,67,79,62.23,72.47,Final,2
-40-16,40,league,2026-12-17T12:00:00.000Z,Andes Assassins,Empire State CoC,30,109,35.15,94.55,Final,2
-40-17,40,league,2026-12-19T12:00:00.000Z,El Chapo's Army,Pacific Northwest,77,107,72.4,91,Final,2
-40-18,40,league,2026-12-19T12:00:00.000Z,Heartland Heroes,Ottawa Outlaws,106,0,91.38,0,Final,2
-40-19,40,league,2026-12-19T12:00:00.000Z,Samba Strikers,Empire State CoC,86,90,80.67,80.88,Final,2
-40-20,40,league,2026-12-19T12:00:00.000Z,Sao Paulo Syndicate,Andes Assassins,61,37,58.77,41.88,Final,2
-40-21,40,league,2026-12-21T12:00:00.000Z,El Chapo's Army,Ottawa Outlaws,62,52,61.25,51.77,Final,2
-40-22,40,league,2026-12-21T12:00:00.000Z,Pacific Northwest,Empire State CoC,76,84,71.83,75.17,Final,2
-40-23,40,league,2026-12-21T12:00:00.000Z,Heartland Heroes,Andes Assassins,62,38,60.67,42.7,Final,2
-40-24,40,league,2026-12-21T12:00:00.000Z,Samba Strikers,Sao Paulo Syndicate,70,86,67.03,76.35,Final,2
-50-01,50,league,2026-12-11T12:00:00.000Z,Aztec Empire,Selva Savages,118,126,82.46,86.62,Final,2
-50-02,50,league,2026-12-11T12:00:00.000Z,Amazon Apex,Patagonia Predators,118,85,82.88,63.68,Final,2
-50-03,50,league,2026-12-11T12:00:00.000Z,Favela Fighters,Buenos Aires Brawlers,69,118,54.8,83.32,Final,2
-50-04,50,league,2026-12-11T12:00:00.000Z,Lima Legends,Tango Titans,84,97,64.88,69.9,Final,2
-50-05,50,league,2026-12-13T12:00:00.000Z,Aztec Empire,Patagonia Predators,142,90,96.66,66.4,Final,2
-50-06,50,league,2026-12-13T12:00:00.000Z,Selva Savages,Buenos Aires Brawlers,88,103,66.84,75.24,Final,2
-50-07,50,league,2026-12-13T12:00:00.000Z,Amazon Apex,Tango Titans,110,91,78.06,68.76,Final,2
-50-08,50,league,2026-12-13T12:00:00.000Z,Favela Fighters,Lima Legends,105,52,76.18,45.18,Final,2
-50-09,50,league,2026-12-15T12:00:00.000Z,Aztec Empire,Buenos Aires Brawlers,101,98,72.3,72.04,Final,2
-50-10,50,league,2026-12-15T12:00:00.000Z,Patagonia Predators,Tango Titans,110,92,81,69.92,Final,2
-50-11,50,league,2026-12-15T12:00:00.000Z,Selva Savages,Lima Legends,94,49,72,44.92,Final,2
-50-12,50,league,2026-12-15T12:00:00.000Z,Amazon Apex,Favela Fighters,99,109,70.34,79.7,Final,2
-50-13,50,league,2026-12-17T12:00:00.000Z,Aztec Empire,Tango Titans,112,85,80.04,63.68,Final,2
-50-14,50,league,2026-12-17T12:00:00.000Z,Buenos Aires Brawlers,Lima Legends,117,47,82.64,42.54,Final,2
-50-15,50,league,2026-12-17T12:00:00.000Z,Patagonia Predators,Favela Fighters,101,108,72.7,78.3,Final,2
-50-16,50,league,2026-12-17T12:00:00.000Z,Selva Savages,Amazon Apex,77,133,60.08,90.76,Final,2
-50-17,50,league,2026-12-19T12:00:00.000Z,Aztec Empire,Lima Legends,82,31,62.82,30.94,Final,2
-50-18,50,league,2026-12-19T12:00:00.000Z,Tango Titans,Favela Fighters,0,92,0,65.6,Final,2
-50-19,50,league,2026-12-19T12:00:00.000Z,Buenos Aires Brawlers,Amazon Apex,93,106,68.9,75.88,Final,2
-50-20,50,league,2026-12-19T12:00:00.000Z,Patagonia Predators,Selva Savages,81,92,62.12,69.22,Final,2
-50-21,50,league,2026-12-21T12:00:00.000Z,Aztec Empire,Favela Fighters,86,90,63.64,67.68,Final,2
-50-22,50,league,2026-12-21T12:00:00.000Z,Lima Legends,Amazon Apex,29,78,29.5,57.36,Final,2
-50-23,50,league,2026-12-21T12:00:00.000Z,Tango Titans,Selva Savages,97,86,69,65.02,Final,2
-50-24,50,league,2026-12-21T12:00:00.000Z,Buenos Aires Brawlers,Patagonia Predators,93,87,72.2,67.76,Final,2
+uscpl-15-01,uscpl-15,league,2026-12-11T12:00:00.000Z,Muscat Marauders,Boston Brawlers,22,24,59.8,58.07,Final,2
+uscpl-15-02,uscpl-15,league,2026-12-11T12:00:00.000Z,Ohio Oblivion,Uncle Sam's Army,18,40,53.27,94.07,Final,2
+uscpl-15-03,uscpl-15,league,2026-12-11T12:00:00.000Z,Jamaica Juggernauts,Stars & Stripes,39,29,87.8,73.47,Final,2
+uscpl-15-04,uscpl-15,league,2026-12-11T12:00:00.000Z,San Jose Savages,Sanaa Savages,36,33,83.53,75.33,Final,2
+uscpl-15-05,uscpl-15,league,2026-12-13T12:00:00.000Z,Muscat Marauders,Uncle Sam's Army,29,34,70.73,81.53,Final,2
+uscpl-15-06,uscpl-15,league,2026-12-13T12:00:00.000Z,Boston Brawlers,Stars & Stripes,0,34,0,82.67,Final,2
+uscpl-15-07,uscpl-15,league,2026-12-13T12:00:00.000Z,Ohio Oblivion,Sanaa Savages,21,26,53.93,64.2,Final,2
+uscpl-15-08,uscpl-15,league,2026-12-13T12:00:00.000Z,Jamaica Juggernauts,San Jose Savages,36,37,86.67,85.2,Final,2
+uscpl-15-09,uscpl-15,league,2026-12-15T12:00:00.000Z,Muscat Marauders,Stars & Stripes,41,21,95.33,57.4,Final,2
+uscpl-15-10,uscpl-15,league,2026-12-15T12:00:00.000Z,Uncle Sam's Army,Sanaa Savages,35,40,82.93,89.93,Final,2
+uscpl-15-11,uscpl-15,league,2026-12-15T12:00:00.000Z,Boston Brawlers,San Jose Savages,22,22,61.47,56.93,Final,2
+uscpl-15-12,uscpl-15,league,2026-12-15T12:00:00.000Z,Ohio Oblivion,Jamaica Juggernauts,15,33,47.4,79.67,Final,2
+uscpl-15-13,uscpl-15,league,2026-12-17T12:00:00.000Z,Muscat Marauders,Sanaa Savages,20,34,59.4,82.4,Final,2
+uscpl-15-14,uscpl-15,league,2026-12-17T12:00:00.000Z,Stars & Stripes,San Jose Savages,26,28,65.73,66.53,Final,2
+uscpl-15-15,uscpl-15,league,2026-12-17T12:00:00.000Z,Uncle Sam's Army,Jamaica Juggernauts,29,33,73.47,77.73,Final,2
+uscpl-15-16,uscpl-15,league,2026-12-17T12:00:00.000Z,Boston Brawlers,Ohio Oblivion,18,25,47.87,64.93,Final,2
+uscpl-15-17,uscpl-15,league,2026-12-19T12:00:00.000Z,Muscat Marauders,San Jose Savages,29,32,73,79.47,Final,2
+uscpl-15-18,uscpl-15,league,2026-12-19T12:00:00.000Z,Sanaa Savages,Jamaica Juggernauts,26,24,61.87,61.67,Final,2
+uscpl-15-19,uscpl-15,league,2026-12-19T12:00:00.000Z,Stars & Stripes,Ohio Oblivion,22,21,58.67,51.53,Final,2
+uscpl-15-20,uscpl-15,league,2026-12-19T12:00:00.000Z,Uncle Sam's Army,Boston Brawlers,33,26,77.8,64.07,Final,2
+uscpl-15-21,uscpl-15,league,2026-12-21T12:00:00.000Z,Muscat Marauders,Jamaica Juggernauts,17,23,47,57.2,Final,2
+uscpl-15-22,uscpl-15,league,2026-12-21T12:00:00.000Z,San Jose Savages,Ohio Oblivion,30,19,76.07,50.53,Final,2
+uscpl-15-23,uscpl-15,league,2026-12-21T12:00:00.000Z,Sanaa Savages,Boston Brawlers,22,16,64,46.73,Final,2
+uscpl-15-24,uscpl-15,league,2026-12-21T12:00:00.000Z,Stars & Stripes,Uncle Sam's Army,33,33,78.67,78.6,Final,2
+acpl-15-01,acpl-15,league,2026-12-11T12:00:00.000Z,Bald Eagle Clan,Latin Legends CoC,22,30,58.13,71.87,Final,2
+acpl-15-02,acpl-15,league,2026-12-11T12:00:00.000Z,Patriot Predators,Trinidad Titans,14,28,45.6,69.2,Final,2
+acpl-15-03,acpl-15,league,2026-12-11T12:00:00.000Z,US Strike Force,Republic Royals,32,30,78.33,73.07,Final,2
+acpl-15-04,acpl-15,league,2026-12-11T12:00:00.000Z,Bedouin Bandits,Casablanca Cartel,24,36,59.67,87.8,Final,2
+acpl-15-05,acpl-15,league,2026-12-13T12:00:00.000Z,Bald Eagle Clan,Trinidad Titans,22,30,56.93,74,Final,2
+acpl-15-06,acpl-15,league,2026-12-13T12:00:00.000Z,Latin Legends CoC,Republic Royals,38,23,89.8,57.13,Final,2
+acpl-15-07,acpl-15,league,2026-12-13T12:00:00.000Z,Patriot Predators,Casablanca Cartel,20,23,58.33,58.2,Final,2
+acpl-15-08,acpl-15,league,2026-12-13T12:00:00.000Z,US Strike Force,Bedouin Bandits,36,30,86.93,75.53,Final,2
+acpl-15-09,acpl-15,league,2026-12-15T12:00:00.000Z,Bald Eagle Clan,Republic Royals,0,24,0,61.07,Final,2
+acpl-15-10,acpl-15,league,2026-12-15T12:00:00.000Z,Trinidad Titans,Casablanca Cartel,20,27,50.67,68.73,Final,2
+acpl-15-11,acpl-15,league,2026-12-15T12:00:00.000Z,Latin Legends CoC,Bedouin Bandits,32,24,76.33,62,Final,2
+acpl-15-12,acpl-15,league,2026-12-15T12:00:00.000Z,Patriot Predators,US Strike Force,24,45,62.73,100,Final,2
+acpl-15-13,acpl-15,league,2026-12-17T12:00:00.000Z,Bald Eagle Clan,Casablanca Cartel,27,35,70,82.2,Final,2
+acpl-15-14,acpl-15,league,2026-12-17T12:00:00.000Z,Republic Royals,Bedouin Bandits,30,22,73,59.6,Final,2
+acpl-15-15,acpl-15,league,2026-12-17T12:00:00.000Z,Trinidad Titans,US Strike Force,37,41,85.67,92.47,Final,2
+acpl-15-16,acpl-15,league,2026-12-17T12:00:00.000Z,Latin Legends CoC,Patriot Predators,41,19,95.33,49.87,Final,2
+acpl-15-17,acpl-15,league,2026-12-19T12:00:00.000Z,Bald Eagle Clan,Bedouin Bandits,26,28,62.53,71.07,Final,2
+acpl-15-18,acpl-15,league,2026-12-19T12:00:00.000Z,Casablanca Cartel,US Strike Force,25,38,63.33,86.73,Final,2
+acpl-15-19,acpl-15,league,2026-12-19T12:00:00.000Z,Republic Royals,Patriot Predators,25,17,64.53,44.87,Final,2
+acpl-15-20,acpl-15,league,2026-12-19T12:00:00.000Z,Trinidad Titans,Latin Legends CoC,37,29,85.13,71.67,Final,2
+acpl-15-21,acpl-15,league,2026-12-21T12:00:00.000Z,Bald Eagle Clan,US Strike Force,26,40,66.47,90.4,Final,2
+acpl-15-22,acpl-15,league,2026-12-21T12:00:00.000Z,Bedouin Bandits,Patriot Predators,26,13,65.87,40.07,Final,2
+acpl-15-23,acpl-15,league,2026-12-21T12:00:00.000Z,Casablanca Cartel,Latin Legends CoC,28,34,67.73,84.13,Final,2
+acpl-15-24,acpl-15,league,2026-12-21T12:00:00.000Z,Republic Royals,Trinidad Titans,21,33,55.07,77.73,Final,2
+sacpl-15-01,sacpl-15,league,2026-12-11T12:00:00.000Z,Savage States,Minutemen Militia,18,19,48.73,51.87,Final,2
+sacpl-15-02,sacpl-15,league,2026-12-11T12:00:00.000Z,Southern Comfort,East Coast Clash,19,39,50.87,89.73,Final,2
+sacpl-15-03,sacpl-15,league,2026-12-11T12:00:00.000Z,Tunis Titans,Persian Empire,29,38,72.8,87.73,Final,2
+sacpl-15-04,sacpl-15,league,2026-12-11T12:00:00.000Z,Desert Falcons,Lagos Legends,26,22,62.87,57.53,Final,2
+sacpl-15-05,sacpl-15,league,2026-12-13T12:00:00.000Z,Savage States,East Coast Clash,20,39,55.2,90.27,Final,2
+sacpl-15-06,sacpl-15,league,2026-12-13T12:00:00.000Z,Minutemen Militia,Persian Empire,24,25,60.8,65.93,Final,2
+sacpl-15-07,sacpl-15,league,2026-12-13T12:00:00.000Z,Southern Comfort,Lagos Legends,22,30,59.2,73.07,Final,2
+sacpl-15-08,sacpl-15,league,2026-12-13T12:00:00.000Z,Tunis Titans,Desert Falcons,27,43,65.73,96.6,Final,2
+sacpl-15-09,sacpl-15,league,2026-12-15T12:00:00.000Z,Savage States,Persian Empire,20,37,52.73,87.6,Final,2
+sacpl-15-10,sacpl-15,league,2026-12-15T12:00:00.000Z,East Coast Clash,Lagos Legends,45,22,100,54.6,Final,2
+sacpl-15-11,sacpl-15,league,2026-12-15T12:00:00.000Z,Minutemen Militia,Desert Falcons,16,26,43.8,65,Final,2
+sacpl-15-12,sacpl-15,league,2026-12-15T12:00:00.000Z,Southern Comfort,Tunis Titans,24,34,61.47,77.73,Final,2
+sacpl-15-13,sacpl-15,league,2026-12-17T12:00:00.000Z,Savage States,Lagos Legends,23,23,60.4,55.93,Final,2
+sacpl-15-14,sacpl-15,league,2026-12-17T12:00:00.000Z,Persian Empire,Desert Falcons,32,30,74.6,75.13,Final,2
+sacpl-15-15,sacpl-15,league,2026-12-17T12:00:00.000Z,East Coast Clash,Tunis Titans,44,20,99.2,53.67,Final,2
+sacpl-15-16,sacpl-15,league,2026-12-17T12:00:00.000Z,Minutemen Militia,Southern Comfort,21,21,59,55.87,Final,2
+sacpl-15-17,sacpl-15,league,2026-12-19T12:00:00.000Z,Savage States,Desert Falcons,26,38,64.67,89.93,Final,2
+sacpl-15-18,sacpl-15,league,2026-12-19T12:00:00.000Z,Lagos Legends,Tunis Titans,30,33,73.33,76.73,Final,2
+sacpl-15-19,sacpl-15,league,2026-12-19T12:00:00.000Z,Persian Empire,Southern Comfort,40,24,92.73,63.87,Final,2
+sacpl-15-20,sacpl-15,league,2026-12-19T12:00:00.000Z,East Coast Clash,Minutemen Militia,37,25,84.2,64.07,Final,2
+sacpl-15-21,sacpl-15,league,2026-12-21T12:00:00.000Z,Savage States,Tunis Titans,21,23,57.73,60.47,Final,2
+sacpl-15-22,sacpl-15,league,2026-12-21T12:00:00.000Z,Desert Falcons,Southern Comfort,0,22,0,55.93,Final,2
+sacpl-15-23,sacpl-15,league,2026-12-21T12:00:00.000Z,Lagos Legends,Minutemen Militia,27,26,67.27,68.73,Final,2
+sacpl-15-24,sacpl-15,league,2026-12-21T12:00:00.000Z,Persian Empire,East Coast Clash,45,35,100,82.53,Final,2
+apcpl-15-01,apcpl-15,league,2026-12-11T12:00:00.000Z,Apex America,Accra Assassins,24,27,56.6,68.93,Final,2
+apcpl-15-02,apcpl-15,league,2026-12-11T12:00:00.000Z,Bayou Bandits,Caracas Crushers,28,22,67.6,60.93,Final,2
+apcpl-15-03,apcpl-15,league,2026-12-11T12:00:00.000Z,Abuja Avengers,Rocky Mountain CoC,27,23,67.13,63.2,Final,2
+apcpl-15-04,apcpl-15,league,2026-12-11T12:00:00.000Z,Doha Dominators,Sandstorm Squad,25,25,64.2,63.4,Final,2
+apcpl-15-05,apcpl-15,league,2026-12-13T12:00:00.000Z,Apex America,Caracas Crushers,20,41,55.33,93.47,Final,2
+apcpl-15-06,apcpl-15,league,2026-12-13T12:00:00.000Z,Accra Assassins,Rocky Mountain CoC,37,28,87.2,68.73,Final,2
+apcpl-15-07,apcpl-15,league,2026-12-13T12:00:00.000Z,Bayou Bandits,Sandstorm Squad,21,30,57.53,72.93,Final,2
+apcpl-15-08,apcpl-15,league,2026-12-13T12:00:00.000Z,Abuja Avengers,Doha Dominators,27,34,66.93,79.93,Final,2
+apcpl-15-09,apcpl-15,league,2026-12-15T12:00:00.000Z,Apex America,Rocky Mountain CoC,24,16,61.8,43.6,Final,2
+apcpl-15-10,apcpl-15,league,2026-12-15T12:00:00.000Z,Caracas Crushers,Sandstorm Squad,38,24,85.47,62.47,Final,2
+apcpl-15-11,apcpl-15,league,2026-12-15T12:00:00.000Z,Accra Assassins,Doha Dominators,35,33,81.67,78,Final,2
+apcpl-15-12,apcpl-15,league,2026-12-15T12:00:00.000Z,Bayou Bandits,Abuja Avengers,18,34,47.13,81.33,Final,2
+apcpl-15-13,apcpl-15,league,2026-12-17T12:00:00.000Z,Apex America,Sandstorm Squad,20,30,54.13,77.47,Final,2
+apcpl-15-14,apcpl-15,league,2026-12-17T12:00:00.000Z,Rocky Mountain CoC,Doha Dominators,32,29,78.53,71.27,Final,2
+apcpl-15-15,apcpl-15,league,2026-12-17T12:00:00.000Z,Caracas Crushers,Abuja Avengers,27,28,65.6,68.4,Final,2
+apcpl-15-16,apcpl-15,league,2026-12-17T12:00:00.000Z,Accra Assassins,Bayou Bandits,30,24,73.13,59.8,Final,2
+apcpl-15-17,apcpl-15,league,2026-12-19T12:00:00.000Z,Apex America,Doha Dominators,21,32,56.53,81.8,Final,2
+apcpl-15-18,apcpl-15,league,2026-12-19T12:00:00.000Z,Sandstorm Squad,Abuja Avengers,33,26,78.6,63.87,Final,2
+apcpl-15-19,apcpl-15,league,2026-12-19T12:00:00.000Z,Rocky Mountain CoC,Bayou Bandits,19,18,49.27,46.4,Final,2
+apcpl-15-20,apcpl-15,league,2026-12-19T12:00:00.000Z,Caracas Crushers,Accra Assassins,26,28,64.53,70.73,Final,2
+apcpl-15-21,apcpl-15,league,2026-12-21T12:00:00.000Z,Apex America,Abuja Avengers,25,24,65.73,62.13,Final,2
+apcpl-15-22,apcpl-15,league,2026-12-21T12:00:00.000Z,Doha Dominators,Bayou Bandits,34,27,82.2,71,Final,2
+apcpl-15-23,apcpl-15,league,2026-12-21T12:00:00.000Z,Sandstorm Squad,Accra Assassins,27,31,70.8,72.8,Final,2
+apcpl-15-24,apcpl-15,league,2026-12-21T12:00:00.000Z,Rocky Mountain CoC,Caracas Crushers,27,44,68.27,98.67,Final,2
+ecpl-15-01,ecpl-15,league,2026-12-11T12:00:00.000Z,Maple Leaf Mafia,Elite 50 States,19,18,51.2,48.07,Final,2
+ecpl-15-02,ecpl-15,league,2026-12-11T12:00:00.000Z,Pharaohs Fury,Luanda Legion,32,22,76.33,54.07,Final,2
+ecpl-15-03,ecpl-15,league,2026-12-11T12:00:00.000Z,Cameroon Crushers,Atacama Raiders,25,26,62,64.87,Final,2
+ecpl-15-04,ecpl-15,league,2026-12-11T12:00:00.000Z,Toronto Titans,Atlas Lions,24,24,60.93,61,Final,2
+ecpl-15-05,ecpl-15,league,2026-12-13T12:00:00.000Z,Maple Leaf Mafia,Luanda Legion,20,19,54.93,54.6,Final,2
+ecpl-15-06,ecpl-15,league,2026-12-13T12:00:00.000Z,Elite 50 States,Atacama Raiders,19,25,54.4,62.2,Final,2
+ecpl-15-07,ecpl-15,league,2026-12-13T12:00:00.000Z,Pharaohs Fury,Atlas Lions,35,22,80.4,59.47,Final,2
+ecpl-15-08,ecpl-15,league,2026-12-13T12:00:00.000Z,Cameroon Crushers,Toronto Titans,23,30,60.07,72.6,Final,2
+ecpl-15-09,ecpl-15,league,2026-12-15T12:00:00.000Z,Maple Leaf Mafia,Atacama Raiders,22,41,58.73,92.07,Final,2
+ecpl-15-10,ecpl-15,league,2026-12-15T12:00:00.000Z,Luanda Legion,Atlas Lions,30,27,72,67.2,Final,2
+ecpl-15-11,ecpl-15,league,2026-12-15T12:00:00.000Z,Elite 50 States,Toronto Titans,0,30,0,75.33,Final,2
+ecpl-15-12,ecpl-15,league,2026-12-15T12:00:00.000Z,Pharaohs Fury,Cameroon Crushers,36,32,84.33,77.87,Final,2
+ecpl-15-13,ecpl-15,league,2026-12-17T12:00:00.000Z,Maple Leaf Mafia,Atlas Lions,26,40,63.47,92.53,Final,2
+ecpl-15-14,ecpl-15,league,2026-12-17T12:00:00.000Z,Atacama Raiders,Toronto Titans,35,31,80.2,75.6,Final,2
+ecpl-15-15,ecpl-15,league,2026-12-17T12:00:00.000Z,Luanda Legion,Cameroon Crushers,24,26,61.6,66.27,Final,2
+ecpl-15-16,ecpl-15,league,2026-12-17T12:00:00.000Z,Elite 50 States,Pharaohs Fury,27,29,69.53,72.47,Final,2
+ecpl-15-17,ecpl-15,league,2026-12-19T12:00:00.000Z,Maple Leaf Mafia,Toronto Titans,31,21,73.8,54.07,Final,2
+ecpl-15-18,ecpl-15,league,2026-12-19T12:00:00.000Z,Atlas Lions,Cameroon Crushers,17,39,45.27,92.53,Final,2
+ecpl-15-19,ecpl-15,league,2026-12-19T12:00:00.000Z,Atacama Raiders,Pharaohs Fury,45,23,100,59.73,Final,2
+ecpl-15-20,ecpl-15,league,2026-12-19T12:00:00.000Z,Luanda Legion,Elite 50 States,30,8,73.67,29.67,Final,2
+ecpl-15-21,ecpl-15,league,2026-12-21T12:00:00.000Z,Maple Leaf Mafia,Cameroon Crushers,24,22,61.33,59.2,Final,2
+ecpl-15-22,ecpl-15,league,2026-12-21T12:00:00.000Z,Toronto Titans,Pharaohs Fury,27,34,70.13,81.93,Final,2
+ecpl-15-23,ecpl-15,league,2026-12-21T12:00:00.000Z,Atlas Lions,Elite 50 States,39,14,90.4,38.53,Final,2
+ecpl-15-24,ecpl-15,league,2026-12-21T12:00:00.000Z,Atacama Raiders,Luanda Legion,39,26,89,63.87,Final,2
+macpl-15-01,macpl-15,league,2026-12-11T12:00:00.000Z,Khartoum Kings,Safari Strikers,34,26,80,65.87,Final,2
+macpl-15-02,macpl-15,league,2026-12-11T12:00:00.000Z,North American Fury,Kingston Kings,19,32,50.67,80.2,Final,2
+macpl-15-03,macpl-15,league,2026-12-11T12:00:00.000Z,Savannah Savages,Dakar Dragoons,19,26,51.73,64.13,Final,2
+macpl-15-04,macpl-15,league,2026-12-11T12:00:00.000Z,Great White North,Mexico Cartel CoC,21,21,57.8,56.47,Final,2
+macpl-15-05,macpl-15,league,2026-12-13T12:00:00.000Z,Khartoum Kings,Kingston Kings,25,43,64.27,97.33,Final,2
+macpl-15-06,macpl-15,league,2026-12-13T12:00:00.000Z,Safari Strikers,Dakar Dragoons,27,33,66.73,79.93,Final,2
+macpl-15-07,macpl-15,league,2026-12-13T12:00:00.000Z,North American Fury,Mexico Cartel CoC,19,32,55.07,76.27,Final,2
+macpl-15-08,macpl-15,league,2026-12-13T12:00:00.000Z,Savannah Savages,Great White North,14,30,42.2,72,Final,2
+macpl-15-09,macpl-15,league,2026-12-15T12:00:00.000Z,Khartoum Kings,Dakar Dragoons,27,36,70.4,86.4,Final,2
+macpl-15-10,macpl-15,league,2026-12-15T12:00:00.000Z,Kingston Kings,Mexico Cartel CoC,37,15,88.27,44.87,Final,2
+macpl-15-11,macpl-15,league,2026-12-15T12:00:00.000Z,Safari Strikers,Great White North,37,13,89.13,42.13,Final,2
+macpl-15-12,macpl-15,league,2026-12-15T12:00:00.000Z,North American Fury,Savannah Savages,15,25,44.93,68.07,Final,2
+macpl-15-13,macpl-15,league,2026-12-17T12:00:00.000Z,Khartoum Kings,Mexico Cartel CoC,18,18,47.6,51.8,Final,2
+macpl-15-14,macpl-15,league,2026-12-17T12:00:00.000Z,Dakar Dragoons,Great White North,42,23,95.2,62.6,Final,2
+macpl-15-15,macpl-15,league,2026-12-17T12:00:00.000Z,Kingston Kings,Savannah Savages,38,32,88.8,74.2,Final,2
+macpl-15-16,macpl-15,league,2026-12-17T12:00:00.000Z,Safari Strikers,North American Fury,25,24,63.67,59.73,Final,2
+macpl-15-17,macpl-15,league,2026-12-19T12:00:00.000Z,Khartoum Kings,Great White North,30,39,73.53,91,Final,2
+macpl-15-18,macpl-15,league,2026-12-19T12:00:00.000Z,Mexico Cartel CoC,Savannah Savages,26,32,66.2,76.47,Final,2
+macpl-15-19,macpl-15,league,2026-12-19T12:00:00.000Z,Dakar Dragoons,North American Fury,33,9,80.13,35.4,Final,2
+macpl-15-20,macpl-15,league,2026-12-19T12:00:00.000Z,Kingston Kings,Safari Strikers,40,24,92.13,63,Final,2
+macpl-15-21,macpl-15,league,2026-12-21T12:00:00.000Z,Khartoum Kings,Savannah Savages,45,35,100,82.6,Final,2
+macpl-15-22,macpl-15,league,2026-12-21T12:00:00.000Z,Great White North,North American Fury,27,22,64.47,62.8,Final,2
+macpl-15-23,macpl-15,league,2026-12-21T12:00:00.000Z,Mexico Cartel CoC,Safari Strikers,27,33,67.93,75.07,Final,2
+macpl-15-24,macpl-15,league,2026-12-21T12:00:00.000Z,Dakar Dragoons,Kingston Kings,25,27,66.2,66.8,Final,2
+uscpl-20-01,uscpl-20,league,2026-12-11T12:00:00.000Z,Kinshasa Kings,Ironclad USA,33,18,62.1,41.55,Final,2
+uscpl-20-02,uscpl-20,league,2026-12-11T12:00:00.000Z,Congo Warriors,Dar es Salaam CoC,53,47,93.4,85.7,Final,2
+uscpl-20-03,uscpl-20,league,2026-12-11T12:00:00.000Z,Kampala Kings,Monterrey Madness,41,37,74.35,71.05,Final,2
+uscpl-20-04,uscpl-20,league,2026-12-11T12:00:00.000Z,Guadalajara Gods,Panama Pirates,18,34,40.4,66,Final,2
+uscpl-20-05,uscpl-20,league,2026-12-13T12:00:00.000Z,Kinshasa Kings,Dar es Salaam CoC,45,44,80.6,80.15,Final,2
+uscpl-20-06,uscpl-20,league,2026-12-13T12:00:00.000Z,Ironclad USA,Monterrey Madness,22,36,49.1,67.4,Final,2
+uscpl-20-07,uscpl-20,league,2026-12-13T12:00:00.000Z,Congo Warriors,Panama Pirates,35,43,66.4,77.2,Final,2
+uscpl-20-08,uscpl-20,league,2026-12-13T12:00:00.000Z,Kampala Kings,Guadalajara Gods,54,26,95.55,52.95,Final,2
+uscpl-20-09,uscpl-20,league,2026-12-15T12:00:00.000Z,Kinshasa Kings,Monterrey Madness,30,23,60,49.25,Final,2
+uscpl-20-10,uscpl-20,league,2026-12-15T12:00:00.000Z,Dar es Salaam CoC,Panama Pirates,37,53,70.4,91.15,Final,2
+uscpl-20-11,uscpl-20,league,2026-12-15T12:00:00.000Z,Ironclad USA,Guadalajara Gods,27,34,54.8,64.55,Final,2
+uscpl-20-12,uscpl-20,league,2026-12-15T12:00:00.000Z,Congo Warriors,Kampala Kings,31,39,59.8,76.55,Final,2
+uscpl-20-13,uscpl-20,league,2026-12-17T12:00:00.000Z,Kinshasa Kings,Panama Pirates,43,56,78.55,94.7,Final,2
+uscpl-20-14,uscpl-20,league,2026-12-17T12:00:00.000Z,Monterrey Madness,Guadalajara Gods,20,27,44.6,53.35,Final,2
+uscpl-20-15,uscpl-20,league,2026-12-17T12:00:00.000Z,Dar es Salaam CoC,Kampala Kings,36,45,68.05,80.55,Final,2
+uscpl-20-16,uscpl-20,league,2026-12-17T12:00:00.000Z,Ironclad USA,Congo Warriors,20,52,42.3,92.45,Final,2
+uscpl-20-17,uscpl-20,league,2026-12-19T12:00:00.000Z,Kinshasa Kings,Guadalajara Gods,50,33,89.55,59.15,Final,2
+uscpl-20-18,uscpl-20,league,2026-12-19T12:00:00.000Z,Panama Pirates,Kampala Kings,43,50,76.45,86.7,Final,2
+uscpl-20-19,uscpl-20,league,2026-12-19T12:00:00.000Z,Monterrey Madness,Congo Warriors,32,46,60.2,79.7,Final,2
+uscpl-20-20,uscpl-20,league,2026-12-19T12:00:00.000Z,Dar es Salaam CoC,Ironclad USA,41,17,74.25,39.45,Final,2
+uscpl-20-21,uscpl-20,league,2026-12-21T12:00:00.000Z,Kinshasa Kings,Kampala Kings,35,25,68.35,49.35,Final,2
+uscpl-20-22,uscpl-20,league,2026-12-21T12:00:00.000Z,Guadalajara Gods,Congo Warriors,21,43,45.4,76.85,Final,2
+uscpl-20-23,uscpl-20,league,2026-12-21T12:00:00.000Z,Panama Pirates,Ironclad USA,44,26,78.35,54.75,Final,2
+uscpl-20-24,uscpl-20,league,2026-12-21T12:00:00.000Z,Monterrey Madness,Dar es Salaam CoC,40,28,71.8,54.55,Final,2
+acpl-20-01,acpl-20,league,2026-12-11T12:00:00.000Z,Joburg Juggernauts,Rio Renegades,41,26,74.85,53.85,Final,2
+acpl-20-02,acpl-20,league,2026-12-11T12:00:00.000Z,Caribbean Corsairs,Kolkata Knights,50,45,87.9,81.9,Final,2
+acpl-20-03,acpl-20,league,2026-12-11T12:00:00.000Z,American Dreamers,Cancun Crushers,26,27,54.9,54.45,Final,2
+acpl-20-04,acpl-20,league,2026-12-11T12:00:00.000Z,Kigali Knights,Zulu Warriors,51,35,89.05,70.2,Final,2
+acpl-20-05,acpl-20,league,2026-12-13T12:00:00.000Z,Joburg Juggernauts,Kolkata Knights,37,39,67.05,71,Final,2
+acpl-20-06,acpl-20,league,2026-12-13T12:00:00.000Z,Rio Renegades,Cancun Crushers,28,44,54.35,78.25,Final,2
+acpl-20-07,acpl-20,league,2026-12-13T12:00:00.000Z,Caribbean Corsairs,Zulu Warriors,44,35,80.25,65.1,Final,2
+acpl-20-08,acpl-20,league,2026-12-13T12:00:00.000Z,American Dreamers,Kigali Knights,11,46,30.2,82.65,Final,2
+acpl-20-09,acpl-20,league,2026-12-15T12:00:00.000Z,Joburg Juggernauts,Cancun Crushers,39,30,73.7,59,Final,2
+acpl-20-10,acpl-20,league,2026-12-15T12:00:00.000Z,Kolkata Knights,Zulu Warriors,33,42,61.35,73.4,Final,2
+acpl-20-11,acpl-20,league,2026-12-15T12:00:00.000Z,Rio Renegades,Kigali Knights,36,32,70.75,58.05,Final,2
+acpl-20-12,acpl-20,league,2026-12-15T12:00:00.000Z,Caribbean Corsairs,American Dreamers,52,34,93.25,63.8,Final,2
+acpl-20-13,acpl-20,league,2026-12-17T12:00:00.000Z,Joburg Juggernauts,Zulu Warriors,43,38,79.55,69.3,Final,2
+acpl-20-14,acpl-20,league,2026-12-17T12:00:00.000Z,Cancun Crushers,Kigali Knights,38,41,70.45,75.1,Final,2
+acpl-20-15,acpl-20,league,2026-12-17T12:00:00.000Z,Kolkata Knights,American Dreamers,46,17,80.25,38.95,Final,2
+acpl-20-16,acpl-20,league,2026-12-17T12:00:00.000Z,Rio Renegades,Caribbean Corsairs,23,58,48.35,98.15,Final,2
+acpl-20-17,acpl-20,league,2026-12-19T12:00:00.000Z,Joburg Juggernauts,Kigali Knights,32,46,62.3,84.3,Final,2
+acpl-20-18,acpl-20,league,2026-12-19T12:00:00.000Z,Zulu Warriors,American Dreamers,41,33,74.85,62.1,Final,2
+acpl-20-19,acpl-20,league,2026-12-19T12:00:00.000Z,Cancun Crushers,Caribbean Corsairs,25,40,51.45,72.85,Final,2
+acpl-20-20,acpl-20,league,2026-12-19T12:00:00.000Z,Kolkata Knights,Rio Renegades,32,26,63.75,51.3,Final,2
+acpl-20-21,acpl-20,league,2026-12-21T12:00:00.000Z,Joburg Juggernauts,American Dreamers,28,19,55.85,42.3,Final,2
+acpl-20-22,acpl-20,league,2026-12-21T12:00:00.000Z,Kigali Knights,Caribbean Corsairs,39,47,75,81.05,Final,2
+acpl-20-23,acpl-20,league,2026-12-21T12:00:00.000Z,Zulu Warriors,Rio Renegades,29,32,55.15,62.7,Final,2
+acpl-20-24,acpl-20,league,2026-12-21T12:00:00.000Z,Cancun Crushers,Kolkata Knights,36,0,67.9,0,Final,2
+sacpl-20-01,sacpl-20,league,2026-12-11T12:00:00.000Z,Bharath Brawlers,Hollywood Heroes,36,23,69.9,50.95,Final,2
+sacpl-20-02,sacpl-20,league,2026-12-11T12:00:00.000Z,Pretoria Predators,Sialkot Strikers,30,42,58.2,75.4,Final,2
+sacpl-20-03,sacpl-20,league,2026-12-11T12:00:00.000Z,Pampas Phantoms,Lusaka Legends,27,35,53,67.15,Final,2
+sacpl-20-04,sacpl-20,league,2026-12-11T12:00:00.000Z,Bogota Bandits,Haiti Hurricanes,27,41,57.95,74.15,Final,2
+sacpl-20-05,sacpl-20,league,2026-12-13T12:00:00.000Z,Bharath Brawlers,Sialkot Strikers,44,48,78.9,83.55,Final,2
+sacpl-20-06,sacpl-20,league,2026-12-13T12:00:00.000Z,Hollywood Heroes,Lusaka Legends,20,43,46.25,76.8,Final,2
+sacpl-20-07,sacpl-20,league,2026-12-13T12:00:00.000Z,Pretoria Predators,Haiti Hurricanes,27,37,54.2,70.5,Final,2
+sacpl-20-08,sacpl-20,league,2026-12-13T12:00:00.000Z,Pampas Phantoms,Bogota Bandits,40,28,73.4,54.75,Final,2
+sacpl-20-09,sacpl-20,league,2026-12-15T12:00:00.000Z,Bharath Brawlers,Lusaka Legends,35,41,62.8,71.9,Final,2
+sacpl-20-10,sacpl-20,league,2026-12-15T12:00:00.000Z,Sialkot Strikers,Haiti Hurricanes,42,51,75.7,87.95,Final,2
+sacpl-20-11,sacpl-20,league,2026-12-15T12:00:00.000Z,Hollywood Heroes,Bogota Bandits,30,36,61.45,70.95,Final,2
+sacpl-20-12,sacpl-20,league,2026-12-15T12:00:00.000Z,Pretoria Predators,Pampas Phantoms,36,25,68.9,50.25,Final,2
+sacpl-20-13,sacpl-20,league,2026-12-17T12:00:00.000Z,Bharath Brawlers,Haiti Hurricanes,33,48,62.95,84.25,Final,2
+sacpl-20-14,sacpl-20,league,2026-12-17T12:00:00.000Z,Lusaka Legends,Bogota Bandits,53,35,92.65,66.95,Final,2
+sacpl-20-15,sacpl-20,league,2026-12-17T12:00:00.000Z,Sialkot Strikers,Pampas Phantoms,30,27,60.65,57.8,Final,2
+sacpl-20-16,sacpl-20,league,2026-12-17T12:00:00.000Z,Hollywood Heroes,Pretoria Predators,21,30,44.3,57,Final,2
+sacpl-20-17,sacpl-20,league,2026-12-19T12:00:00.000Z,Bharath Brawlers,Bogota Bandits,48,28,85.2,57.35,Final,2
+sacpl-20-18,sacpl-20,league,2026-12-19T12:00:00.000Z,Haiti Hurricanes,Pampas Phantoms,38,37,67.75,69.4,Final,2
+sacpl-20-19,sacpl-20,league,2026-12-19T12:00:00.000Z,Lusaka Legends,Pretoria Predators,35,32,64.15,61.05,Final,2
+sacpl-20-20,sacpl-20,league,2026-12-19T12:00:00.000Z,Sialkot Strikers,Hollywood Heroes,46,30,83.45,58.65,Final,2
+sacpl-20-21,sacpl-20,league,2026-12-21T12:00:00.000Z,Bharath Brawlers,Pampas Phantoms,38,46,69.6,80.1,Final,2
+sacpl-20-22,sacpl-20,league,2026-12-21T12:00:00.000Z,Bogota Bandits,Pretoria Predators,33,44,64.65,77.6,Final,2
+sacpl-20-23,sacpl-20,league,2026-12-21T12:00:00.000Z,Haiti Hurricanes,Hollywood Heroes,58,33,97.55,59.4,Final,2
+sacpl-20-24,sacpl-20,league,2026-12-21T12:00:00.000Z,Lusaka Legends,Sialkot Strikers,36,34,64.15,63.4,Final,2
+apcpl-20-01,apcpl-20,league,2026-12-11T12:00:00.000Z,Madagascar Mafia,Montreal Marauders,55,31,93.65,59.8,Final,2
+apcpl-20-02,apcpl-20,league,2026-12-11T12:00:00.000Z,Bengal Tigers CoC,Montevideo Mayhem,27,31,58.05,60.25,Final,2
+apcpl-20-03,apcpl-20,league,2026-12-11T12:00:00.000Z,Dubai Dynamos,Bangla Brawlers,47,41,82.6,71.95,Final,2
+apcpl-20-04,apcpl-20,league,2026-12-11T12:00:00.000Z,La Paz Legion,Bangalore Beasts,38,35,68.85,65.3,Final,2
+apcpl-20-05,apcpl-20,league,2026-12-13T12:00:00.000Z,Madagascar Mafia,Montevideo Mayhem,26,19,55.7,41.55,Final,2
+apcpl-20-06,apcpl-20,league,2026-12-13T12:00:00.000Z,Montreal Marauders,Bangla Brawlers,29,39,59.65,68.5,Final,2
+apcpl-20-07,apcpl-20,league,2026-12-13T12:00:00.000Z,Bengal Tigers CoC,Bangalore Beasts,37,49,66.9,86.4,Final,2
+apcpl-20-08,apcpl-20,league,2026-12-13T12:00:00.000Z,Dubai Dynamos,La Paz Legion,53,33,92.2,63,Final,2
+apcpl-20-09,apcpl-20,league,2026-12-15T12:00:00.000Z,Madagascar Mafia,Bangla Brawlers,45,42,80.9,76.9,Final,2
+apcpl-20-10,apcpl-20,league,2026-12-15T12:00:00.000Z,Montevideo Mayhem,Bangalore Beasts,31,52,57.85,90.7,Final,2
+apcpl-20-11,apcpl-20,league,2026-12-15T12:00:00.000Z,Montreal Marauders,La Paz Legion,30,32,58.5,60.45,Final,2
+apcpl-20-12,apcpl-20,league,2026-12-15T12:00:00.000Z,Bengal Tigers CoC,Dubai Dynamos,59,53,99.3,91.95,Final,2
+apcpl-20-13,apcpl-20,league,2026-12-17T12:00:00.000Z,Madagascar Mafia,Bangalore Beasts,35,38,66.55,73.45,Final,2
+apcpl-20-14,apcpl-20,league,2026-12-17T12:00:00.000Z,Bangla Brawlers,La Paz Legion,33,26,67.95,51.8,Final,2
+apcpl-20-15,apcpl-20,league,2026-12-17T12:00:00.000Z,Montevideo Mayhem,Dubai Dynamos,29,37,57.25,71.6,Final,2
+apcpl-20-16,apcpl-20,league,2026-12-17T12:00:00.000Z,Montreal Marauders,Bengal Tigers CoC,27,56,53.6,95.5,Final,2
+apcpl-20-17,apcpl-20,league,2026-12-19T12:00:00.000Z,Madagascar Mafia,La Paz Legion,42,28,74.35,56.3,Final,2
+apcpl-20-18,apcpl-20,league,2026-12-19T12:00:00.000Z,Bangalore Beasts,Dubai Dynamos,42,47,73.2,83.55,Final,2
+apcpl-20-19,apcpl-20,league,2026-12-19T12:00:00.000Z,Bangla Brawlers,Bengal Tigers CoC,44,55,77.5,93.85,Final,2
+apcpl-20-20,apcpl-20,league,2026-12-19T12:00:00.000Z,Montevideo Mayhem,Montreal Marauders,28,28,52.45,56.15,Final,2
+apcpl-20-21,apcpl-20,league,2026-12-21T12:00:00.000Z,Madagascar Mafia,Dubai Dynamos,31,47,61.2,80.35,Final,2
+apcpl-20-22,apcpl-20,league,2026-12-21T12:00:00.000Z,La Paz Legion,Bengal Tigers CoC,23,32,49.4,63.3,Final,2
+apcpl-20-23,apcpl-20,league,2026-12-21T12:00:00.000Z,Bangalore Beasts,Montreal Marauders,50,27,85.15,54.05,Final,2
+apcpl-20-24,apcpl-20,league,2026-12-21T12:00:00.000Z,Bangla Brawlers,Montevideo Mayhem,33,37,64,65.3,Final,2
+ecpl-20-01,ecpl-20,league,2026-12-11T12:00:00.000Z,El Dorado Elite,Chola Empire,23,39,50.75,70.05,Final,2
+ecpl-20-02,ecpl-20,league,2026-12-11T12:00:00.000Z,Hyderabad Hunters,Santo Domingo CoC,27,38,54.3,70.7,Final,2
+ecpl-20-03,ecpl-20,league,2026-12-11T12:00:00.000Z,Khulna Knights,Gaucho Gaming,36,37,66.5,70.9,Final,2
+ecpl-20-04,ecpl-20,league,2026-12-11T12:00:00.000Z,Amman Assassins,Colombo Crushers,45,47,80.25,83,Final,2
+ecpl-20-05,ecpl-20,league,2026-12-13T12:00:00.000Z,El Dorado Elite,Santo Domingo CoC,30,42,62.05,77.35,Final,2
+ecpl-20-06,ecpl-20,league,2026-12-13T12:00:00.000Z,Chola Empire,Gaucho Gaming,40,30,73.4,58.7,Final,2
+ecpl-20-07,ecpl-20,league,2026-12-13T12:00:00.000Z,Hyderabad Hunters,Colombo Crushers,39,46,75.4,81.95,Final,2
+ecpl-20-08,ecpl-20,league,2026-12-13T12:00:00.000Z,Khulna Knights,Amman Assassins,34,54,65.35,94,Final,2
+ecpl-20-09,ecpl-20,league,2026-12-15T12:00:00.000Z,El Dorado Elite,Gaucho Gaming,23,14,47.6,35.75,Final,2
+ecpl-20-10,ecpl-20,league,2026-12-15T12:00:00.000Z,Santo Domingo CoC,Colombo Crushers,30,51,59.15,87.25,Final,2
+ecpl-20-11,ecpl-20,league,2026-12-15T12:00:00.000Z,Chola Empire,Amman Assassins,29,55,60.2,94.45,Final,2
+ecpl-20-12,ecpl-20,league,2026-12-15T12:00:00.000Z,Hyderabad Hunters,Khulna Knights,32,38,63.65,73.15,Final,2
+ecpl-20-13,ecpl-20,league,2026-12-17T12:00:00.000Z,El Dorado Elite,Colombo Crushers,0,43,0,78.45,Final,2
+ecpl-20-14,ecpl-20,league,2026-12-17T12:00:00.000Z,Gaucho Gaming,Amman Assassins,25,43,54.4,79,Final,2
+ecpl-20-15,ecpl-20,league,2026-12-17T12:00:00.000Z,Santo Domingo CoC,Khulna Knights,32,37,61.1,69.95,Final,2
+ecpl-20-16,ecpl-20,league,2026-12-17T12:00:00.000Z,Chola Empire,Hyderabad Hunters,28,40,54.15,74.85,Final,2
+ecpl-20-17,ecpl-20,league,2026-12-19T12:00:00.000Z,El Dorado Elite,Amman Assassins,29,38,60.1,70.1,Final,2
+ecpl-20-18,ecpl-20,league,2026-12-19T12:00:00.000Z,Colombo Crushers,Khulna Knights,33,44,61.2,80.85,Final,2
+ecpl-20-19,ecpl-20,league,2026-12-19T12:00:00.000Z,Gaucho Gaming,Hyderabad Hunters,32,39,67.45,75.5,Final,2
+ecpl-20-20,ecpl-20,league,2026-12-19T12:00:00.000Z,Santo Domingo CoC,Chola Empire,0,29,0,53.75,Final,2
+ecpl-20-21,ecpl-20,league,2026-12-21T12:00:00.000Z,El Dorado Elite,Khulna Knights,41,47,75,84.6,Final,2
+ecpl-20-22,ecpl-20,league,2026-12-21T12:00:00.000Z,Amman Assassins,Hyderabad Hunters,55,32,93.15,61.2,Final,2
+ecpl-20-23,ecpl-20,league,2026-12-21T12:00:00.000Z,Colombo Crushers,Chola Empire,50,31,87.25,60.15,Final,2
+ecpl-20-24,ecpl-20,league,2026-12-21T12:00:00.000Z,Gaucho Gaming,Santo Domingo CoC,23,40,50.4,74.65,Final,2
+macpl-20-01,macpl-20,league,2026-12-11T12:00:00.000Z,Ceylon Strikers,Desi Destroyers,48,34,85.95,61.25,Final,2
+macpl-20-02,macpl-20,league,2026-12-11T12:00:00.000Z,Manchester Mafia,Indian Strikers,40,24,71.35,50.65,Final,2
+macpl-20-03,macpl-20,league,2026-12-11T12:00:00.000Z,Costa Rica Crushers,Boca Juniors CoC,36,18,67.75,42.55,Final,2
+macpl-20-04,macpl-20,league,2026-12-11T12:00:00.000Z,Guatemala Gladiators,Oasis Outlaws,39,49,72.3,85.05,Final,2
+macpl-20-05,macpl-20,league,2026-12-13T12:00:00.000Z,Ceylon Strikers,Indian Strikers,36,44,68.3,80.35,Final,2
+macpl-20-06,macpl-20,league,2026-12-13T12:00:00.000Z,Desi Destroyers,Boca Juniors CoC,35,37,68.5,70.2,Final,2
+macpl-20-07,macpl-20,league,2026-12-13T12:00:00.000Z,Manchester Mafia,Oasis Outlaws,37,58,67.75,97.3,Final,2
+macpl-20-08,macpl-20,league,2026-12-13T12:00:00.000Z,Costa Rica Crushers,Guatemala Gladiators,27,27,52.3,54.05,Final,2
+macpl-20-09,macpl-20,league,2026-12-15T12:00:00.000Z,Ceylon Strikers,Boca Juniors CoC,36,31,67.35,59.75,Final,2
+macpl-20-10,macpl-20,league,2026-12-15T12:00:00.000Z,Indian Strikers,Oasis Outlaws,34,58,65.9,97.4,Final,2
+macpl-20-11,macpl-20,league,2026-12-15T12:00:00.000Z,Desi Destroyers,Guatemala Gladiators,33,32,59.95,59.8,Final,2
+macpl-20-12,macpl-20,league,2026-12-15T12:00:00.000Z,Manchester Mafia,Costa Rica Crushers,41,31,74.85,61.35,Final,2
+macpl-20-13,macpl-20,league,2026-12-17T12:00:00.000Z,Ceylon Strikers,Oasis Outlaws,44,47,78,82.35,Final,2
+macpl-20-14,macpl-20,league,2026-12-17T12:00:00.000Z,Boca Juniors CoC,Guatemala Gladiators,27,45,53.55,82.65,Final,2
+macpl-20-15,macpl-20,league,2026-12-17T12:00:00.000Z,Indian Strikers,Costa Rica Crushers,32,37,59.6,71.1,Final,2
+macpl-20-16,macpl-20,league,2026-12-17T12:00:00.000Z,Desi Destroyers,Manchester Mafia,30,47,60.9,81.45,Final,2
+macpl-20-17,macpl-20,league,2026-12-19T12:00:00.000Z,Ceylon Strikers,Guatemala Gladiators,60,47,100,82.85,Final,2
+macpl-20-18,macpl-20,league,2026-12-19T12:00:00.000Z,Oasis Outlaws,Costa Rica Crushers,47,26,84.8,49.85,Final,2
+macpl-20-19,macpl-20,league,2026-12-19T12:00:00.000Z,Boca Juniors CoC,Manchester Mafia,14,46,37.25,79.7,Final,2
+macpl-20-20,macpl-20,league,2026-12-19T12:00:00.000Z,Indian Strikers,Desi Destroyers,29,38,56.6,71.05,Final,2
+macpl-20-21,macpl-20,league,2026-12-21T12:00:00.000Z,Ceylon Strikers,Costa Rica Crushers,38,37,71.45,70.75,Final,2
+macpl-20-22,macpl-20,league,2026-12-21T12:00:00.000Z,Guatemala Gladiators,Manchester Mafia,28,33,57.9,64.3,Final,2
+macpl-20-23,macpl-20,league,2026-12-21T12:00:00.000Z,Oasis Outlaws,Desi Destroyers,49,28,85.05,60.35,Final,2
+macpl-20-24,macpl-20,league,2026-12-21T12:00:00.000Z,Boca Juniors CoC,Indian Strikers,20,33,46.55,62.35,Final,2
+uscpl-25-01,uscpl-25,league,2026-12-11T12:00:00.000Z,Riyadh Royals,Sahara Syndicate,30,62,48.08,86.2,Final,2
+uscpl-25-02,uscpl-25,league,2026-12-11T12:00:00.000Z,Scottish Highlanders,Copa Libertadores,59,24,81.84,43.76,Final,2
+uscpl-25-03,uscpl-25,league,2026-12-11T12:00:00.000Z,Lahore Lions,Thames Titans,54,47,80.04,72.88,Final,2
+uscpl-25-04,uscpl-25,league,2026-12-11T12:00:00.000Z,Kuwait Kings,Padma Pirates,41,51,64.64,72.44,Final,2
+uscpl-25-05,uscpl-25,league,2026-12-13T12:00:00.000Z,Riyadh Royals,Copa Libertadores,34,28,53.92,51.04,Final,2
+uscpl-25-06,uscpl-25,league,2026-12-13T12:00:00.000Z,Sahara Syndicate,Thames Titans,57,43,79.72,62.28,Final,2
+uscpl-25-07,uscpl-25,league,2026-12-13T12:00:00.000Z,Scottish Highlanders,Padma Pirates,52,59,76.64,81.6,Final,2
+uscpl-25-08,uscpl-25,league,2026-12-13T12:00:00.000Z,Lahore Lions,Kuwait Kings,52,44,75.68,65.56,Final,2
+uscpl-25-09,uscpl-25,league,2026-12-15T12:00:00.000Z,Riyadh Royals,Thames Titans,36,48,57.76,73.04,Final,2
+uscpl-25-10,uscpl-25,league,2026-12-15T12:00:00.000Z,Copa Libertadores,Padma Pirates,40,38,62.68,59.6,Final,2
+uscpl-25-11,uscpl-25,league,2026-12-15T12:00:00.000Z,Sahara Syndicate,Kuwait Kings,60,36,83.32,57.92,Final,2
+uscpl-25-12,uscpl-25,league,2026-12-15T12:00:00.000Z,Scottish Highlanders,Lahore Lions,54,41,75.6,64.2,Final,2
+uscpl-25-13,uscpl-25,league,2026-12-17T12:00:00.000Z,Riyadh Royals,Padma Pirates,38,48,57.36,74.88,Final,2
+uscpl-25-14,uscpl-25,league,2026-12-17T12:00:00.000Z,Thames Titans,Kuwait Kings,42,46,64.84,71.8,Final,2
+uscpl-25-15,uscpl-25,league,2026-12-17T12:00:00.000Z,Copa Libertadores,Lahore Lions,30,34,49.72,51.8,Final,2
+uscpl-25-16,uscpl-25,league,2026-12-17T12:00:00.000Z,Sahara Syndicate,Scottish Highlanders,44,55,68.92,76.04,Final,2
+uscpl-25-17,uscpl-25,league,2026-12-19T12:00:00.000Z,Riyadh Royals,Kuwait Kings,42,23,67.28,38.08,Final,2
+uscpl-25-18,uscpl-25,league,2026-12-19T12:00:00.000Z,Padma Pirates,Lahore Lions,44,36,66.6,57.16,Final,2
+uscpl-25-19,uscpl-25,league,2026-12-19T12:00:00.000Z,Thames Titans,Scottish Highlanders,55,60,79.88,84.48,Final,2
+uscpl-25-20,uscpl-25,league,2026-12-19T12:00:00.000Z,Copa Libertadores,Sahara Syndicate,35,59,54.2,81.76,Final,2
+uscpl-25-21,uscpl-25,league,2026-12-21T12:00:00.000Z,Riyadh Royals,Lahore Lions,39,59,61.28,83.8,Final,2
+uscpl-25-22,uscpl-25,league,2026-12-21T12:00:00.000Z,Kuwait Kings,Scottish Highlanders,26,48,47.12,73.48,Final,2
+uscpl-25-23,uscpl-25,league,2026-12-21T12:00:00.000Z,Padma Pirates,Sahara Syndicate,50,53,71.56,77.12,Final,2
+uscpl-25-24,uscpl-25,league,2026-12-21T12:00:00.000Z,Thames Titans,Copa Libertadores,49,34,73.64,55.84,Final,2
+acpl-25-01,acpl-25,league,2026-12-11T12:00:00.000Z,Rajshahi Royals,Algiers Apex,43,28,64.52,45.56,Final,2
+acpl-25-02,acpl-25,league,2026-12-11T12:00:00.000Z,Carioca Crushers,German Blitzkrieg,29,42,48.04,63.84,Final,2
+acpl-25-03,acpl-25,league,2026-12-11T12:00:00.000Z,Tel Aviv Titans,Sundarban Savages,26,46,43.32,72.08,Final,2
+acpl-25-04,acpl-25,league,2026-12-11T12:00:00.000Z,Tripoli Tornadoes,Albion Apex,63,57,87.44,80.24,Final,2
+acpl-25-05,acpl-25,league,2026-12-13T12:00:00.000Z,Rajshahi Royals,German Blitzkrieg,47,49,67.56,71.84,Final,2
+acpl-25-06,acpl-25,league,2026-12-13T12:00:00.000Z,Algiers Apex,Sundarban Savages,43,48,61.12,71.68,Final,2
+acpl-25-07,acpl-25,league,2026-12-13T12:00:00.000Z,Carioca Crushers,Albion Apex,34,53,54.04,76.56,Final,2
+acpl-25-08,acpl-25,league,2026-12-13T12:00:00.000Z,Tel Aviv Titans,Tripoli Tornadoes,37,61,57,84.52,Final,2
+acpl-25-09,acpl-25,league,2026-12-15T12:00:00.000Z,Rajshahi Royals,Sundarban Savages,58,53,79.96,76.16,Final,2
+acpl-25-10,acpl-25,league,2026-12-15T12:00:00.000Z,German Blitzkrieg,Albion Apex,54,71,75.36,94.88,Final,2
+acpl-25-11,acpl-25,league,2026-12-15T12:00:00.000Z,Algiers Apex,Tripoli Tornadoes,27,69,47.6,95.84,Final,2
+acpl-25-12,acpl-25,league,2026-12-15T12:00:00.000Z,Carioca Crushers,Tel Aviv Titans,18,29,36.04,43.16,Final,2
+acpl-25-13,acpl-25,league,2026-12-17T12:00:00.000Z,Rajshahi Royals,Albion Apex,38,46,60.96,72.12,Final,2
+acpl-25-14,acpl-25,league,2026-12-17T12:00:00.000Z,Sundarban Savages,Tripoli Tornadoes,58,50,83.72,72.6,Final,2
+acpl-25-15,acpl-25,league,2026-12-17T12:00:00.000Z,German Blitzkrieg,Tel Aviv Titans,50,39,72.96,60.2,Final,2
+acpl-25-16,acpl-25,league,2026-12-17T12:00:00.000Z,Algiers Apex,Carioca Crushers,32,35,52.44,58.28,Final,2
+acpl-25-17,acpl-25,league,2026-12-19T12:00:00.000Z,Rajshahi Royals,Tripoli Tornadoes,49,60,70.6,83.28,Final,2
+acpl-25-18,acpl-25,league,2026-12-19T12:00:00.000Z,Albion Apex,Tel Aviv Titans,37,38,58.16,58.24,Final,2
+acpl-25-19,acpl-25,league,2026-12-19T12:00:00.000Z,Sundarban Savages,Carioca Crushers,42,39,66.56,62.44,Final,2
+acpl-25-20,acpl-25,league,2026-12-19T12:00:00.000Z,German Blitzkrieg,Algiers Apex,0,24,0,43.36,Final,2
+acpl-25-21,acpl-25,league,2026-12-21T12:00:00.000Z,Rajshahi Royals,Tel Aviv Titans,49,47,76.6,69.64,Final,2
+acpl-25-22,acpl-25,league,2026-12-21T12:00:00.000Z,Tripoli Tornadoes,Carioca Crushers,58,25,83.68,46.24,Final,2
+acpl-25-23,acpl-25,league,2026-12-21T12:00:00.000Z,Albion Apex,Algiers Apex,53,33,77.44,53.32,Final,2
+acpl-25-24,acpl-25,league,2026-12-21T12:00:00.000Z,Sundarban Savages,German Blitzkrieg,57,66,81.08,90.4,Final,2
+sacpl-25-01,sacpl-25,league,2026-12-11T12:00:00.000Z,Kabul Knights,Zurich Zealots,47,58,69.4,83.88,Final,2
+sacpl-25-02,sacpl-25,league,2026-12-11T12:00:00.000Z,Marrakech Mafia,San Salvador Squad,48,25,72.08,46.16,Final,2
+sacpl-25-03,sacpl-25,league,2026-12-11T12:00:00.000Z,West Coast Africa,Thimphu Thunder,66,42,89.76,62.48,Final,2
+sacpl-25-04,sacpl-25,league,2026-12-11T12:00:00.000Z,Bavarian Beasts,Naija Ninjas,42,26,62.52,46.92,Final,2
+sacpl-25-05,sacpl-25,league,2026-12-13T12:00:00.000Z,Kabul Knights,San Salvador Squad,35,31,60.16,49.2,Final,2
+sacpl-25-06,sacpl-25,league,2026-12-13T12:00:00.000Z,Zurich Zealots,Thimphu Thunder,69,38,94.2,60.84,Final,2
+sacpl-25-07,sacpl-25,league,2026-12-13T12:00:00.000Z,Marrakech Mafia,Naija Ninjas,30,43,49.16,64.6,Final,2
+sacpl-25-08,sacpl-25,league,2026-12-13T12:00:00.000Z,West Coast Africa,Bavarian Beasts,41,45,59.88,67.24,Final,2
+sacpl-25-09,sacpl-25,league,2026-12-15T12:00:00.000Z,Kabul Knights,Thimphu Thunder,57,48,82.44,68.44,Final,2
+sacpl-25-10,sacpl-25,league,2026-12-15T12:00:00.000Z,San Salvador Squad,Naija Ninjas,36,39,53.16,61.36,Final,2
+sacpl-25-11,sacpl-25,league,2026-12-15T12:00:00.000Z,Zurich Zealots,Bavarian Beasts,50,45,71,68.36,Final,2
+sacpl-25-12,sacpl-25,league,2026-12-15T12:00:00.000Z,Marrakech Mafia,West Coast Africa,47,61,69.16,84.44,Final,2
+sacpl-25-13,sacpl-25,league,2026-12-17T12:00:00.000Z,Kabul Knights,Naija Ninjas,43,53,63.56,77.32,Final,2
+sacpl-25-14,sacpl-25,league,2026-12-17T12:00:00.000Z,Thimphu Thunder,Bavarian Beasts,51,49,73.56,71.64,Final,2
+sacpl-25-15,sacpl-25,league,2026-12-17T12:00:00.000Z,San Salvador Squad,West Coast Africa,32,67,52.6,92.24,Final,2
+sacpl-25-16,sacpl-25,league,2026-12-17T12:00:00.000Z,Zurich Zealots,Marrakech Mafia,49,50,73.8,73.32,Final,2
+sacpl-25-17,sacpl-25,league,2026-12-19T12:00:00.000Z,Kabul Knights,Bavarian Beasts,50,61,73.12,85.08,Final,2
+sacpl-25-18,sacpl-25,league,2026-12-19T12:00:00.000Z,Naija Ninjas,West Coast Africa,30,51,50.2,73,Final,2
+sacpl-25-19,sacpl-25,league,2026-12-19T12:00:00.000Z,Thimphu Thunder,Marrakech Mafia,43,42,64,65.28,Final,2
+sacpl-25-20,sacpl-25,league,2026-12-19T12:00:00.000Z,San Salvador Squad,Zurich Zealots,24,50,39.4,72.84,Final,2
+sacpl-25-21,sacpl-25,league,2026-12-21T12:00:00.000Z,Kabul Knights,West Coast Africa,46,72,65.16,97.6,Final,2
+sacpl-25-22,sacpl-25,league,2026-12-21T12:00:00.000Z,Bavarian Beasts,Marrakech Mafia,56,28,81.32,46.24,Final,2
+sacpl-25-23,sacpl-25,league,2026-12-21T12:00:00.000Z,Naija Ninjas,Zurich Zealots,43,49,65.68,71.68,Final,2
+sacpl-25-24,sacpl-25,league,2026-12-21T12:00:00.000Z,Thimphu Thunder,San Salvador Squad,53,23,75.72,41.36,Final,2
+apcpl-25-01,apcpl-25,league,2026-12-11T12:00:00.000Z,Bamako Beasts,Nairobi Nightmares,22,73,40.6,99.4,Final,2
+apcpl-25-02,apcpl-25,league,2026-12-11T12:00:00.000Z,Ottoman Outlaws,Royal Guard UK,58,43,83.6,64.08,Final,2
+apcpl-25-03,apcpl-25,league,2026-12-11T12:00:00.000Z,Conakry Corsairs,Viking Vanguard,35,67,55.16,90.2,Final,2
+apcpl-25-04,apcpl-25,league,2026-12-11T12:00:00.000Z,Arabian Knights,Male Mavericks,31,26,53.36,47.16,Final,2
+apcpl-25-05,apcpl-25,league,2026-12-13T12:00:00.000Z,Bamako Beasts,Royal Guard UK,33,38,51.48,58.64,Final,2
+apcpl-25-06,apcpl-25,league,2026-12-13T12:00:00.000Z,Nairobi Nightmares,Viking Vanguard,44,45,65.2,70.44,Final,2
+apcpl-25-07,apcpl-25,league,2026-12-13T12:00:00.000Z,Ottoman Outlaws,Male Mavericks,46,47,69.36,68.68,Final,2
+apcpl-25-08,apcpl-25,league,2026-12-13T12:00:00.000Z,Conakry Corsairs,Arabian Knights,38,32,59.68,53.28,Final,2
+apcpl-25-09,apcpl-25,league,2026-12-15T12:00:00.000Z,Bamako Beasts,Viking Vanguard,43,48,65.6,71.88,Final,2
+apcpl-25-10,apcpl-25,league,2026-12-15T12:00:00.000Z,Royal Guard UK,Male Mavericks,45,49,66.16,71.16,Final,2
+apcpl-25-11,apcpl-25,league,2026-12-15T12:00:00.000Z,Nairobi Nightmares,Arabian Knights,75,26,100,46.64,Final,2
+apcpl-25-12,apcpl-25,league,2026-12-15T12:00:00.000Z,Ottoman Outlaws,Conakry Corsairs,75,34,100,55.2,Final,2
+apcpl-25-13,apcpl-25,league,2026-12-17T12:00:00.000Z,Bamako Beasts,Male Mavericks,43,38,66.52,60.76,Final,2
+apcpl-25-14,apcpl-25,league,2026-12-17T12:00:00.000Z,Viking Vanguard,Arabian Knights,40,37,59.84,55.36,Final,2
+apcpl-25-15,apcpl-25,league,2026-12-17T12:00:00.000Z,Royal Guard UK,Conakry Corsairs,43,46,66.92,69.28,Final,2
+apcpl-25-16,apcpl-25,league,2026-12-17T12:00:00.000Z,Nairobi Nightmares,Ottoman Outlaws,54,55,78.28,77.32,Final,2
+apcpl-25-17,apcpl-25,league,2026-12-19T12:00:00.000Z,Bamako Beasts,Arabian Knights,39,0,61.36,0,Final,2
+apcpl-25-18,apcpl-25,league,2026-12-19T12:00:00.000Z,Male Mavericks,Conakry Corsairs,52,27,76.8,47.8,Final,2
+apcpl-25-19,apcpl-25,league,2026-12-19T12:00:00.000Z,Viking Vanguard,Ottoman Outlaws,64,54,87.92,79.6,Final,2
+apcpl-25-20,apcpl-25,league,2026-12-19T12:00:00.000Z,Royal Guard UK,Nairobi Nightmares,48,58,68.96,82.32,Final,2
+apcpl-25-21,apcpl-25,league,2026-12-21T12:00:00.000Z,Bamako Beasts,Conakry Corsairs,33,32,52.76,53.04,Final,2
+apcpl-25-22,apcpl-25,league,2026-12-21T12:00:00.000Z,Arabian Knights,Ottoman Outlaws,38,46,57.8,70.68,Final,2
+apcpl-25-23,apcpl-25,league,2026-12-21T12:00:00.000Z,Male Mavericks,Nairobi Nightmares,47,42,71,63.72,Final,2
+apcpl-25-24,apcpl-25,league,2026-12-21T12:00:00.000Z,Viking Vanguard,Royal Guard UK,54,62,77.64,86.52,Final,2
+ecpl-25-01,ecpl-25,league,2026-12-11T12:00:00.000Z,Cape Town Cartel,Harare Havoc,39,65,62.12,91.8,Final,2
+ecpl-25-02,ecpl-25,league,2026-12-11T12:00:00.000Z,Emerald Isle CoC,Birmingham Beasts,47,61,69.64,84.08,Final,2
+ecpl-25-03,ecpl-25,league,2026-12-11T12:00:00.000Z,Stockholm Storm,Oslo Outlaws,47,37,70.4,59,Final,2
+ecpl-25-04,ecpl-25,league,2026-12-11T12:00:00.000Z,Kerala Blasters CoC,Bahrain Blitz,51,38,77.44,57.92,Final,2
+ecpl-25-05,ecpl-25,league,2026-12-13T12:00:00.000Z,Cape Town Cartel,Birmingham Beasts,41,61,65.04,85.68,Final,2
+ecpl-25-06,ecpl-25,league,2026-12-13T12:00:00.000Z,Harare Havoc,Oslo Outlaws,48,52,68.4,73.36,Final,2
+ecpl-25-07,ecpl-25,league,2026-12-13T12:00:00.000Z,Emerald Isle CoC,Bahrain Blitz,49,33,73.72,55.52,Final,2
+ecpl-25-08,ecpl-25,league,2026-12-13T12:00:00.000Z,Stockholm Storm,Kerala Blasters CoC,57,48,79.76,72.04,Final,2
+ecpl-25-09,ecpl-25,league,2026-12-15T12:00:00.000Z,Cape Town Cartel,Oslo Outlaws,36,58,54.12,81.04,Final,2
+ecpl-25-10,ecpl-25,league,2026-12-15T12:00:00.000Z,Birmingham Beasts,Bahrain Blitz,38,43,56.44,69.44,Final,2
+ecpl-25-11,ecpl-25,league,2026-12-15T12:00:00.000Z,Harare Havoc,Kerala Blasters CoC,49,35,71.88,55.96,Final,2
+ecpl-25-12,ecpl-25,league,2026-12-15T12:00:00.000Z,Emerald Isle CoC,Stockholm Storm,51,35,76.16,54.8,Final,2
+ecpl-25-13,ecpl-25,league,2026-12-17T12:00:00.000Z,Cape Town Cartel,Bahrain Blitz,31,36,51.08,55.48,Final,2
+ecpl-25-14,ecpl-25,league,2026-12-17T12:00:00.000Z,Oslo Outlaws,Kerala Blasters CoC,35,54,57.64,80.32,Final,2
+ecpl-25-15,ecpl-25,league,2026-12-17T12:00:00.000Z,Birmingham Beasts,Stockholm Storm,48,59,73.4,82.72,Final,2
+ecpl-25-16,ecpl-25,league,2026-12-17T12:00:00.000Z,Harare Havoc,Emerald Isle CoC,64,44,88.24,63.2,Final,2
+ecpl-25-17,ecpl-25,league,2026-12-19T12:00:00.000Z,Cape Town Cartel,Kerala Blasters CoC,36,48,57.12,71.44,Final,2
+ecpl-25-18,ecpl-25,league,2026-12-19T12:00:00.000Z,Bahrain Blitz,Stockholm Storm,42,52,67,76.52,Final,2
+ecpl-25-19,ecpl-25,league,2026-12-19T12:00:00.000Z,Oslo Outlaws,Emerald Isle CoC,36,40,56.64,62.52,Final,2
+ecpl-25-20,ecpl-25,league,2026-12-19T12:00:00.000Z,Birmingham Beasts,Harare Havoc,63,53,84.32,76.12,Final,2
+ecpl-25-21,ecpl-25,league,2026-12-21T12:00:00.000Z,Cape Town Cartel,Stockholm Storm,32,60,51.56,84.16,Final,2
+ecpl-25-22,ecpl-25,league,2026-12-21T12:00:00.000Z,Kerala Blasters CoC,Emerald Isle CoC,32,48,52.12,72.36,Final,2
+ecpl-25-23,ecpl-25,league,2026-12-21T12:00:00.000Z,Bahrain Blitz,Harare Havoc,23,46,41.16,69.76,Final,2
+ecpl-25-24,ecpl-25,league,2026-12-21T12:00:00.000Z,Oslo Outlaws,Birmingham Beasts,48,34,71.44,53.64,Final,2
+macpl-25-01,macpl-25,league,2026-12-11T12:00:00.000Z,Chennai Super Kings CoC,Damascus Dragons,63,27,88.12,50.4,Final,2
+macpl-25-02,macpl-25,league,2026-12-11T12:00:00.000Z,Finnish Fury,Rhine Raiders,47,41,71.44,61.88,Final,2
+macpl-25-03,macpl-25,league,2026-12-11T12:00:00.000Z,Deccan Chargers,Reykjavik Raiders,33,46,54.32,66.36,Final,2
+macpl-25-04,macpl-25,league,2026-12-11T12:00:00.000Z,Vienna Vipers,Himalayan Heroes,42,44,64.04,67.72,Final,2
+macpl-25-05,macpl-25,league,2026-12-13T12:00:00.000Z,Chennai Super Kings CoC,Rhine Raiders,66,45,91.52,67.08,Final,2
+macpl-25-06,macpl-25,league,2026-12-13T12:00:00.000Z,Damascus Dragons,Reykjavik Raiders,31,46,51,71.4,Final,2
+macpl-25-07,macpl-25,league,2026-12-13T12:00:00.000Z,Finnish Fury,Himalayan Heroes,48,25,71.48,44.56,Final,2
+macpl-25-08,macpl-25,league,2026-12-13T12:00:00.000Z,Deccan Chargers,Vienna Vipers,31,41,49.48,64.28,Final,2
+macpl-25-09,macpl-25,league,2026-12-15T12:00:00.000Z,Chennai Super Kings CoC,Reykjavik Raiders,57,54,78.92,78.88,Final,2
+macpl-25-10,macpl-25,league,2026-12-15T12:00:00.000Z,Rhine Raiders,Himalayan Heroes,51,44,74.28,64.96,Final,2
+macpl-25-11,macpl-25,league,2026-12-15T12:00:00.000Z,Damascus Dragons,Vienna Vipers,31,49,50.92,73.84,Final,2
+macpl-25-12,macpl-25,league,2026-12-15T12:00:00.000Z,Finnish Fury,Deccan Chargers,47,38,70.28,62.16,Final,2
+macpl-25-13,macpl-25,league,2026-12-17T12:00:00.000Z,Chennai Super Kings CoC,Himalayan Heroes,60,32,82.08,52.56,Final,2
+macpl-25-14,macpl-25,league,2026-12-17T12:00:00.000Z,Reykjavik Raiders,Vienna Vipers,0,43,0,63.96,Final,2
+macpl-25-15,macpl-25,league,2026-12-17T12:00:00.000Z,Rhine Raiders,Deccan Chargers,54,24,78.48,43.8,Final,2
+macpl-25-16,macpl-25,league,2026-12-17T12:00:00.000Z,Damascus Dragons,Finnish Fury,33,32,53.56,50.76,Final,2
+macpl-25-17,macpl-25,league,2026-12-19T12:00:00.000Z,Chennai Super Kings CoC,Vienna Vipers,61,52,85.92,76.92,Final,2
+macpl-25-18,macpl-25,league,2026-12-19T12:00:00.000Z,Himalayan Heroes,Deccan Chargers,34,36,52.2,54.16,Final,2
+macpl-25-19,macpl-25,league,2026-12-19T12:00:00.000Z,Reykjavik Raiders,Finnish Fury,47,63,68.44,90.44,Final,2
+macpl-25-20,macpl-25,league,2026-12-19T12:00:00.000Z,Rhine Raiders,Damascus Dragons,36,23,56.2,39.2,Final,2
+macpl-25-21,macpl-25,league,2026-12-21T12:00:00.000Z,Chennai Super Kings CoC,Deccan Chargers,65,40,90.84,61.08,Final,2
+macpl-25-22,macpl-25,league,2026-12-21T12:00:00.000Z,Vienna Vipers,Finnish Fury,47,61,68.8,85.8,Final,2
+macpl-25-23,macpl-25,league,2026-12-21T12:00:00.000Z,Himalayan Heroes,Damascus Dragons,34,33,58.84,53.68,Final,2
+macpl-25-24,macpl-25,league,2026-12-21T12:00:00.000Z,Reykjavik Raiders,Rhine Raiders,60,42,84.2,65.48,Final,2
+uscpl-30-01,uscpl-30,league,2026-12-11T12:00:00.000Z,Prague Phantoms,Tokyo Titans,51,56,63.73,69.5,Final,2
+uscpl-30-02,uscpl-30,league,2026-12-11T12:00:00.000Z,Delhi Dynamos,Kashi Knights,59,73,72,87.1,Final,2
+uscpl-30-03,uscpl-30,league,2026-12-11T12:00:00.000Z,Roman Empire CoC,Gujarat Giants,35,49,49.73,62.87,Final,2
+uscpl-30-04,uscpl-30,league,2026-12-11T12:00:00.000Z,Sicilian Syndicate,Nile Nomads,70,43,83.07,57.33,Final,2
+uscpl-30-05,uscpl-30,league,2026-12-13T12:00:00.000Z,Prague Phantoms,Kashi Knights,68,31,79.17,46.2,Final,2
+uscpl-30-06,uscpl-30,league,2026-12-13T12:00:00.000Z,Tokyo Titans,Gujarat Giants,69,43,84.1,58.9,Final,2
+uscpl-30-07,uscpl-30,league,2026-12-13T12:00:00.000Z,Delhi Dynamos,Nile Nomads,72,42,84.5,55.1,Final,2
+uscpl-30-08,uscpl-30,league,2026-12-13T12:00:00.000Z,Roman Empire CoC,Sicilian Syndicate,69,75,83.1,87.83,Final,2
+uscpl-30-09,uscpl-30,league,2026-12-15T12:00:00.000Z,Prague Phantoms,Gujarat Giants,72,48,84.47,59.6,Final,2
+uscpl-30-10,uscpl-30,league,2026-12-15T12:00:00.000Z,Kashi Knights,Nile Nomads,51,35,66,50.8,Final,2
+uscpl-30-11,uscpl-30,league,2026-12-15T12:00:00.000Z,Tokyo Titans,Sicilian Syndicate,65,53,78.13,65.5,Final,2
+uscpl-30-12,uscpl-30,league,2026-12-15T12:00:00.000Z,Delhi Dynamos,Roman Empire CoC,56,47,69.5,61.5,Final,2
+uscpl-30-13,uscpl-30,league,2026-12-17T12:00:00.000Z,Prague Phantoms,Nile Nomads,55,60,69.13,71.73,Final,2
+uscpl-30-14,uscpl-30,league,2026-12-17T12:00:00.000Z,Gujarat Giants,Sicilian Syndicate,31,51,45.9,63.8,Final,2
+uscpl-30-15,uscpl-30,league,2026-12-17T12:00:00.000Z,Kashi Knights,Roman Empire CoC,43,59,58.57,71.8,Final,2
+uscpl-30-16,uscpl-30,league,2026-12-17T12:00:00.000Z,Tokyo Titans,Delhi Dynamos,75,84,86.07,97.4,Final,2
+uscpl-30-17,uscpl-30,league,2026-12-19T12:00:00.000Z,Prague Phantoms,Sicilian Syndicate,58,80,72.27,91.37,Final,2
+uscpl-30-18,uscpl-30,league,2026-12-19T12:00:00.000Z,Nile Nomads,Roman Empire CoC,43,41,57.47,58.6,Final,2
+uscpl-30-19,uscpl-30,league,2026-12-19T12:00:00.000Z,Gujarat Giants,Delhi Dynamos,48,71,60.07,83.83,Final,2
+uscpl-30-20,uscpl-30,league,2026-12-19T12:00:00.000Z,Kashi Knights,Tokyo Titans,44,69,57.27,81,Final,2
+uscpl-30-21,uscpl-30,league,2026-12-21T12:00:00.000Z,Prague Phantoms,Roman Empire CoC,69,61,82.9,73.67,Final,2
+uscpl-30-22,uscpl-30,league,2026-12-21T12:00:00.000Z,Sicilian Syndicate,Delhi Dynamos,68,65,80.03,77.87,Final,2
+uscpl-30-23,uscpl-30,league,2026-12-21T12:00:00.000Z,Nile Nomads,Tokyo Titans,28,70,42.97,84.3,Final,2
+uscpl-30-24,uscpl-30,league,2026-12-21T12:00:00.000Z,Gujarat Giants,Kashi Knights,55,61,68.6,72,Final,2
+acpl-30-01,acpl-30,league,2026-12-11T12:00:00.000Z,Ronin Raiders,Anatolia Army,52,68,63.47,80.27,Final,2
+acpl-30-02,acpl-30,league,2026-12-11T12:00:00.000Z,Madurai Mavericks,Gangnam Gladiators,47,60,62.1,75.87,Final,2
+acpl-30-03,acpl-30,league,2026-12-11T12:00:00.000Z,Lisbon Legends,Peshawar Panthers,50,44,63.7,57.87,Final,2
+acpl-30-04,acpl-30,league,2026-12-11T12:00:00.000Z,Alexandria Army,Tamil Nadu Titans,49,90,62.97,100,Final,2
+acpl-30-05,acpl-30,league,2026-12-13T12:00:00.000Z,Ronin Raiders,Gangnam Gladiators,0,54,0,68.2,Final,2
+acpl-30-06,acpl-30,league,2026-12-13T12:00:00.000Z,Anatolia Army,Peshawar Panthers,49,39,62.07,53.97,Final,2
+acpl-30-07,acpl-30,league,2026-12-13T12:00:00.000Z,Madurai Mavericks,Tamil Nadu Titans,59,66,74.27,77.93,Final,2
+acpl-30-08,acpl-30,league,2026-12-13T12:00:00.000Z,Lisbon Legends,Alexandria Army,46,41,59.77,53.33,Final,2
+acpl-30-09,acpl-30,league,2026-12-15T12:00:00.000Z,Ronin Raiders,Peshawar Panthers,63,55,74.27,70,Final,2
+acpl-30-10,acpl-30,league,2026-12-15T12:00:00.000Z,Gangnam Gladiators,Tamil Nadu Titans,79,74,90,87.3,Final,2
+acpl-30-11,acpl-30,league,2026-12-15T12:00:00.000Z,Anatolia Army,Alexandria Army,50,57,65.13,69.53,Final,2
+acpl-30-12,acpl-30,league,2026-12-15T12:00:00.000Z,Madurai Mavericks,Lisbon Legends,47,56,62.3,69.33,Final,2
+acpl-30-13,acpl-30,league,2026-12-17T12:00:00.000Z,Ronin Raiders,Tamil Nadu Titans,68,78,80.3,89.37,Final,2
+acpl-30-14,acpl-30,league,2026-12-17T12:00:00.000Z,Peshawar Panthers,Alexandria Army,43,53,58.6,67.2,Final,2
+acpl-30-15,acpl-30,league,2026-12-17T12:00:00.000Z,Gangnam Gladiators,Lisbon Legends,69,59,80.47,71.5,Final,2
+acpl-30-16,acpl-30,league,2026-12-17T12:00:00.000Z,Anatolia Army,Madurai Mavericks,63,42,72.53,58.4,Final,2
+acpl-30-17,acpl-30,league,2026-12-19T12:00:00.000Z,Ronin Raiders,Alexandria Army,71,33,86.33,47.07,Final,2
+acpl-30-18,acpl-30,league,2026-12-19T12:00:00.000Z,Tamil Nadu Titans,Lisbon Legends,90,52,100,63.9,Final,2
+acpl-30-19,acpl-30,league,2026-12-19T12:00:00.000Z,Peshawar Panthers,Madurai Mavericks,62,60,74.97,72.47,Final,2
+acpl-30-20,acpl-30,league,2026-12-19T12:00:00.000Z,Gangnam Gladiators,Anatolia Army,71,39,85.2,52.4,Final,2
+acpl-30-21,acpl-30,league,2026-12-21T12:00:00.000Z,Ronin Raiders,Lisbon Legends,0,60,0,74.3,Final,2
+acpl-30-22,acpl-30,league,2026-12-21T12:00:00.000Z,Alexandria Army,Madurai Mavericks,49,41,63.4,54.53,Final,2
+acpl-30-23,acpl-30,league,2026-12-21T12:00:00.000Z,Tamil Nadu Titans,Anatolia Army,50,50,63.07,64.43,Final,2
+acpl-30-24,acpl-30,league,2026-12-21T12:00:00.000Z,Peshawar Panthers,Gangnam Gladiators,27,49,42.7,63.67,Final,2
+sacpl-30-01,sacpl-30,league,2026-12-11T12:00:00.000Z,Great Wall Warriors,Cossack Crushers,62,48,76.03,61.63,Final,2
+sacpl-30-02,sacpl-30,league,2026-12-11T12:00:00.000Z,Helsinki Havoc,Markhor Militia,60,40,71.8,54.4,Final,2
+sacpl-30-03,sacpl-30,league,2026-12-11T12:00:00.000Z,Mumbai Mafia,Multan Mavericks,34,47,45.6,59.83,Final,2
+sacpl-30-04,sacpl-30,league,2026-12-11T12:00:00.000Z,Ulaanbaatar CoC,Maratha Warriors,51,70,64.23,82.97,Final,2
+sacpl-30-05,sacpl-30,league,2026-12-13T12:00:00.000Z,Great Wall Warriors,Markhor Militia,67,34,82.17,48.37,Final,2
+sacpl-30-06,sacpl-30,league,2026-12-13T12:00:00.000Z,Cossack Crushers,Multan Mavericks,57,65,71.37,78.13,Final,2
+sacpl-30-07,sacpl-30,league,2026-12-13T12:00:00.000Z,Helsinki Havoc,Maratha Warriors,55,90,71.1,100,Final,2
+sacpl-30-08,sacpl-30,league,2026-12-13T12:00:00.000Z,Mumbai Mafia,Ulaanbaatar CoC,53,68,65.6,79.73,Final,2
+sacpl-30-09,sacpl-30,league,2026-12-15T12:00:00.000Z,Great Wall Warriors,Multan Mavericks,68,59,79.47,72.93,Final,2
+sacpl-30-10,sacpl-30,league,2026-12-15T12:00:00.000Z,Markhor Militia,Maratha Warriors,36,53,47.57,64.93,Final,2
+sacpl-30-11,sacpl-30,league,2026-12-15T12:00:00.000Z,Cossack Crushers,Ulaanbaatar CoC,58,39,74.93,55,Final,2
+sacpl-30-12,sacpl-30,league,2026-12-15T12:00:00.000Z,Helsinki Havoc,Mumbai Mafia,47,24,59.37,39.6,Final,2
+sacpl-30-13,sacpl-30,league,2026-12-17T12:00:00.000Z,Great Wall Warriors,Maratha Warriors,44,87,58.53,98.13,Final,2
+sacpl-30-14,sacpl-30,league,2026-12-17T12:00:00.000Z,Multan Mavericks,Ulaanbaatar CoC,34,52,46.37,67.2,Final,2
+sacpl-30-15,sacpl-30,league,2026-12-17T12:00:00.000Z,Markhor Militia,Mumbai Mafia,59,49,72.17,63.9,Final,2
+sacpl-30-16,sacpl-30,league,2026-12-17T12:00:00.000Z,Cossack Crushers,Helsinki Havoc,49,60,63.57,75.63,Final,2
+sacpl-30-17,sacpl-30,league,2026-12-19T12:00:00.000Z,Great Wall Warriors,Ulaanbaatar CoC,74,67,86.27,79.4,Final,2
+sacpl-30-18,sacpl-30,league,2026-12-19T12:00:00.000Z,Maratha Warriors,Mumbai Mafia,70,56,81.77,69.7,Final,2
+sacpl-30-19,sacpl-30,league,2026-12-19T12:00:00.000Z,Multan Mavericks,Helsinki Havoc,30,61,45.2,75.07,Final,2
+sacpl-30-20,sacpl-30,league,2026-12-19T12:00:00.000Z,Markhor Militia,Cossack Crushers,43,58,54.8,72.77,Final,2
+sacpl-30-21,sacpl-30,league,2026-12-21T12:00:00.000Z,Great Wall Warriors,Mumbai Mafia,58,50,69.9,64.2,Final,2
+sacpl-30-22,sacpl-30,league,2026-12-21T12:00:00.000Z,Ulaanbaatar CoC,Helsinki Havoc,58,57,71.13,71.73,Final,2
+sacpl-30-23,sacpl-30,league,2026-12-21T12:00:00.000Z,Maratha Warriors,Cossack Crushers,77,60,87.47,76,Final,2
+sacpl-30-24,sacpl-30,league,2026-12-21T12:00:00.000Z,Multan Mavericks,Markhor Militia,46,34,58.73,45.53,Final,2
+apcpl-30-01,apcpl-30,league,2026-12-11T12:00:00.000Z,Punjab Predators,Seoul Strikers,49,55,64.37,64.73,Final,2
+apcpl-30-02,apcpl-30,league,2026-12-11T12:00:00.000Z,Rajput Royals,Transylvania Titans,79,61,90.87,74.7,Final,2
+apcpl-30-03,apcpl-30,league,2026-12-11T12:00:00.000Z,Pakistani Titans,Hanoi Havoc,47,78,61.07,91.07,Final,2
+apcpl-30-04,apcpl-30,league,2026-12-11T12:00:00.000Z,Manila Mafia,Chittagong Challengers,60,45,74.27,59.23,Final,2
+apcpl-30-05,apcpl-30,league,2026-12-13T12:00:00.000Z,Punjab Predators,Transylvania Titans,49,53,62.5,68,Final,2
+apcpl-30-06,apcpl-30,league,2026-12-13T12:00:00.000Z,Seoul Strikers,Hanoi Havoc,71,62,82.2,75.8,Final,2
+apcpl-30-07,apcpl-30,league,2026-12-13T12:00:00.000Z,Rajput Royals,Chittagong Challengers,69,42,79.8,54.67,Final,2
+apcpl-30-08,apcpl-30,league,2026-12-13T12:00:00.000Z,Pakistani Titans,Manila Mafia,47,50,58.67,61.57,Final,2
+apcpl-30-09,apcpl-30,league,2026-12-15T12:00:00.000Z,Punjab Predators,Hanoi Havoc,38,63,51.9,77.13,Final,2
+apcpl-30-10,apcpl-30,league,2026-12-15T12:00:00.000Z,Transylvania Titans,Chittagong Challengers,38,39,52.57,55.9,Final,2
+apcpl-30-11,apcpl-30,league,2026-12-15T12:00:00.000Z,Seoul Strikers,Manila Mafia,49,54,63.87,66.03,Final,2
+apcpl-30-12,apcpl-30,league,2026-12-15T12:00:00.000Z,Rajput Royals,Pakistani Titans,84,36,95.8,48.63,Final,2
+apcpl-30-13,apcpl-30,league,2026-12-17T12:00:00.000Z,Punjab Predators,Chittagong Challengers,44,0,58.07,0,Final,2
+apcpl-30-14,apcpl-30,league,2026-12-17T12:00:00.000Z,Hanoi Havoc,Manila Mafia,77,58,87,70.7,Final,2
+apcpl-30-15,apcpl-30,league,2026-12-17T12:00:00.000Z,Transylvania Titans,Pakistani Titans,50,46,61.8,61.33,Final,2
+apcpl-30-16,apcpl-30,league,2026-12-17T12:00:00.000Z,Seoul Strikers,Rajput Royals,65,78,76.83,88.27,Final,2
+apcpl-30-17,apcpl-30,league,2026-12-19T12:00:00.000Z,Punjab Predators,Manila Mafia,43,76,55.73,87.97,Final,2
+apcpl-30-18,apcpl-30,league,2026-12-19T12:00:00.000Z,Chittagong Challengers,Pakistani Titans,43,57,56.97,71,Final,2
+apcpl-30-19,apcpl-30,league,2026-12-19T12:00:00.000Z,Hanoi Havoc,Rajput Royals,78,80,89.9,91.53,Final,2
+apcpl-30-20,apcpl-30,league,2026-12-19T12:00:00.000Z,Transylvania Titans,Seoul Strikers,39,48,52.43,59.83,Final,2
+apcpl-30-21,apcpl-30,league,2026-12-21T12:00:00.000Z,Punjab Predators,Pakistani Titans,33,32,48.8,46.57,Final,2
+apcpl-30-22,apcpl-30,league,2026-12-21T12:00:00.000Z,Manila Mafia,Rajput Royals,50,66,63.83,79.37,Final,2
+apcpl-30-23,apcpl-30,league,2026-12-21T12:00:00.000Z,Chittagong Challengers,Seoul Strikers,46,60,58.23,74.9,Final,2
+apcpl-30-24,apcpl-30,league,2026-12-21T12:00:00.000Z,Hanoi Havoc,Transylvania Titans,67,63,80.63,75.03,Final,2
+ecpl-30-01,ecpl-30,league,2026-12-11T12:00:00.000Z,Mekong Mavericks,Han River Heroes,60,43,75.07,56.93,Final,2
+ecpl-30-02,ecpl-30,league,2026-12-11T12:00:00.000Z,Ganga Gladiators,Kandy Kings,35,48,51.53,61.9,Final,2
+ecpl-30-03,ecpl-30,league,2026-12-11T12:00:00.000Z,Yangon Zealots,Busan Beasts,64,59,77.63,71.3,Final,2
+ecpl-30-04,ecpl-30,league,2026-12-11T12:00:00.000Z,Comilla Crushers,Goa Gangsters,58,64,71.73,74.47,Final,2
+ecpl-30-05,ecpl-30,league,2026-12-13T12:00:00.000Z,Mekong Mavericks,Kandy Kings,59,55,72.93,67.07,Final,2
+ecpl-30-06,ecpl-30,league,2026-12-13T12:00:00.000Z,Han River Heroes,Busan Beasts,61,52,74.2,65.27,Final,2
+ecpl-30-07,ecpl-30,league,2026-12-13T12:00:00.000Z,Ganga Gladiators,Goa Gangsters,47,74,61.13,86.3,Final,2
+ecpl-30-08,ecpl-30,league,2026-12-13T12:00:00.000Z,Yangon Zealots,Comilla Crushers,68,33,79.13,46.1,Final,2
+ecpl-30-09,ecpl-30,league,2026-12-15T12:00:00.000Z,Mekong Mavericks,Busan Beasts,63,69,74.5,80.87,Final,2
+ecpl-30-10,ecpl-30,league,2026-12-15T12:00:00.000Z,Kandy Kings,Goa Gangsters,63,72,75.7,82.97,Final,2
+ecpl-30-11,ecpl-30,league,2026-12-15T12:00:00.000Z,Han River Heroes,Comilla Crushers,46,56,59.3,68.33,Final,2
+ecpl-30-12,ecpl-30,league,2026-12-15T12:00:00.000Z,Ganga Gladiators,Yangon Zealots,32,64,45.77,77.5,Final,2
+ecpl-30-13,ecpl-30,league,2026-12-17T12:00:00.000Z,Mekong Mavericks,Goa Gangsters,66,72,80.1,87.4,Final,2
+ecpl-30-14,ecpl-30,league,2026-12-17T12:00:00.000Z,Busan Beasts,Comilla Crushers,70,45,79.9,60.9,Final,2
+ecpl-30-15,ecpl-30,league,2026-12-17T12:00:00.000Z,Kandy Kings,Yangon Zealots,45,72,55.73,85.8,Final,2
+ecpl-30-16,ecpl-30,league,2026-12-17T12:00:00.000Z,Han River Heroes,Ganga Gladiators,56,37,69.53,51.07,Final,2
+ecpl-30-17,ecpl-30,league,2026-12-19T12:00:00.000Z,Mekong Mavericks,Comilla Crushers,42,36,55.5,50.17,Final,2
+ecpl-30-18,ecpl-30,league,2026-12-19T12:00:00.000Z,Goa Gangsters,Yangon Zealots,70,49,83.87,63.13,Final,2
+ecpl-30-19,ecpl-30,league,2026-12-19T12:00:00.000Z,Busan Beasts,Ganga Gladiators,53,38,68.53,50.1,Final,2
+ecpl-30-20,ecpl-30,league,2026-12-19T12:00:00.000Z,Kandy Kings,Han River Heroes,49,46,62.7,60.03,Final,2
+ecpl-30-21,ecpl-30,league,2026-12-21T12:00:00.000Z,Mekong Mavericks,Yangon Zealots,78,67,88.23,78.53,Final,2
+ecpl-30-22,ecpl-30,league,2026-12-21T12:00:00.000Z,Comilla Crushers,Ganga Gladiators,37,37,55.1,51.8,Final,2
+ecpl-30-23,ecpl-30,league,2026-12-21T12:00:00.000Z,Goa Gangsters,Han River Heroes,80,72,92.03,86.1,Final,2
+ecpl-30-24,ecpl-30,league,2026-12-21T12:00:00.000Z,Busan Beasts,Kandy Kings,68,39,80.1,52.8,Final,2
+macpl-30-01,macpl-30,league,2026-12-11T12:00:00.000Z,Galle Gladiators,Jakarta Juggernauts,40,54,54.9,68.17,Final,2
+macpl-30-02,macpl-30,league,2026-12-11T12:00:00.000Z,Beijing Brawlers,Afghan Assassins,45,48,57.33,59.7,Final,2
+macpl-30-03,macpl-30,league,2026-12-11T12:00:00.000Z,Lucknow Legends,Almaty Assassins,38,55,52.73,67.93,Final,2
+macpl-30-04,macpl-30,league,2026-12-11T12:00:00.000Z,Pakhtoon Predators,Maori Warriors,56,64,70.87,77.73,Final,2
+macpl-30-05,macpl-30,league,2026-12-13T12:00:00.000Z,Galle Gladiators,Afghan Assassins,58,57,70.33,71.7,Final,2
+macpl-30-06,macpl-30,league,2026-12-13T12:00:00.000Z,Jakarta Juggernauts,Almaty Assassins,52,74,63.83,86,Final,2
+macpl-30-07,macpl-30,league,2026-12-13T12:00:00.000Z,Beijing Brawlers,Maori Warriors,47,59,60.3,72.33,Final,2
+macpl-30-08,macpl-30,league,2026-12-13T12:00:00.000Z,Lucknow Legends,Pakhtoon Predators,29,62,42.33,74.1,Final,2
+macpl-30-09,macpl-30,league,2026-12-15T12:00:00.000Z,Galle Gladiators,Almaty Assassins,53,64,68.3,79.17,Final,2
+macpl-30-10,macpl-30,league,2026-12-15T12:00:00.000Z,Afghan Assassins,Maori Warriors,35,71,49.4,82.33,Final,2
+macpl-30-11,macpl-30,league,2026-12-15T12:00:00.000Z,Jakarta Juggernauts,Pakhtoon Predators,52,44,63.57,59.53,Final,2
+macpl-30-12,macpl-30,league,2026-12-15T12:00:00.000Z,Beijing Brawlers,Lucknow Legends,50,31,63.8,44.67,Final,2
+macpl-30-13,macpl-30,league,2026-12-17T12:00:00.000Z,Galle Gladiators,Maori Warriors,60,90,72.03,100,Final,2
+macpl-30-14,macpl-30,league,2026-12-17T12:00:00.000Z,Almaty Assassins,Pakhtoon Predators,52,47,69.63,60.77,Final,2
+macpl-30-15,macpl-30,league,2026-12-17T12:00:00.000Z,Afghan Assassins,Lucknow Legends,53,38,67.93,50.8,Final,2
+macpl-30-16,macpl-30,league,2026-12-17T12:00:00.000Z,Jakarta Juggernauts,Beijing Brawlers,51,51,63.57,64.63,Final,2
+macpl-30-17,macpl-30,league,2026-12-19T12:00:00.000Z,Galle Gladiators,Pakhtoon Predators,46,59,60.17,70.73,Final,2
+macpl-30-18,macpl-30,league,2026-12-19T12:00:00.000Z,Maori Warriors,Lucknow Legends,57,44,69.93,58.2,Final,2
+macpl-30-19,macpl-30,league,2026-12-19T12:00:00.000Z,Almaty Assassins,Beijing Brawlers,66,59,79.4,72.67,Final,2
+macpl-30-20,macpl-30,league,2026-12-19T12:00:00.000Z,Afghan Assassins,Jakarta Juggernauts,34,40,50.93,53.9,Final,2
+macpl-30-21,macpl-30,league,2026-12-21T12:00:00.000Z,Galle Gladiators,Lucknow Legends,69,46,83.37,59.17,Final,2
+macpl-30-22,macpl-30,league,2026-12-21T12:00:00.000Z,Pakhtoon Predators,Beijing Brawlers,72,51,85.73,64.97,Final,2
+macpl-30-23,macpl-30,league,2026-12-21T12:00:00.000Z,Maori Warriors,Jakarta Juggernauts,56,71,70.27,82.77,Final,2
+macpl-30-24,macpl-30,league,2026-12-21T12:00:00.000Z,Almaty Assassins,Afghan Assassins,66,43,80.4,58.97,Final,2
+uscpl-40-01,uscpl-40,league,2026-12-11T12:00:00.000Z,Lone Star Legends,Brasilia Beasts,99,114,85.85,95.72,Final,2
+uscpl-40-02,uscpl-40,league,2026-12-11T12:00:00.000Z,Namma Bengaluru CoC,Pinoy Predators,56,93,55.8,85.03,Final,2
+uscpl-40-03,uscpl-40,league,2026-12-11T12:00:00.000Z,London Legends,Garuda Gaming,84,75,77.62,68.15,Final,2
+uscpl-40-04,uscpl-40,league,2026-12-11T12:00:00.000Z,Liverpool Legion,Dhaka Dominators,44,103,46.48,88.25,Final,2
+uscpl-40-05,uscpl-40,league,2026-12-13T12:00:00.000Z,Lone Star Legends,Pinoy Predators,114,96,96.03,84.22,Final,2
+uscpl-40-06,uscpl-40,league,2026-12-13T12:00:00.000Z,Brasilia Beasts,Garuda Gaming,88,64,77.5,63.65,Final,2
+uscpl-40-07,uscpl-40,league,2026-12-13T12:00:00.000Z,Namma Bengaluru CoC,Dhaka Dominators,60,91,60.4,80.75,Final,2
+uscpl-40-08,uscpl-40,league,2026-12-13T12:00:00.000Z,London Legends,Liverpool Legion,76,76,72.42,71.5,Final,2
+uscpl-40-09,uscpl-40,league,2026-12-15T12:00:00.000Z,Lone Star Legends,Garuda Gaming,120,88,100,77.03,Final,2
+uscpl-40-10,uscpl-40,league,2026-12-15T12:00:00.000Z,Pinoy Predators,Dhaka Dominators,84,97,74.8,84.05,Final,2
+uscpl-40-11,uscpl-40,league,2026-12-15T12:00:00.000Z,Brasilia Beasts,Liverpool Legion,81,70,74.35,64.25,Final,2
+uscpl-40-12,uscpl-40,league,2026-12-15T12:00:00.000Z,Namma Bengaluru CoC,London Legends,72,83,66.55,75.1,Final,2
+uscpl-40-13,uscpl-40,league,2026-12-17T12:00:00.000Z,Lone Star Legends,Dhaka Dominators,99,90,86.95,80.08,Final,2
+uscpl-40-14,uscpl-40,league,2026-12-17T12:00:00.000Z,Garuda Gaming,Liverpool Legion,73,71,67.17,68.42,Final,2
+uscpl-40-15,uscpl-40,league,2026-12-17T12:00:00.000Z,Pinoy Predators,London Legends,63,62,60.17,60.27,Final,2
+uscpl-40-16,uscpl-40,league,2026-12-17T12:00:00.000Z,Brasilia Beasts,Namma Bengaluru CoC,94,48,81.75,50.62,Final,2
+uscpl-40-17,uscpl-40,league,2026-12-19T12:00:00.000Z,Lone Star Legends,Liverpool Legion,76,62,67.88,61.27,Final,2
+uscpl-40-18,uscpl-40,league,2026-12-19T12:00:00.000Z,Dhaka Dominators,London Legends,80,66,74.22,62.17,Final,2
+uscpl-40-19,uscpl-40,league,2026-12-19T12:00:00.000Z,Garuda Gaming,Namma Bengaluru CoC,57,54,56.6,55.7,Final,2
+uscpl-40-20,uscpl-40,league,2026-12-19T12:00:00.000Z,Pinoy Predators,Brasilia Beasts,85,99,75.5,86.88,Final,2
+uscpl-40-21,uscpl-40,league,2026-12-21T12:00:00.000Z,Lone Star Legends,London Legends,120,53,100,53,Final,2
+uscpl-40-22,uscpl-40,league,2026-12-21T12:00:00.000Z,Liverpool Legion,Namma Bengaluru CoC,71,52,65.85,50.88,Final,2
+uscpl-40-23,uscpl-40,league,2026-12-21T12:00:00.000Z,Dhaka Dominators,Brasilia Beasts,90,120,80.2,100,Final,2
+uscpl-40-24,uscpl-40,league,2026-12-21T12:00:00.000Z,Garuda Gaming,Pinoy Predators,62,76,61.17,70.78,Final,2
+acpl-40-01,acpl-40,league,2026-12-11T12:00:00.000Z,Sylhet Strikers,Santiago Storm,79,100,70.35,88.2,Final,2
+acpl-40-02,acpl-40,league,2026-12-11T12:00:00.000Z,Karachi Kings CoC,Siam Savages,53,61,54.52,59.4,Final,2
+acpl-40-03,acpl-40,league,2026-12-11T12:00:00.000Z,Cebu Crushers,Madrid Matadors,67,96,63.92,84.75,Final,2
+acpl-40-04,acpl-40,league,2026-12-11T12:00:00.000Z,Paris Predators,Cali Kings,63,120,61.5,100,Final,2
+acpl-40-05,acpl-40,league,2026-12-13T12:00:00.000Z,Sylhet Strikers,Siam Savages,120,103,100,88.62,Final,2
+acpl-40-06,acpl-40,league,2026-12-13T12:00:00.000Z,Santiago Storm,Madrid Matadors,120,62,100,57.17,Final,2
+acpl-40-07,acpl-40,league,2026-12-13T12:00:00.000Z,Karachi Kings CoC,Cali Kings,39,102,43.12,88.92,Final,2
+acpl-40-08,acpl-40,league,2026-12-13T12:00:00.000Z,Cebu Crushers,Paris Predators,58,45,60.5,47.38,Final,2
+acpl-40-09,acpl-40,league,2026-12-15T12:00:00.000Z,Sylhet Strikers,Madrid Matadors,90,86,77.85,76.33,Final,2
+acpl-40-10,acpl-40,league,2026-12-15T12:00:00.000Z,Siam Savages,Cali Kings,72,114,64,96.88,Final,2
+acpl-40-11,acpl-40,league,2026-12-15T12:00:00.000Z,Santiago Storm,Paris Predators,119,49,99.53,51,Final,2
+acpl-40-12,acpl-40,league,2026-12-15T12:00:00.000Z,Karachi Kings CoC,Cebu Crushers,39,71,43.15,65.47,Final,2
+acpl-40-13,acpl-40,league,2026-12-17T12:00:00.000Z,Sylhet Strikers,Cali Kings,95,113,83.88,95.25,Final,2
+acpl-40-14,acpl-40,league,2026-12-17T12:00:00.000Z,Madrid Matadors,Paris Predators,77,68,68.88,65.65,Final,2
+acpl-40-15,acpl-40,league,2026-12-17T12:00:00.000Z,Siam Savages,Cebu Crushers,80,77,72.4,70.62,Final,2
+acpl-40-16,acpl-40,league,2026-12-17T12:00:00.000Z,Santiago Storm,Karachi Kings CoC,115,70,97.38,65.7,Final,2
+acpl-40-17,acpl-40,league,2026-12-19T12:00:00.000Z,Sylhet Strikers,Paris Predators,111,54,95.08,53.95,Final,2
+acpl-40-18,acpl-40,league,2026-12-19T12:00:00.000Z,Cali Kings,Cebu Crushers,112,56,94.55,55.38,Final,2
+acpl-40-19,acpl-40,league,2026-12-19T12:00:00.000Z,Madrid Matadors,Karachi Kings CoC,69,46,64.12,47.55,Final,2
+acpl-40-20,acpl-40,league,2026-12-19T12:00:00.000Z,Siam Savages,Santiago Storm,39,89,43.88,79.58,Final,2
+acpl-40-21,acpl-40,league,2026-12-21T12:00:00.000Z,Sylhet Strikers,Cebu Crushers,90,103,81.25,86.7,Final,2
+acpl-40-22,acpl-40,league,2026-12-21T12:00:00.000Z,Paris Predators,Karachi Kings CoC,76,43,70.5,49.52,Final,2
+acpl-40-23,acpl-40,league,2026-12-21T12:00:00.000Z,Cali Kings,Santiago Storm,101,89,87.6,80.9,Final,2
+acpl-40-24,acpl-40,league,2026-12-21T12:00:00.000Z,Madrid Matadors,Siam Savages,78,73,70.3,68.72,Final,2
+sacpl-40-01,sacpl-40,league,2026-12-11T12:00:00.000Z,Quetta Gladiators CoC,Malaya Marauders,46,69,47.58,64.53,Final,2
+sacpl-40-02,sacpl-40,league,2026-12-11T12:00:00.000Z,Spartan Warriors,Kathmandu Kings,79,91,70.97,82.2,Final,2
+sacpl-40-03,sacpl-40,league,2026-12-11T12:00:00.000Z,Athens Apex,Tehran Titans,65,104,61.15,88.38,Final,2
+sacpl-40-04,sacpl-40,league,2026-12-11T12:00:00.000Z,Bahamas Blitz,KL Knights,54,72,53.17,66.6,Final,2
+sacpl-40-05,sacpl-40,league,2026-12-13T12:00:00.000Z,Quetta Gladiators CoC,Kathmandu Kings,50,84,51.73,76.17,Final,2
+sacpl-40-06,sacpl-40,league,2026-12-13T12:00:00.000Z,Malaya Marauders,Tehran Titans,75,0,69.8,0,Final,2
+sacpl-40-07,sacpl-40,league,2026-12-13T12:00:00.000Z,Spartan Warriors,KL Knights,56,108,57.27,91.92,Final,2
+sacpl-40-08,sacpl-40,league,2026-12-13T12:00:00.000Z,Athens Apex,Bahamas Blitz,61,71,59.98,67.9,Final,2
+sacpl-40-09,sacpl-40,league,2026-12-15T12:00:00.000Z,Quetta Gladiators CoC,Tehran Titans,75,111,70.45,96.22,Final,2
+sacpl-40-10,sacpl-40,league,2026-12-15T12:00:00.000Z,Kathmandu Kings,KL Knights,78,79,72.12,71.22,Final,2
+sacpl-40-11,sacpl-40,league,2026-12-15T12:00:00.000Z,Malaya Marauders,Bahamas Blitz,68,29,65.15,37.92,Final,2
+sacpl-40-12,sacpl-40,league,2026-12-15T12:00:00.000Z,Spartan Warriors,Athens Apex,51,50,53.05,53.42,Final,2
+sacpl-40-13,sacpl-40,league,2026-12-17T12:00:00.000Z,Quetta Gladiators CoC,KL Knights,48,78,49.1,71.08,Final,2
+sacpl-40-14,sacpl-40,league,2026-12-17T12:00:00.000Z,Tehran Titans,Bahamas Blitz,120,34,100,41.2,Final,2
+sacpl-40-15,sacpl-40,league,2026-12-17T12:00:00.000Z,Kathmandu Kings,Athens Apex,79,79,72.55,73.28,Final,2
+sacpl-40-16,sacpl-40,league,2026-12-17T12:00:00.000Z,Malaya Marauders,Spartan Warriors,87,70,79.47,66.88,Final,2
+sacpl-40-17,sacpl-40,league,2026-12-19T12:00:00.000Z,Quetta Gladiators CoC,Bahamas Blitz,61,33,60.15,39.45,Final,2
+sacpl-40-18,sacpl-40,league,2026-12-19T12:00:00.000Z,KL Knights,Athens Apex,78,66,70.3,62.25,Final,2
+sacpl-40-19,sacpl-40,league,2026-12-19T12:00:00.000Z,Tehran Titans,Spartan Warriors,120,66,100,62.98,Final,2
+sacpl-40-20,sacpl-40,league,2026-12-19T12:00:00.000Z,Kathmandu Kings,Malaya Marauders,93,52,81.8,54.1,Final,2
+sacpl-40-21,sacpl-40,league,2026-12-21T12:00:00.000Z,Quetta Gladiators CoC,Athens Apex,77,70,72.25,66.47,Final,2
+sacpl-40-22,sacpl-40,league,2026-12-21T12:00:00.000Z,Bahamas Blitz,Spartan Warriors,28,39,33.42,43.85,Final,2
+sacpl-40-23,sacpl-40,league,2026-12-21T12:00:00.000Z,KL Knights,Malaya Marauders,85,56,75.78,53.67,Final,2
+sacpl-40-24,sacpl-40,league,2026-12-21T12:00:00.000Z,Tehran Titans,Kathmandu Kings,109,84,92.05,75.97,Final,2
+apcpl-40-01,apcpl-40,league,2026-12-11T12:00:00.000Z,Harimau Hunters,Indus Invaders,72,49,69.72,51.5,Final,2
+apcpl-40-02,apcpl-40,league,2026-12-11T12:00:00.000Z,Istanbul Immortals,Gurkha Warriors,51,85,51.85,76.53,Final,2
+apcpl-40-03,apcpl-40,league,2026-12-11T12:00:00.000Z,Baghdad Brawlers,Red Sea Raiders,0,93,0,80.6,Final,2
+apcpl-40-04,apcpl-40,league,2026-12-11T12:00:00.000Z,Sydney Strikers,Valhalla Victors,67,68,65.22,61.55,Final,2
+apcpl-40-05,apcpl-40,league,2026-12-13T12:00:00.000Z,Harimau Hunters,Gurkha Warriors,77,71,70.92,65.75,Final,2
+apcpl-40-06,apcpl-40,league,2026-12-13T12:00:00.000Z,Indus Invaders,Red Sea Raiders,39,120,45.27,100,Final,2
+apcpl-40-07,apcpl-40,league,2026-12-13T12:00:00.000Z,Istanbul Immortals,Valhalla Victors,57,54,56.85,56.85,Final,2
+apcpl-40-08,apcpl-40,league,2026-12-13T12:00:00.000Z,Baghdad Brawlers,Sydney Strikers,110,84,93.45,74.58,Final,2
+apcpl-40-09,apcpl-40,league,2026-12-15T12:00:00.000Z,Harimau Hunters,Red Sea Raiders,95,109,83.9,91.92,Final,2
+apcpl-40-10,apcpl-40,league,2026-12-15T12:00:00.000Z,Gurkha Warriors,Valhalla Victors,105,44,89.35,47.48,Final,2
+apcpl-40-11,apcpl-40,league,2026-12-15T12:00:00.000Z,Indus Invaders,Sydney Strikers,71,71,65.2,67.58,Final,2
+apcpl-40-12,apcpl-40,league,2026-12-15T12:00:00.000Z,Istanbul Immortals,Baghdad Brawlers,56,109,55.83,91.92,Final,2
+apcpl-40-13,apcpl-40,league,2026-12-17T12:00:00.000Z,Harimau Hunters,Valhalla Victors,66,65,64.22,61.65,Final,2
+apcpl-40-14,apcpl-40,league,2026-12-17T12:00:00.000Z,Red Sea Raiders,Sydney Strikers,79,64,72.03,61.95,Final,2
+apcpl-40-15,apcpl-40,league,2026-12-17T12:00:00.000Z,Gurkha Warriors,Baghdad Brawlers,115,117,96.12,98.22,Final,2
+apcpl-40-16,apcpl-40,league,2026-12-17T12:00:00.000Z,Indus Invaders,Istanbul Immortals,63,81,61.38,73.72,Final,2
+apcpl-40-17,apcpl-40,league,2026-12-19T12:00:00.000Z,Harimau Hunters,Sydney Strikers,77,89,74.08,78.6,Final,2
+apcpl-40-18,apcpl-40,league,2026-12-19T12:00:00.000Z,Valhalla Victors,Baghdad Brawlers,68,95,64.4,83.75,Final,2
+apcpl-40-19,apcpl-40,league,2026-12-19T12:00:00.000Z,Red Sea Raiders,Istanbul Immortals,102,65,88.22,63.4,Final,2
+apcpl-40-20,apcpl-40,league,2026-12-19T12:00:00.000Z,Gurkha Warriors,Indus Invaders,100,53,85.97,53.77,Final,2
+apcpl-40-21,apcpl-40,league,2026-12-21T12:00:00.000Z,Harimau Hunters,Baghdad Brawlers,83,76,76.4,69.05,Final,2
+apcpl-40-22,apcpl-40,league,2026-12-21T12:00:00.000Z,Sydney Strikers,Istanbul Immortals,85,56,74.88,56.45,Final,2
+apcpl-40-23,apcpl-40,league,2026-12-21T12:00:00.000Z,Valhalla Victors,Indus Invaders,56,53,56.55,55.65,Final,2
+apcpl-40-24,apcpl-40,league,2026-12-21T12:00:00.000Z,Red Sea Raiders,Gurkha Warriors,117,116,97.88,97.7,Final,2
+ecpl-40-01,ecpl-40,league,2026-12-11T12:00:00.000Z,Rawalpindi Raiders,Polish Hussars,38,79,43.67,73.05,Final,2
+ecpl-40-02,ecpl-40,league,2026-12-11T12:00:00.000Z,Cairo Crushers,Black Stars CoC,106,28,92.45,36.77,Final,2
+ecpl-40-03,ecpl-40,league,2026-12-11T12:00:00.000Z,Aussie Avengers,British Bulldogs,78,99,74.42,87.12,Final,2
+ecpl-40-04,ecpl-40,league,2026-12-11T12:00:00.000Z,Brisbane Beasts,Frostbite Force,76,75,72,69.28,Final,2
+ecpl-40-05,ecpl-40,league,2026-12-13T12:00:00.000Z,Rawalpindi Raiders,Black Stars CoC,54,32,55.33,37.6,Final,2
+ecpl-40-06,ecpl-40,league,2026-12-13T12:00:00.000Z,Polish Hussars,British Bulldogs,60,114,60.35,96.55,Final,2
+ecpl-40-07,ecpl-40,league,2026-12-13T12:00:00.000Z,Cairo Crushers,Frostbite Force,115,69,97.95,67.8,Final,2
+ecpl-40-08,ecpl-40,league,2026-12-13T12:00:00.000Z,Aussie Avengers,Brisbane Beasts,71,87,66.35,75.17,Final,2
+ecpl-40-09,ecpl-40,league,2026-12-15T12:00:00.000Z,Rawalpindi Raiders,British Bulldogs,16,93,27.52,82.58,Final,2
+ecpl-40-10,ecpl-40,league,2026-12-15T12:00:00.000Z,Black Stars CoC,Frostbite Force,43,61,47.17,60.55,Final,2
+ecpl-40-11,ecpl-40,league,2026-12-15T12:00:00.000Z,Polish Hussars,Brisbane Beasts,50,76,50.52,68.53,Final,2
+ecpl-40-12,ecpl-40,league,2026-12-15T12:00:00.000Z,Cairo Crushers,Aussie Avengers,96,66,85.47,63,Final,2
+ecpl-40-13,ecpl-40,league,2026-12-17T12:00:00.000Z,Rawalpindi Raiders,Frostbite Force,36,53,42.25,55.6,Final,2
+ecpl-40-14,ecpl-40,league,2026-12-17T12:00:00.000Z,British Bulldogs,Brisbane Beasts,120,62,100,60.02,Final,2
+ecpl-40-15,ecpl-40,league,2026-12-17T12:00:00.000Z,Black Stars CoC,Aussie Avengers,43,69,46.33,64.3,Final,2
+ecpl-40-16,ecpl-40,league,2026-12-17T12:00:00.000Z,Polish Hussars,Cairo Crushers,67,120,65.92,100,Final,2
+ecpl-40-17,ecpl-40,league,2026-12-19T12:00:00.000Z,Rawalpindi Raiders,Brisbane Beasts,40,68,45.38,66,Final,2
+ecpl-40-18,ecpl-40,league,2026-12-19T12:00:00.000Z,Frostbite Force,Aussie Avengers,62,60,59.92,58.1,Final,2
+ecpl-40-19,ecpl-40,league,2026-12-19T12:00:00.000Z,British Bulldogs,Cairo Crushers,103,103,90.38,89.35,Final,2
+ecpl-40-20,ecpl-40,league,2026-12-19T12:00:00.000Z,Black Stars CoC,Polish Hussars,54,62,54.08,60.38,Final,2
+ecpl-40-21,ecpl-40,league,2026-12-21T12:00:00.000Z,Rawalpindi Raiders,Aussie Avengers,55,61,55.65,61,Final,2
+ecpl-40-22,ecpl-40,league,2026-12-21T12:00:00.000Z,Brisbane Beasts,Cairo Crushers,68,117,63.45,98.67,Final,2
+ecpl-40-23,ecpl-40,league,2026-12-21T12:00:00.000Z,Frostbite Force,Polish Hussars,64,92,63.48,82.58,Final,2
+ecpl-40-24,ecpl-40,league,2026-12-21T12:00:00.000Z,British Bulldogs,Black Stars CoC,103,19,88.22,28.18,Final,2
+macpl-40-01,macpl-40,league,2026-12-11T12:00:00.000Z,Kyiv Knights,Celtic Crushers,55,90,56.33,78.92,Final,2
+macpl-40-02,macpl-40,league,2026-12-11T12:00:00.000Z,Dublin Dragoons,Addis Ababa Army,54,107,55.73,90.8,Final,2
+macpl-40-03,macpl-40,league,2026-12-11T12:00:00.000Z,Auckland Apex,Abidjan Apex,63,119,62.33,99.58,Final,2
+macpl-40-04,macpl-40,league,2026-12-11T12:00:00.000Z,All Blacks CoC,Zagreb Zealots,106,58,90.15,57.48,Final,2
+macpl-40-05,macpl-40,league,2026-12-13T12:00:00.000Z,Kyiv Knights,Addis Ababa Army,47,120,48.85,100,Final,2
+macpl-40-06,macpl-40,league,2026-12-13T12:00:00.000Z,Celtic Crushers,Abidjan Apex,98,107,84.65,92.05,Final,2
+macpl-40-07,macpl-40,league,2026-12-13T12:00:00.000Z,Dublin Dragoons,Zagreb Zealots,50,72,52.62,65.78,Final,2
+macpl-40-08,macpl-40,league,2026-12-13T12:00:00.000Z,Auckland Apex,All Blacks CoC,93,94,84.05,82.67,Final,2
+macpl-40-09,macpl-40,league,2026-12-15T12:00:00.000Z,Kyiv Knights,Abidjan Apex,58,0,58.4,0,Final,2
+macpl-40-10,macpl-40,league,2026-12-15T12:00:00.000Z,Addis Ababa Army,Zagreb Zealots,87,60,77.22,60.6,Final,2
+macpl-40-11,macpl-40,league,2026-12-15T12:00:00.000Z,Celtic Crushers,All Blacks CoC,101,67,88.03,61.98,Final,2
+macpl-40-12,macpl-40,league,2026-12-15T12:00:00.000Z,Dublin Dragoons,Auckland Apex,61,103,58.52,90.45,Final,2
+macpl-40-13,macpl-40,league,2026-12-17T12:00:00.000Z,Kyiv Knights,Zagreb Zealots,59,76,56.88,72.15,Final,2
+macpl-40-14,macpl-40,league,2026-12-17T12:00:00.000Z,Abidjan Apex,All Blacks CoC,83,91,75.28,81.08,Final,2
+macpl-40-15,macpl-40,league,2026-12-17T12:00:00.000Z,Addis Ababa Army,Auckland Apex,105,71,90.95,68.4,Final,2
+macpl-40-16,macpl-40,league,2026-12-17T12:00:00.000Z,Celtic Crushers,Dublin Dragoons,76,61,70.97,59.38,Final,2
+macpl-40-17,macpl-40,league,2026-12-19T12:00:00.000Z,Kyiv Knights,All Blacks CoC,57,81,55.4,73.35,Final,2
+macpl-40-18,macpl-40,league,2026-12-19T12:00:00.000Z,Zagreb Zealots,Auckland Apex,35,89,42.12,79.05,Final,2
+macpl-40-19,macpl-40,league,2026-12-19T12:00:00.000Z,Abidjan Apex,Dublin Dragoons,120,63,100,61.8,Final,2
+macpl-40-20,macpl-40,league,2026-12-19T12:00:00.000Z,Addis Ababa Army,Celtic Crushers,120,84,100,74.03,Final,2
+macpl-40-21,macpl-40,league,2026-12-21T12:00:00.000Z,Kyiv Knights,Auckland Apex,70,64,65.75,59.98,Final,2
+macpl-40-22,macpl-40,league,2026-12-21T12:00:00.000Z,All Blacks CoC,Dublin Dragoons,69,74,65.85,70.33,Final,2
+macpl-40-23,macpl-40,league,2026-12-21T12:00:00.000Z,Zagreb Zealots,Celtic Crushers,55,107,56.23,92.75,Final,2
+macpl-40-24,macpl-40,league,2026-12-21T12:00:00.000Z,Abidjan Apex,Addis Ababa Army,111,92,94.1,82.58,Final,2
+uscpl-50-01,uscpl-50,league,2026-12-11T12:00:00.000Z,Jaipur Juggernauts,Islamabad Immortals,42,61,39.78,50.64,Final,2
+uscpl-50-02,uscpl-50,league,2026-12-11T12:00:00.000Z,Tashkent Titans,East Asian Elite,108,59,77.64,47.7,Final,2
+uscpl-50-03,uscpl-50,league,2026-12-11T12:00:00.000Z,Brussels Bandits,French Foreign Legion,52,93,44.3,69.38,Final,2
+uscpl-50-04,uscpl-50,league,2026-12-11T12:00:00.000Z,Osaka Outlaws,Baku Brawlers,101,54,76.32,46.64,Final,2
+uscpl-50-05,uscpl-50,league,2026-12-13T12:00:00.000Z,Jaipur Juggernauts,East Asian Elite,39,72,39.84,58.8,Final,2
+uscpl-50-06,uscpl-50,league,2026-12-13T12:00:00.000Z,Islamabad Immortals,French Foreign Legion,61,134,50.72,91.82,Final,2
+uscpl-50-07,uscpl-50,league,2026-12-13T12:00:00.000Z,Tashkent Titans,Baku Brawlers,92,73,66.8,57.5,Final,2
+uscpl-50-08,uscpl-50,league,2026-12-13T12:00:00.000Z,Brussels Bandits,Osaka Outlaws,40,61,37.6,50.86,Final,2
+uscpl-50-09,uscpl-50,league,2026-12-15T12:00:00.000Z,Jaipur Juggernauts,French Foreign Legion,36,105,35.42,74.46,Final,2
+uscpl-50-10,uscpl-50,league,2026-12-15T12:00:00.000Z,East Asian Elite,Baku Brawlers,64,92,51.66,68.06,Final,2
+uscpl-50-11,uscpl-50,league,2026-12-15T12:00:00.000Z,Islamabad Immortals,Osaka Outlaws,38,87,37.28,65.2,Final,2
+uscpl-50-12,uscpl-50,league,2026-12-15T12:00:00.000Z,Tashkent Titans,Brussels Bandits,58,0,48.24,0,Final,2
+uscpl-50-13,uscpl-50,league,2026-12-17T12:00:00.000Z,Jaipur Juggernauts,Baku Brawlers,42,80,39.4,61.06,Final,2
+uscpl-50-14,uscpl-50,league,2026-12-17T12:00:00.000Z,French Foreign Legion,Osaka Outlaws,106,52,74.82,43.94,Final,2
+uscpl-50-15,uscpl-50,league,2026-12-17T12:00:00.000Z,East Asian Elite,Brussels Bandits,64,78,53.74,61.22,Final,2
+uscpl-50-16,uscpl-50,league,2026-12-17T12:00:00.000Z,Islamabad Immortals,Tashkent Titans,59,92,50.48,68.82,Final,2
+uscpl-50-17,uscpl-50,league,2026-12-19T12:00:00.000Z,Jaipur Juggernauts,Osaka Outlaws,56,76,48.38,58.9,Final,2
+uscpl-50-18,uscpl-50,league,2026-12-19T12:00:00.000Z,Baku Brawlers,Brussels Bandits,96,53,70.86,44.92,Final,2
+uscpl-50-19,uscpl-50,league,2026-12-19T12:00:00.000Z,French Foreign Legion,Tashkent Titans,120,105,86.2,76.76,Final,2
+uscpl-50-20,uscpl-50,league,2026-12-19T12:00:00.000Z,East Asian Elite,Islamabad Immortals,73,67,58.94,52.4,Final,2
+uscpl-50-21,uscpl-50,league,2026-12-21T12:00:00.000Z,Jaipur Juggernauts,Brussels Bandits,38,57,36.62,47.36,Final,2
+uscpl-50-22,uscpl-50,league,2026-12-21T12:00:00.000Z,Osaka Outlaws,Tashkent Titans,85,74,66.3,57.82,Final,2
+uscpl-50-23,uscpl-50,league,2026-12-21T12:00:00.000Z,Baku Brawlers,Islamabad Immortals,88,43,66.32,41.52,Final,2
+uscpl-50-24,uscpl-50,league,2026-12-21T12:00:00.000Z,French Foreign Legion,East Asian Elite,112,63,79.54,52.48,Final,2
+acpl-50-01,acpl-50,league,2026-12-11T12:00:00.000Z,Nusantara Ninjas,Spanish Armada,62,78,51.32,58.7,Final,2
+acpl-50-02,acpl-50,league,2026-12-11T12:00:00.000Z,Lankan Lions,Amsterdam Assassins,44,90,39.46,67.56,Final,2
+acpl-50-03,acpl-50,league,2026-12-11T12:00:00.000Z,Jaffna Juggernauts,Tagalog Titans,139,56,93.36,47.36,Final,2
+acpl-50-04,acpl-50,league,2026-12-11T12:00:00.000Z,Everest Elite,Berlin Brawlers,121,86,85.6,63.76,Final,2
+acpl-50-05,acpl-50,league,2026-12-13T12:00:00.000Z,Nusantara Ninjas,Amsterdam Assassins,90,120,65.6,84.8,Final,2
+acpl-50-06,acpl-50,league,2026-12-13T12:00:00.000Z,Spanish Armada,Tagalog Titans,72,75,55.58,59.58,Final,2
+acpl-50-07,acpl-50,league,2026-12-13T12:00:00.000Z,Lankan Lions,Berlin Brawlers,42,144,41.86,96.68,Final,2
+acpl-50-08,acpl-50,league,2026-12-13T12:00:00.000Z,Jaffna Juggernauts,Everest Elite,150,125,100,86.44,Final,2
+acpl-50-09,acpl-50,league,2026-12-15T12:00:00.000Z,Nusantara Ninjas,Tagalog Titans,88,61,66.24,48.98,Final,2
+acpl-50-10,acpl-50,league,2026-12-15T12:00:00.000Z,Amsterdam Assassins,Berlin Brawlers,106,128,76.18,88.74,Final,2
+acpl-50-11,acpl-50,league,2026-12-15T12:00:00.000Z,Spanish Armada,Everest Elite,98,117,71.88,82.92,Final,2
+acpl-50-12,acpl-50,league,2026-12-15T12:00:00.000Z,Lankan Lions,Jaffna Juggernauts,83,132,63.62,91.22,Final,2
+acpl-50-13,acpl-50,league,2026-12-17T12:00:00.000Z,Nusantara Ninjas,Berlin Brawlers,54,120,47.52,85.02,Final,2
+acpl-50-14,acpl-50,league,2026-12-17T12:00:00.000Z,Tagalog Titans,Everest Elite,73,124,57.16,84.42,Final,2
+acpl-50-15,acpl-50,league,2026-12-17T12:00:00.000Z,Amsterdam Assassins,Jaffna Juggernauts,134,85,90.76,63.7,Final,2
+acpl-50-16,acpl-50,league,2026-12-17T12:00:00.000Z,Spanish Armada,Lankan Lions,81,81,62.46,62.5,Final,2
+acpl-50-17,acpl-50,league,2026-12-19T12:00:00.000Z,Nusantara Ninjas,Everest Elite,108,132,75.92,89.4,Final,2
+acpl-50-18,acpl-50,league,2026-12-19T12:00:00.000Z,Berlin Brawlers,Jaffna Juggernauts,113,102,80.92,75.22,Final,2
+acpl-50-19,acpl-50,league,2026-12-19T12:00:00.000Z,Tagalog Titans,Lankan Lions,65,45,52.46,40.82,Final,2
+acpl-50-20,acpl-50,league,2026-12-19T12:00:00.000Z,Amsterdam Assassins,Spanish Armada,115,59,80.68,50.18,Final,2
+acpl-50-21,acpl-50,league,2026-12-21T12:00:00.000Z,Nusantara Ninjas,Jaffna Juggernauts,74,150,59.82,100,Final,2
+acpl-50-22,acpl-50,league,2026-12-21T12:00:00.000Z,Everest Elite,Lankan Lions,132,51,91.56,45.36,Final,2
+acpl-50-23,acpl-50,league,2026-12-21T12:00:00.000Z,Berlin Brawlers,Spanish Armada,132,62,90.36,50.96,Final,2
+acpl-50-24,acpl-50,league,2026-12-21T12:00:00.000Z,Tagalog Titans,Amsterdam Assassins,72,113,58,80.82,Final,2
+sacpl-50-01,sacpl-50,league,2026-12-11T12:00:00.000Z,Alpine Avengers,Phnom Penh Phantoms,107,64,77.14,51.26,Final,2
+sacpl-50-02,sacpl-50,league,2026-12-11T12:00:00.000Z,Dutch Dynamos,Singapore Slingers,32,70,35.06,56.9,Final,2
+sacpl-50-03,sacpl-50,league,2026-12-11T12:00:00.000Z,Lyon Lions,Lusitania Lords,141,51,94.74,45.38,Final,2
+sacpl-50-04,sacpl-50,league,2026-12-11T12:00:00.000Z,Benelux Bosses,Barcelona Beasts,33,125,32.7,85.62,Final,2
+sacpl-50-05,sacpl-50,league,2026-12-13T12:00:00.000Z,Alpine Avengers,Singapore Slingers,118,68,83.22,55.18,Final,2
+sacpl-50-06,sacpl-50,league,2026-12-13T12:00:00.000Z,Phnom Penh Phantoms,Lusitania Lords,99,79,72.58,61.32,Final,2
+sacpl-50-07,sacpl-50,league,2026-12-13T12:00:00.000Z,Dutch Dynamos,Barcelona Beasts,0,137,0,93.28,Final,2
+sacpl-50-08,sacpl-50,league,2026-12-13T12:00:00.000Z,Lyon Lions,Benelux Bosses,142,34,96.2,32.44,Final,2
+sacpl-50-09,sacpl-50,league,2026-12-15T12:00:00.000Z,Alpine Avengers,Lusitania Lords,123,59,86.06,49.32,Final,2
+sacpl-50-10,sacpl-50,league,2026-12-15T12:00:00.000Z,Singapore Slingers,Barcelona Beasts,98,110,72.7,76.5,Final,2
+sacpl-50-11,sacpl-50,league,2026-12-15T12:00:00.000Z,Phnom Penh Phantoms,Benelux Bosses,73,45,55.36,39.3,Final,2
+sacpl-50-12,sacpl-50,league,2026-12-15T12:00:00.000Z,Dutch Dynamos,Lyon Lions,49,144,41.3,96.06,Final,2
+sacpl-50-13,sacpl-50,league,2026-12-17T12:00:00.000Z,Alpine Avengers,Barcelona Beasts,102,144,74.14,97.02,Final,2
+sacpl-50-14,sacpl-50,league,2026-12-17T12:00:00.000Z,Lusitania Lords,Benelux Bosses,79,24,60.1,27.92,Final,2
+sacpl-50-15,sacpl-50,league,2026-12-17T12:00:00.000Z,Singapore Slingers,Lyon Lions,79,149,62,99.68,Final,2
+sacpl-50-16,sacpl-50,league,2026-12-17T12:00:00.000Z,Phnom Penh Phantoms,Dutch Dynamos,77,30,58.7,30.78,Final,2
+sacpl-50-17,sacpl-50,league,2026-12-19T12:00:00.000Z,Alpine Avengers,Benelux Bosses,134,58,91.78,49.62,Final,2
+sacpl-50-18,sacpl-50,league,2026-12-19T12:00:00.000Z,Barcelona Beasts,Lyon Lions,150,139,100,94.44,Final,2
+sacpl-50-19,sacpl-50,league,2026-12-19T12:00:00.000Z,Lusitania Lords,Dutch Dynamos,79,27,62.76,27.8,Final,2
+sacpl-50-20,sacpl-50,league,2026-12-19T12:00:00.000Z,Singapore Slingers,Phnom Penh Phantoms,71,65,55.58,54.36,Final,2
+sacpl-50-21,sacpl-50,league,2026-12-21T12:00:00.000Z,Alpine Avengers,Lyon Lions,113,125,81.6,87.06,Final,2
+sacpl-50-22,sacpl-50,league,2026-12-21T12:00:00.000Z,Benelux Bosses,Dutch Dynamos,57,55,49.38,45.28,Final,2
+sacpl-50-23,sacpl-50,league,2026-12-21T12:00:00.000Z,Barcelona Beasts,Phnom Penh Phantoms,149,93,99.34,68.56,Final,2
+sacpl-50-24,sacpl-50,league,2026-12-21T12:00:00.000Z,Lusitania Lords,Singapore Slingers,72,70,57.22,54.42,Final,2
+apcpl-50-01,apcpl-50,league,2026-12-11T12:00:00.000Z,Milan Mafia,Bucharest Beasts,97,80,70.54,61.8,Final,2
+apcpl-50-02,apcpl-50,league,2026-12-11T12:00:00.000Z,Mediterranean Mayhem,Warsaw Warriors,92,57,68.88,44.56,Final,2
+apcpl-50-03,apcpl-50,league,2026-12-11T12:00:00.000Z,Nordic Nightmares,Copenhagen Crushers,94,44,67.46,40.18,Final,2
+apcpl-50-04,apcpl-50,league,2026-12-11T12:00:00.000Z,Perth Predators,Kiwi Crushers,63,75,51.34,60.86,Final,2
+apcpl-50-05,apcpl-50,league,2026-12-13T12:00:00.000Z,Milan Mafia,Warsaw Warriors,106,41,75.68,38.66,Final,2
+apcpl-50-06,apcpl-50,league,2026-12-13T12:00:00.000Z,Bucharest Beasts,Copenhagen Crushers,76,44,59.28,43.68,Final,2
+apcpl-50-07,apcpl-50,league,2026-12-13T12:00:00.000Z,Mediterranean Mayhem,Kiwi Crushers,58,102,50.02,75.46,Final,2
+apcpl-50-08,apcpl-50,league,2026-12-13T12:00:00.000Z,Nordic Nightmares,Perth Predators,0,89,0,64.9,Final,2
+apcpl-50-09,apcpl-50,league,2026-12-15T12:00:00.000Z,Milan Mafia,Copenhagen Crushers,111,45,79.64,42.16,Final,2
+apcpl-50-10,apcpl-50,league,2026-12-15T12:00:00.000Z,Warsaw Warriors,Kiwi Crushers,69,81,57.26,63,Final,2
+apcpl-50-11,apcpl-50,league,2026-12-15T12:00:00.000Z,Bucharest Beasts,Perth Predators,58,0,48.42,0,Final,2
+apcpl-50-12,apcpl-50,league,2026-12-15T12:00:00.000Z,Mediterranean Mayhem,Nordic Nightmares,65,118,51.32,82.22,Final,2
+apcpl-50-13,apcpl-50,league,2026-12-17T12:00:00.000Z,Milan Mafia,Kiwi Crushers,112,64,79.22,52.8,Final,2
+apcpl-50-14,apcpl-50,league,2026-12-17T12:00:00.000Z,Copenhagen Crushers,Perth Predators,39,77,36.5,61.4,Final,2
+apcpl-50-15,apcpl-50,league,2026-12-17T12:00:00.000Z,Warsaw Warriors,Nordic Nightmares,59,128,50.26,88.38,Final,2
+apcpl-50-16,apcpl-50,league,2026-12-17T12:00:00.000Z,Bucharest Beasts,Mediterranean Mayhem,72,71,57.08,55.64,Final,2
+apcpl-50-17,apcpl-50,league,2026-12-19T12:00:00.000Z,Milan Mafia,Perth Predators,110,58,76.96,50.88,Final,2
+apcpl-50-18,apcpl-50,league,2026-12-19T12:00:00.000Z,Kiwi Crushers,Nordic Nightmares,78,110,59.56,78.22,Final,2
+apcpl-50-19,apcpl-50,league,2026-12-19T12:00:00.000Z,Copenhagen Crushers,Mediterranean Mayhem,68,71,55.84,55.6,Final,2
+apcpl-50-20,apcpl-50,league,2026-12-19T12:00:00.000Z,Warsaw Warriors,Bucharest Beasts,47,59,42.62,49.28,Final,2
+apcpl-50-21,apcpl-50,league,2026-12-21T12:00:00.000Z,Milan Mafia,Nordic Nightmares,128,142,88.88,95.98,Final,2
+apcpl-50-22,apcpl-50,league,2026-12-21T12:00:00.000Z,Perth Predators,Mediterranean Mayhem,98,69,72.42,55.8,Final,2
+apcpl-50-23,apcpl-50,league,2026-12-21T12:00:00.000Z,Kiwi Crushers,Bucharest Beasts,97,84,74.46,62.92,Final,2
+apcpl-50-24,apcpl-50,league,2026-12-21T12:00:00.000Z,Copenhagen Crushers,Warsaw Warriors,43,43,39.4,40.6,Final,2
+ecpl-50-01,ecpl-50,league,2026-12-11T12:00:00.000Z,Belgrade Brawlers,Tbilisi Tigers,47,68,41.66,53.72,Final,2
+ecpl-50-02,ecpl-50,league,2026-12-11T12:00:00.000Z,Budapest Bandits,Shogun Squad,128,107,88.8,75.4,Final,2
+ecpl-50-03,ecpl-50,league,2026-12-11T12:00:00.000Z,Pacific Pirates,Shanghai Sharks CoC,62,67,51.22,53.16,Final,2
+ecpl-50-04,ecpl-50,league,2026-12-11T12:00:00.000Z,Korean Kings CoC,Samurai Syndicate,114,147,80.5,98.96,Final,2
+ecpl-50-05,ecpl-50,league,2026-12-13T12:00:00.000Z,Belgrade Brawlers,Shogun Squad,76,133,59.68,91.34,Final,2
+ecpl-50-06,ecpl-50,league,2026-12-13T12:00:00.000Z,Tbilisi Tigers,Shanghai Sharks CoC,85,60,65.74,50.26,Final,2
+ecpl-50-07,ecpl-50,league,2026-12-13T12:00:00.000Z,Budapest Bandits,Samurai Syndicate,116,120,80.74,83.02,Final,2
+ecpl-50-08,ecpl-50,league,2026-12-13T12:00:00.000Z,Pacific Pirates,Korean Kings CoC,90,134,66.04,91.7,Final,2
+ecpl-50-09,ecpl-50,league,2026-12-15T12:00:00.000Z,Belgrade Brawlers,Shanghai Sharks CoC,38,57,37.7,49.9,Final,2
+ecpl-50-10,ecpl-50,league,2026-12-15T12:00:00.000Z,Shogun Squad,Samurai Syndicate,114,107,80.7,75.98,Final,2
+ecpl-50-11,ecpl-50,league,2026-12-15T12:00:00.000Z,Tbilisi Tigers,Korean Kings CoC,75,116,59.42,83.54,Final,2
+ecpl-50-12,ecpl-50,league,2026-12-15T12:00:00.000Z,Budapest Bandits,Pacific Pirates,96,88,73.24,66.6,Final,2
+ecpl-50-13,ecpl-50,league,2026-12-17T12:00:00.000Z,Belgrade Brawlers,Samurai Syndicate,42,149,38.64,99.7,Final,2
+ecpl-50-14,ecpl-50,league,2026-12-17T12:00:00.000Z,Shanghai Sharks CoC,Korean Kings CoC,37,104,35.96,75.88,Final,2
+ecpl-50-15,ecpl-50,league,2026-12-17T12:00:00.000Z,Shogun Squad,Pacific Pirates,137,70,92.38,53.7,Final,2
+ecpl-50-16,ecpl-50,league,2026-12-17T12:00:00.000Z,Tbilisi Tigers,Budapest Bandits,97,120,71.3,84.92,Final,2
+ecpl-50-17,ecpl-50,league,2026-12-19T12:00:00.000Z,Belgrade Brawlers,Korean Kings CoC,55,150,46.28,100,Final,2
+ecpl-50-18,ecpl-50,league,2026-12-19T12:00:00.000Z,Samurai Syndicate,Pacific Pirates,113,74,80.7,58.64,Final,2
+ecpl-50-19,ecpl-50,league,2026-12-19T12:00:00.000Z,Shanghai Sharks CoC,Budapest Bandits,69,120,53.58,84.96,Final,2
+ecpl-50-20,ecpl-50,league,2026-12-19T12:00:00.000Z,Shogun Squad,Tbilisi Tigers,134,61,92.24,50.74,Final,2
+ecpl-50-21,ecpl-50,league,2026-12-21T12:00:00.000Z,Belgrade Brawlers,Pacific Pirates,45,70,41.46,54.16,Final,2
+ecpl-50-22,ecpl-50,league,2026-12-21T12:00:00.000Z,Korean Kings CoC,Budapest Bandits,127,143,87.86,97.68,Final,2
+ecpl-50-23,ecpl-50,league,2026-12-21T12:00:00.000Z,Samurai Syndicate,Tbilisi Tigers,140,73,95.44,59.06,Final,2
+ecpl-50-24,ecpl-50,league,2026-12-21T12:00:00.000Z,Shanghai Sharks CoC,Shogun Squad,52,111,43.46,80.38,Final,2
+macpl-50-01,macpl-50,league,2026-12-11T12:00:00.000Z,Dragon Dynasty,Muay Thai CoC,56,74,46.58,58.96,Final,2
+macpl-50-02,macpl-50,league,2026-12-11T12:00:00.000Z,Bishkek Beasts,Bangkok Brawlers,81,150,62.28,100,Final,2
+macpl-50-03,macpl-50,league,2026-12-11T12:00:00.000Z,Silk Road Raiders,Bali Beasts,103,60,73.5,49.94,Final,2
+macpl-50-04,macpl-50,league,2026-12-11T12:00:00.000Z,Mongol Horde,Shenzhen Syndicate,52,119,47.28,84.6,Final,2
+macpl-50-05,macpl-50,league,2026-12-13T12:00:00.000Z,Dragon Dynasty,Bangkok Brawlers,72,150,57.2,100,Final,2
+macpl-50-06,macpl-50,league,2026-12-13T12:00:00.000Z,Muay Thai CoC,Bali Beasts,88,85,66.9,65.02,Final,2
+macpl-50-07,macpl-50,league,2026-12-13T12:00:00.000Z,Bishkek Beasts,Shenzhen Syndicate,44,138,40.96,93.2,Final,2
+macpl-50-08,macpl-50,league,2026-12-13T12:00:00.000Z,Silk Road Raiders,Mongol Horde,51,71,44.88,56.52,Final,2
+macpl-50-09,macpl-50,league,2026-12-15T12:00:00.000Z,Dragon Dynasty,Bali Beasts,66,80,53.46,65,Final,2
+macpl-50-10,macpl-50,league,2026-12-15T12:00:00.000Z,Bangkok Brawlers,Shenzhen Syndicate,120,141,83.64,94.5,Final,2
+macpl-50-11,macpl-50,league,2026-12-15T12:00:00.000Z,Muay Thai CoC,Mongol Horde,97,72,71.84,57.34,Final,2
+macpl-50-12,macpl-50,league,2026-12-15T12:00:00.000Z,Bishkek Beasts,Silk Road Raiders,55,66,46.14,54,Final,2
+macpl-50-13,macpl-50,league,2026-12-17T12:00:00.000Z,Dragon Dynasty,Shenzhen Syndicate,66,149,52.42,99.82,Final,2
+macpl-50-14,macpl-50,league,2026-12-17T12:00:00.000Z,Bali Beasts,Mongol Horde,59,73,48.06,58.36,Final,2
+macpl-50-15,macpl-50,league,2026-12-17T12:00:00.000Z,Bangkok Brawlers,Silk Road Raiders,85,59,64.54,52.08,Final,2
+macpl-50-16,macpl-50,league,2026-12-17T12:00:00.000Z,Muay Thai CoC,Bishkek Beasts,79,75,58.7,58.44,Final,2
+macpl-50-17,macpl-50,league,2026-12-19T12:00:00.000Z,Dragon Dynasty,Mongol Horde,52,42,44.84,39.8,Final,2
+macpl-50-18,macpl-50,league,2026-12-19T12:00:00.000Z,Shenzhen Syndicate,Silk Road Raiders,123,72,85.26,57.9,Final,2
+macpl-50-19,macpl-50,league,2026-12-19T12:00:00.000Z,Bali Beasts,Bishkek Beasts,60,101,49.44,72.6,Final,2
+macpl-50-20,macpl-50,league,2026-12-19T12:00:00.000Z,Bangkok Brawlers,Muay Thai CoC,150,55,100,44.5,Final,2
+macpl-50-21,macpl-50,league,2026-12-21T12:00:00.000Z,Dragon Dynasty,Silk Road Raiders,81,61,62.26,48.04,Final,2
+macpl-50-22,macpl-50,league,2026-12-21T12:00:00.000Z,Mongol Horde,Bishkek Beasts,47,90,40.9,67.62,Final,2
+macpl-50-23,macpl-50,league,2026-12-21T12:00:00.000Z,Shenzhen Syndicate,Muay Thai CoC,114,62,81.92,51.78,Final,2
+macpl-50-24,macpl-50,league,2026-12-21T12:00:00.000Z,Bali Beasts,Bangkok Brawlers,88,99,66.26,72.92,Final,2
