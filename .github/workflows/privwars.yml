@@ -6,7 +6,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: tcpl-data
+  group: privwars
   cancel-in-progress: false
 env:
   PYTHONDONTWRITEBYTECODE: "1"
