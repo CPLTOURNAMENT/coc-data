@@ -270,7 +270,8 @@ def gsheet(template=False):
     spec = {"Wars": ("wars.csv", 12), "Scoreboard": ("scoreboard.csv", 14), "PlayerCalc": ("players.csv", 3)}
     for name, (fn, ncol) in spec.items():
         ws = wb[name]
-        rows = [[c.value for c in ws[r][:ncol]] for r in range(1, ws.max_row + 1) if ws.cell(r, 1).value not in (None, "")]
+        # one pass over the sheet: ws[r] / ws.max_row scan every cell on each call (hours on 60,000 rows)
+        rows = [list(v) for v in ws.iter_rows(max_col=ncol, values_only=True) if v[0] not in (None, "")]
         with open(fn, "w", newline="", encoding="utf-8") as f:
             csv.writer(f).writerows([["" if v is None else v for v in r] for r in rows])
         print(f"{fn}: {len(rows) - 1} rows")
