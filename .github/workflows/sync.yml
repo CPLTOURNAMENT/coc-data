@@ -52,12 +52,18 @@ jobs:
         env:
           COC_API_TOKEN: ${{ secrets.COC_API_TOKEN }}
       - name: Rebuild the Excel workbook when something changed
+        id: excel
+        timeout-minutes: 8          # never let the workbook hold up the scores
+        continue-on-error: true
         run: |
           if [ -n "$(git status --porcelain data.json roster.json)" ] || [ ! -f wars.csv ]; then
             pip install openpyxl
             python backup.py build
             python backup.py gsheet
           fi
+      - name: Drop half-written workbook files if the rebuild failed
+        if: steps.excel.outcome == 'failure'
+        run: git checkout -- TCPL_backup.xlsx wars.csv scoreboard.csv players.csv TCPL_google_template.xlsx || true
       - name: Install helper libraries (phone alerts, link preview images)
         run: pip install google-auth requests pillow || true
       - name: Telegram follow bot - read new messages (only if TELEGRAM_BOT_TOKEN is set)
