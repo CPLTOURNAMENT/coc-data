@@ -33,12 +33,27 @@ def streak(items):
 
 def build(tag, c, wl):
     players = c.get("players", {})
-    members = [{"t": t, "n": p.get("n", ""), "h": int(p.get("h") or 0), "r": p.get("role", "member"), "a": bool(p.get("active")), "l": p.get("last", "")}
+    members = [{"t": t, "n": p.get("n", ""), "h": int(p.get("h") or 0), "r": p.get("role", "member"), "a": bool(p.get("active")), "l": p.get("last", ""), "f": p.get("first", "")}
                for t, p in players.items()]
     items = (wl or {}).get("items", [])
     wins = sum(1 for w in items if w.get("r") == "win"); losses = sum(1 for w in items if w.get("r") == "lose"); draws = sum(1 for w in items if w.get("r") == "tie")
     ths = [m["h"] for m in members if m["h"]]
-    return {"tag": tag, "name": c.get("name", tag), "updated": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M"),
+    old = sorted((w for w in items if w.get("e")), key=lambda w: w["e"])
+    ev, run, best = [], 0, 0
+    if old:
+        ev.append({"at": old[0]["e"], "t": "Mudhal pathivaana war: " + str(old[0].get("opp", ""))})
+    won = [w for w in old if w.get("r") == "win"]
+    if won:
+        b = max(won, key=lambda w: w.get("cs", 0) - w.get("os", 0))
+        ev.append({"at": b["e"], "t": f'Periya vetri: {b.get("opp", "")} ({b.get("cs")}-{b.get("os")})'})
+    for w in old:
+        run = run + 1 if w.get("r") == "win" else 0
+        if run > best:
+            best, at = run, w["e"]
+    if best > 2:
+        ev.append({"at": at, "t": f"{best} war thodar vetri"})
+    since = datetime.datetime.now().timestamp() - 30 * 86400
+    return {"timeline": ev, "w30": sum(1 for w in old if w["e"] > since), "tag": tag, "name": c.get("name", tag), "updated": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M"),
             "members": members,
             "stats": {"members": len(members), "active": sum(1 for m in members if m["a"]), "avgTh": round(sum(ths) / len(ths), 1) if ths else 0,
                       "wars": len(items), "wins": wins, "losses": losses, "draws": draws, "streak": streak(items)}}
