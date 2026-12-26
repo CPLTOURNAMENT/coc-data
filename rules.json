@@ -11,8 +11,8 @@
   "section": "Roles on the site",
   "items": [
    "Admin: runs the site, checks clans, solves problems. The admin can appoint up to 3 co-admins, who see the admin office. The admin sees clan tags and player tags; nobody else does.",
-   "Captain: the leader or co-leader who registered the clan. The captain manages the clan in the Clan hub: calendar, vice captains, captaincy. The captain's name has a © after it.",
-   "Vice captain (VC): up to 2 per clan, appointed by the captain. A vice captain can choose the calendar too. The name has (VC) after it.",
+   "Captain: the leader or co-leader who registered the clan. The captain manages the clan in the Clan hub: league, vice captains, captaincy. The captain's name has a © after it.",
+   "Vice captain (VC): up to 2 per clan, appointed by the captain. A vice captain can join, change or cancel a league too. The name has (VC) after it.",
    "Clan members: the players of the clan, read from the game. Fans: anyone who signs in can chat, make predictions and play fantasy.",
    "The captain can give the captaincy to a vice captain. The old captain then becomes a vice captain."
   ]
@@ -43,12 +43,12 @@
   "items": [
    "1. Register the clan and verify it with the code (see above).",
    "2. Keep the clan's WAR LOG PUBLIC in the game (see the next section). Without it the site cannot read your wars.",
-   "3. Open the Clan hub calendar and choose your tournaments for the next 3 months. Each month is saved on its own with its own Save button. Choose before the month starts.",
+   "3. Join a league on the Leagues page while registration is open (12th 12:00 UTC to the next 11th 12:00 UTC). CPL and the MSK Trophy need no choice: entry is by rank.",
    "4. Appoint vice captains (up to 2) so that somebody can always manage the clan.",
    "5. Start every war on the war days, inside the war time, with the right war size (see War days and war time).",
-   "6. Tell your members the war dates and the war time. The calendar shows every war date of your clan.",
+   "6. Tell your members the war dates and the war time. The Fixtures of your league show every war date.",
    "7. Keep the clan name, logo and members up to date in the game. The site follows the game.",
-   "8. If you cannot play a month, tick We skip this month. A clan that does not skip but does not play loses its fixtures.",
+   "8. If you cannot play next month, cancel your registration on the League page while registration is open. A clan that stays registered but does not play loses its fixtures.",
    "9. If the captain leaves the clan or stops answering, tell the admin in the Help chat."
   ]
  },
@@ -67,9 +67,10 @@
   "items": [
    "League wars are started between 12:00 and 18:00 UTC. The site shows every time in YOUR OWN time zone, taken from your phone or computer. For example 12:00–18:00 UTC is 5:30 pm to 11:30 pm in India, and 12:00 noon to 6:00 pm in London (winter). The time zone name is written next to the time.",
    "League wars are on every second day, the odd days from the 11th to the 27th of the month. A league has 28 fixtures in total, so 7 for each clan.",
-   "Academy 5v5 is played every day from the 11th to the 20th, and Academy 10v10 every day from the 21st to the 30th. Academy wars are friendly wars (see the Academy section).",
+   "A war takes about 47 hours (23 hours preparation and 24 hours battle) and war days are two days apart. A war started near 18:00 UTC leaves only about 1 hour to search for the next one, so start early in the window.",
+   "Academy: an admin or co-admin chooses the date and time of every Academy war. Academy wars are friendly wars (see the Academy section).",
    "MSK Trophy: the qualification and the World Cup start on the 11th (see MSK Trophy), the Knockout is played from the 11th to the 19th and the Foursquare starts on the 21st. Every war must start inside the slot of its round.",
-   "The next month opens for selection when a month is over, so you always see 3 months ahead."
+   "The dates and times of every fixture are on the Fixtures and Calendar pages."
   ]
  },
  {
@@ -99,10 +100,20 @@
   "section": "Academy (5v5 and 10v10)",
   "items": [
    "The Academy has two tournaments: 5v5 with 8 clans and 10v10 with 8 clans, every month.",
-   "5v5 is played from the 11th to the 20th and 10v10 from the 21st to the 30th, one war every day.",
+   "The dates are not fixed: an admin or co-admin chooses the date and time of every round, the semi-finals and the final. A clan can apply at any time.",
    "Only clans approved by the admin or a co-admin can play in the Academy.",
-   "Only FRIENDLY wars count. A friendly war is started between 00:00 and 03:00 UTC, the preparation ends between 03:00 and 06:00 UTC and the battle ends by 24:00 UTC. A regular war, or a friendly war outside these times, scores 0.",
+   "Only FRIENDLY wars count, started inside the time the admin or co-admin set for that round, with a battle of one day. A regular war, or a friendly war outside that time, scores 0.",
    "An Academy clan can join a League, MSK Trophy or Internal 5v5 only with the approval of an admin."
+  ]
+ },
+ {
+  "section": "Joining a league",
+  "items": [
+   "Registration is open from the 12th 12:00 UTC to the 11th 12:00 UTC of the next month. The league starts when it closes.",
+   "Open the Leagues page, sign in and press Join. Only the captain or vice captain of a verified clan can join.",
+   "The regional league comes from the clan location set in Clash of Clans. If no location is set, pick the country when you join.",
+   "While registration is open you can change the war size or cancel your registration yourself. After it closes you cannot.",
+   "One clan plays one tournament at a time. A clan that is in CPL or in the World Cup qualification that month does not play a regional league in that month."
   ]
  },
  {
@@ -116,9 +127,19 @@
   ]
  },
  {
+  "section": "CPL (Clan Premier League)",
+  "items": [
+   "Two tournaments, CPL 30v30 and CPL 15v15, 8 clans each, in March, June, September and December. The first season is March 2027.",
+   "Entry is by rank, there is no join button. CPL 30v30: the 8 quarter-final winners of the last World Cup and Mini World Cup. CPL 15v15: the 8 quarter-final losers. In the first season: Leagues ranks 1 to 8 play 30v30 and ranks 9 to 16 play 15v15.",
+   "League of 7 rounds (28 wars) on the odd days from the 11th to the 23rd. Then the top 4 play the semi-finals on the 25th (1st v 4th, 2nd v 3rd) and the final on the 27th.",
+   "A CPL clan does not play a regional league in the same month."
+  ]
+ },
+ {
   "section": "MSK Trophy events",
   "items": [
    "The MSK Trophy runs in a repeating 3-month cycle. Entry is by rank, there is no join button.",
+   "In the ranking a real clan is always placed above a bot clan. Bot clans fill only the places that are left.",
    "Qualification (11th of Mar, Jun, Sep, Dec): the best 64 clans of the Leagues ranking outside the 16 already qualified. 30v30, 8 groups of 8 clans, 7 rounds. The winner of every group goes to the World Cup, the runner-up to the Mini World Cup.",
    "World Cup 30v30 and Mini World Cup 15v15 (11th of Apr, Jul, Oct, Jan): 16 clans each, 2 groups of 8 clans, 7 rounds. The top 4 of each group play the quarter-finals, then the semi-finals and the final.",
    "Knockout (11th to 19th of May, Aug, Nov, Feb): the World Cup clans and the Mini World Cup clans, 32 clans in total, 30v30, single elimination. One loss and the clan is out.",
