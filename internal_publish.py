@@ -1,5 +1,5 @@
 """107: internal tournament data -> Firestore internalFiles/<clan tag without #>, readable only by that clan and staff."""
-import glob, json, sys
+import glob, hashlib, json, sys
 import push
 
 def load(p):
@@ -24,8 +24,17 @@ for kind, items in (("tours", tours), ("records", recs)):
             continue
         clans.setdefault(tid.split("_")[0], {"tours": {}, "records": {}})[kind][tid] = t
 base = f"https://firestore.googleapis.com/v1/projects/{push._sa()['project_id']}/databases/(default)/documents/internalFiles/"
+H, done = load("internal_pub_hash.json"), 0
 for ck, v in clans.items():
+    h = hashlib.sha1(json.dumps(v, sort_keys=True).encode()).hexdigest()
+    if H.get(ck) == h:
+        continue
     st, js = push._http("PATCH", base + ck, {"fields": {"json": {"stringValue": json.dumps(v, ensure_ascii=False)}}})
     if st != 200:
-        sys.exit(f"write failed {ck} {st} {str(js)[:120]}")
-print("internal files:", len(clans), "clan(s)")
+        print(f"write failed {ck} {st} {str(js)[:120]}")
+        continue
+    H[ck] = h; done += 1
+if done:
+    with open("internal_pub_hash.json", "w", encoding="utf-8") as f:
+        json.dump(H, f)
+print("internal files:", done, "of", len(clans), "clan(s) written")

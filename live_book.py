@@ -15,7 +15,8 @@ from openpyxl.worksheet.datavalidation import DataValidation
 HEAD = PatternFill("solid", fgColor="1F2A44")
 RAW = PatternFill("solid", fgColor="EAF2FF")
 TOP = PatternFill("solid", fgColor="FFF3CD")
-WN, SN = 2000, 20000          # formula ranges cover Wars rows 2..2000 and Scoreboard rows 2..20000
+WN_MIN, SN_MIN = 2000, 20000  # formula ranges cover at least these rows; add_live() widens them when there is more data
+WN, SN = WN_MIN, SN_MIN
 PADW, PADS, PADP = 400, 12000, 2000   # blank formula rows kept ready for a script that appends data (Google Sheets)
 KO_ROWS = 6                   # rows of the knockout section under each league table
 
@@ -31,7 +32,10 @@ def widths(ws, spec):
         ws.column_dimensions[k].width = v
 
 def add_live(wb, D, win=3, draw=1, pad=False):
+    global WN, SN
     ts = D["tournaments"]
+    WN = max(WN_MIN, 1 + sum(len(t["matches"]) for t in ts))
+    SN = max(SN_MIN, 1 + sum(min(len((m.get("pl") or {}).get(s, [])), 50) for t in ts for m in t["matches"] for s in ("a", "b")))
     # ------------------------------------------------------------------ Settings
     st = wb.create_sheet("Settings")
     st["A1"], st["B1"] = "Points for a win", win
@@ -116,8 +120,6 @@ def add_live(wb, D, win=3, draw=1, pad=False):
     if pad:
         for q in range(r, PADS + 2): sf(q)
     sc.freeze_panes = "A2"; widths(sc, {"A": 9, "D": 22, "E": 22, "F": 22, "G": 14})
-    if r > SN:
-        print(f"Warning: Scoreboard has {r - 2} rows, formulas read only {SN - 1}")
 
     # ------------------------------------------------------------------ Calc (team standings maths)
     ca = wb.create_sheet("Calc")

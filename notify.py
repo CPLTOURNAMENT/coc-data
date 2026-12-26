@@ -155,14 +155,14 @@ def t12(s):
     h, m = [int(x) for x in s.split(":")]
     return f"{h % 12 or 12}:{m:02d} {'PM' if h >= 12 else 'AM'}"
 
-def utc_t(hm):
-    """An India-time clock time (HH:MM) as a UTC clock time in 12-hour form. A push message has no way to know the reader's time zone, so it names IST and UTC."""
+def ist_t(hm):
+    """A UTC clock time (HH:MM) as an India-time clock time in 12-hour form. A push message has no way to know the reader's time zone, so it names IST and UTC."""
     h, m = [int(x) for x in hm.split(":")]
     t = (h * 60 + m + 330) % 1440
     return t12(f"{t // 60}:{t % 60:02d}")
 
 def reminders(D, known, order, url, dry, configured):
-    """One message about 1 hour before a fixture window opens (India time)."""
+    """One message about 1 hour before a fixture window opens (fixture times are UTC)."""
     IST = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
     now = datetime.datetime.now(IST)
     sent = 0
@@ -178,7 +178,7 @@ def reminders(D, known, order, url, dry, configured):
             left = (st - now).total_seconds() / 60
             if key in known or not (0 < left <= 65):
                 continue
-            body = (f"Every war of this round must start between {t12(f['start'])} and {t12(f.get('end') or '00:00')} UTC = {utc_t(f['start'])} and {utc_t(f.get('end') or '00:00')} IST ({f['date']}).\nA clan that does not start inside the window scores 0." if t.get("isEvent") else f"{f['a']} vs {f['b']}\nStart your war between {t12(f['start'])} and {t12(f.get('end') or '00:00')} IST = {utc_t(f['start'])} and {utc_t(f.get('end') or '00:00')} UTC ({f['date']}).\nA clan that does not start inside the window loses.")
+            body = (f"Every war of this round must start between {t12(f['start'])} and {t12(f.get('end') or '00:00')} UTC = {ist_t(f['start'])} and {ist_t(f.get('end') or '00:00')} IST ({f['date']}).\nA clan that does not start inside the window scores 0." if t.get("isEvent") else f"{f['a']} vs {f['b']}\nStart your war between {ist_t(f['start'])} and {ist_t(f.get('end') or '00:00')} IST = {t12(f['start'])} and {t12(f.get('end') or '00:00')} UTC ({f['date']}).\nA clan that does not start inside the window loses.")
             msg = text_msg((f"⏰ {tl(t)} · {f['a']} · {f['b']} opens in about 1 hour" if t.get("isEvent") else f"⏰ {tl(t)} · Round {f['round']} opens in about 1 hour"), body, wc_link(t, url))
             msg["alt"] = wc_alt(t)
             if dry:
@@ -211,6 +211,56 @@ def live_pushes(D, known, order, url, dry):
             if push.send_all(title, body, wc_link(t, url), "live", [next((x.get("tag", "") for x in t["teams"] if x["name"] == m[k]), "") for k in ("a", "b")], wc_alt(t)):
                 known.add(key); order.append(key); sent += 1
     return sent
+
+def attack_pushes(D, known, order, url, dry):
+    """One phone alert to a clan's followers when its war ends within 70 minutes and attacks are unused."""
+    if not push.enabled():
+        return 0
+    now, sent = datetime.datetime.now(datetime.timezone.utc), 0
+    for t in D["tournaments"]:
+        for m in t["matches"]:
+            if m.get("state") != "inWar" or not m.get("endTime"):
+                continue
+            left = (datetime.datetime.fromisoformat(m["endTime"].replace("Z", "+00:00")) - now).total_seconds()
+            if not 0 < left <= 4200:
+                continue
+            for s in ("a", "b"):
+                key = f"atk|{uid(t, m)}|{s}"
+                miss = [p["n"] for p in (m.get("pl") or {}).get(s, []) if len(p["a"]) < m.get("apm", 2)]
+                tag = next((x.get("tag", "") for x in t["teams"] if x["name"] == m[s]), "")
+                if key in known or not miss or not tag:
+                    continue
+                if dry:
+                    print(m[s], miss); continue
+                if push.send_all(f"⏰ {m[s]}: attack pannunga", "Innum pannala: " + ", ".join(miss), wc_link(t, url), "attack", [tag]):
+                    known.add(key); order.append(key); sent += 1
+    return sent
+
+def new_bests(D, known, now):
+    """Players whose best single war (stars, then destruction) was set in a war that ended in the last 24 hours."""
+    wars = sorted((m for t in D["tournaments"] for m in t["matches"] if finished(m) and m.get("endTime")), key=lambda m: m["endTime"])
+    best, out = {}, {}
+    for m in wars:
+        age = (now - datetime.datetime.fromisoformat(m["endTime"].replace("Z", "+00:00"))).total_seconds()
+        for p in [p for s in ("a", "b") for p in (m.get("pl") or {}).get(s, [])]:
+            score = (sum(a[0] for a in p["a"]), sum(a[1] for a in p["a"]))
+            old = best.get(p["t"])
+            if old and score > old and 0 <= age < 86400 and f"pb|{p['t']}|{m['endTime']}" not in known:
+                out[p["t"]] = (m["endTime"], score[0], p["n"])
+            best[p["t"]] = max(old or score, score)
+    return out
+
+def best_pushes(D, known, order, url, dry):
+    if not push.enabled():
+        return 0
+    found = new_bests(D, known, datetime.datetime.now(datetime.timezone.utc))
+    if not found or dry:
+        return 0
+    sent = push.send_players({tag: ("🎉 Pudhu personal best!", f"{n}: oru war-la {stars}★") for tag, (_, stars, n) in found.items()}, url)
+    for tag in sent:
+        key = f"pb|{tag}|{found[tag][0]}"
+        known.add(key); order.append(key)
+    return len(sent)
 
 def tags_of(t, m):
     tg = {x["name"]: (x.get("tag") or "").upper() for x in t["teams"]}
@@ -324,7 +374,7 @@ def main():
     known, url = set(seen), site_url()
     order = list(seen)
     configured = any(os.environ.get(k, "").strip() for k in ("DISCORD_WEBHOOK_URL", "TELEGRAM_BOT_TOKEN", "WEBHOOK_URL")) or push.enabled()
-    live = live_pushes(D, known, order, url, dry)
+    live = live_pushes(D, known, order, url, dry) + attack_pushes(D, known, order, url, dry) + best_pushes(D, known, order, url, dry)
     rem = reminders(D, known, order, url, dry, configured)
     new = [(t, m) for t in D["tournaments"] for m in t["matches"] if finished(m) and uid(t, m) not in known]
     new.sort(key=lambda x: x[1].get("startTime") or "")

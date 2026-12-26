@@ -1,7 +1,8 @@
 """Phone push notifications through Firebase Cloud Messaging (FCM). Used by notify.py.
 Needs the GitHub secret FIREBASE_SERVICE_ACCOUNT (the whole service account JSON) and `pip install google-auth requests`.
 The phones that turned alerts on are saved by the website in Firestore (pushTokens). Without the secret nothing happens."""
-import json, os, urllib.error, urllib.parse, urllib.request
+import datetime, json, os, urllib.error, urllib.parse, urllib.request
+from zoneinfo import ZoneInfo
 
 _cache = {}
 
@@ -66,6 +67,52 @@ def subscribers():
             break
     return out
 
+def is_quiet(q, now=None):
+    """True when this phone's own local time is inside its quiet hours."""
+    try:
+        hm = (now or datetime.datetime.now(datetime.timezone.utc)).astimezone(ZoneInfo(q["tz"])).strftime("%H:%M")
+        a, b = q["from"], q["to"]
+    except Exception:
+        return False
+    return a <= hm < b if a <= b else hm >= a or hm < b
+
+def quiet_hours():
+    """{token: {from, to, tz}} from Firestore pushQuiet."""
+    base = f"https://firestore.googleapis.com/v1/projects/{_sa()['project_id']}/databases/(default)/documents/pushQuiet"
+    out, page = {}, ""
+    while True:
+        st, js = _http("GET", base + "?pageSize=300" + (("&pageToken=" + urllib.parse.quote(page)) if page else ""))
+        if st != 200:
+            return out
+        for d in js.get("documents", []):
+            f = {k: v.get("stringValue", "") for k, v in d.get("fields", {}).items()}
+            out[f.get("token", "")] = f
+        page = js.get("nextPageToken", "")
+        if not page:
+            return out
+
+def send_players(messages, link):
+    """messages: {player tag: (title, body)}. Sends to phones that asked for that player. Returns the tags sent."""
+    base = f"https://firestore.googleapis.com/v1/projects/{_sa()['project_id']}/databases/(default)/documents/pushPlayers"
+    sleeping, sent, page = quiet_hours(), set(), ""
+    while True:
+        st, js = _http("GET", base + "?pageSize=300" + (("&pageToken=" + urllib.parse.quote(page)) if page else ""))
+        if st != 200:
+            return sent
+        for d in js.get("documents", []):
+            f = d.get("fields", {})
+            tok, tag = f.get("token", {}).get("stringValue", ""), f.get("tag", {}).get("stringValue", "")
+            if tag not in messages or (tok in sleeping and is_quiet(sleeping[tok])):
+                continue
+            msg = {"token": tok, "notification": {"title": messages[tag][0], "body": messages[tag][1]}}
+            if link.startswith("https://"):
+                msg["webpush"] = {"fcm_options": {"link": link}}
+            if _http("POST", f"https://fcm.googleapis.com/v1/projects/{_sa()['project_id']}/messages:send", {"message": msg})[0] == 200:
+                sent.add(tag)
+        page = js.get("nextPageToken", "")
+        if not page:
+            return sent
+
 def send_all(title, body, link, topic, clans=(), alt=()):
     """Send to every phone that chose this topic. Returns True when done (also when nobody is subscribed)."""
     if not enabled():
@@ -74,12 +121,15 @@ def send_all(title, body, link, topic, clans=(), alt=()):
     sent = dead = 0
     try:
         subs = subscribers()
+        sleeping = quiet_hours()
     except Exception as e:
         print("  push: failed:", str(e)[:100])
         return False
     for name, tok, topics in subs:
         follow = any("clan:" + c.upper() in topics for c in clans if c)
         if topic and topics and topic not in topics and not follow and not any(a in topics for a in alt):
+            continue
+        if tok in sleeping and is_quiet(sleeping[tok]):
             continue
         msg = {"token": tok, "notification": {"title": title[:80], "body": body[:240]}}
         if link.startswith("https://"):
