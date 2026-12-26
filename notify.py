@@ -61,14 +61,18 @@ def war_mvp(m):
     return best if best and best[1] > 0 else None
 
 WC_IDS = ("wc", "wc15")
+CPL_IDS = ("cpl30", "cpl15")
 
 def wc_alt(t):
     """Phones that chose the topic "wc" get every World Cup message."""
+    if t.get("id") in CPL_IDS:
+        return ("cpl",)                      # the bell on cpl.html
     return ("wc",) if t.get("id") in WC_IDS else ()
 
 def wc_link(t, url):
     """World Cup messages open the World Cup page."""
-    return url.rstrip("/") + "/worldcup.html" if url and t.get("id") in WC_IDS else url
+    page = "/worldcup.html" if t.get("id") in WC_IDS else "/cpl.html" if t.get("id") in CPL_IDS else ""
+    return url.rstrip("/") + page if url and page else url
 
 def build(t, m, url):
     url = wc_link(t, url)
@@ -289,7 +293,20 @@ def weekly(D, url, dry):
         json.dump(dict(ids=seen[-5000:]), open(SEEN, "w", encoding="utf-8"))
     print("Weekly digest sent" if ok else "Weekly digest: no channel set up" if not tried else "Weekly digest failed")
 
+def push_wins():
+    """Clan war wins (awards.json) -> Firestore stats/wins, read by the jersey rule."""
+    try:
+        if not push.enabled():
+            return
+        wins = json.load(open("awards.json", encoding="utf-8")).get("wins", {})
+        url = "https://firestore.googleapis.com/v1/projects/%s/databases/(default)/documents/stats/wins" % push._sa()["project_id"]
+        code = push._http("PATCH", url, {"fields": {t: {"integerValue": str(n)} for t, n in wins.items()}})[0]
+        print("wins -> Firestore:", code)
+    except Exception as e:
+        print("wins -> Firestore failed:", str(e)[:100])
+
 def main():
+    push_wins()
     if "--alert" in sys.argv:
         i = sys.argv.index("--alert")
         send(text_msg("⚠️ MSK sync problem", " ".join(sys.argv[i + 1:]) or "The score sync failed. Open the Actions tab on GitHub.", site_url(), "admin"))
