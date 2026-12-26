@@ -1,0 +1,17 @@
+name: Delete accounts
+on:
+  schedule:
+    - cron: "23 */6 * * *"
+  workflow_dispatch:
+jobs:
+  erase:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ vars.PRIVATE_REPO }}
+          token: ${{ secrets.PRIVATE_CODE_TOKEN }}
+      - run: pip install google-auth requests
+      - run: python delete_accounts.py
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
