@@ -429,7 +429,7 @@ def main():
         if now < a:
             t["status"] = "waiting"
         t.update({"id": w["id"], "clan": w["tag"], "clanName": w["name"], "y": w["y"], "m": w["m"], "start": a, "end": b, "squads": teams,
-                  "wars": [{"start": x["start"], "end": x["end"]} for x in ended], "players": player_stats(per[:len(ended)], ended)})
+                  "wars": [{"start": x["start"], "end": x["end"], "p": x["p"]} for x in ended], "players": player_stats(per[:len(ended)], ended)})
         if live:
             t["live"] = {"start": live["start"], "end": live["end"], "scores": squad_scores(live, per[-1])}
         tours[w["id"]] = t
