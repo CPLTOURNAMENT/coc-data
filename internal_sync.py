@@ -228,12 +228,16 @@ def run_query(pid, coll, where, order=None, page=300):
     order = a field to sort by first (needed for an inequality filter on that field); the doc name is always the tie-breaker. -> list of docs, or raises"""
     url = f"https://firestore.googleapis.com/v1/projects/{pid}/databases/(default)/documents:runQuery"
     by = ([{"field": {"fieldPath": order}, "direction": "ASCENDING"}] if order else []) + [{"field": {"fieldPath": "__name__"}, "direction": "ASCENDING"}]
+    head = {"Content-Type": "application/json"}
+    import push
+    if push.enabled():          # internalWatch / internalSubs are private: read with the service account
+        head["Authorization"] = "Bearer " + push._token()
     docs, cursor = [], None
     while True:
         q = {"from": [{"collectionId": coll}], "where": where, "orderBy": by, "limit": page}
         if cursor:
             q["startAt"] = {"values": cursor, "before": False}
-        req = urllib.request.Request(url, json.dumps({"structuredQuery": q}).encode(), {"Content-Type": "application/json"})
+        req = urllib.request.Request(url, json.dumps({"structuredQuery": q}).encode(), head)
         got = [x["document"] for x in json.load(urllib.request.urlopen(req, timeout=30)) if "document" in x]
         docs += got
         if len(got) < page:
@@ -244,6 +248,46 @@ def run_query(pid, coll, where, order=None, page=300):
 
 def eq(field, n):
     return {"fieldFilter": {"field": {"fieldPath": field}, "op": "EQUAL", "value": {"integerValue": str(n)}}}
+
+
+def fill_unfinished(d, now):
+    """right after the lock, an unfinished auction is completed: the strongest player left goes free to the smallest (then weakest) team"""
+    import push
+    if not push.enabled():
+        return
+    f = d.get("fields", {})
+    sq = json.loads(json.dumps(f.get("squads") or {}))
+    teams = [s["mapValue"]["fields"] for s in sq.get("arrayValue", {}).get("values", [])]
+    if len(teams) not in SIZES or "au" not in teams[0]:
+        return
+    a = window(int(val(f["y"])), int(val(f["m"])))[0]
+    rows = [t["m"]["arrayValue"]["values"] for t in teams]
+    if not a <= now < a + 3 * 24 * H or all(len(r) >= 5 for r in rows):
+        return
+    clan = (load("clans.json", {}).get("clans") or {}).get(str(val(f["ck"])).upper()) or {}
+    roster = {str(x["t"]).upper(): x for x in clan.get("members", [])}
+    tag = lambda p: str(val(p["mapValue"]["fields"]["t"])).upper()
+    th = lambda t: int(roster.get(t, {}).get("th") or 0)
+    used = {tag(p) for r in rows for p in r}
+    free = sorted((t for t in roster if t not in used), key=lambda t: (th(t), roster[t].get("xp") or 0), reverse=True)
+    tid = d["name"].rsplit("/", 1)[-1]
+    if len(free) < sum(5 - len(r) for r in rows):
+        print("auto-fill: not enough members", tid)
+        return
+    for t in free:
+        short = [r for r in rows if len(r) < 5]
+        if not short:
+            break
+        min(short, key=lambda r: (len(r), sum(th(tag(p)) for p in r))).append({"mapValue": {"fields": {
+            "t": {"stringValue": t}, "n": {"stringValue": str(roster[t].get("n", ""))[:30]}, "p": {"integerValue": "0"}}}})
+    for coll in ("internalTours", "internalWatch"):     # the site reads the first, this job the second
+        url = "https://firestore.googleapis.com/v1/" + d["name"].replace("/internalWatch/", "/%s/" % coll)
+        st, _ = push._http("PATCH", url + "?updateMask.fieldPaths=squads&currentDocument.exists=true", {"fields": {"squads": sq}})
+        if st != 200:
+            print("auto-fill: write failed", tid, coll, st)
+            return
+    f["squads"] = sq
+    print("auto-filled", tid)
 
 
 def watch(now=None):
@@ -261,6 +305,10 @@ def watch(now=None):
         return None
     out = []
     for d in docs:
+        try:
+            fill_unfinished(d, now)
+        except Exception as e:
+            print("auto-fill", str(e)[:100])
         f = {k: val(v) for k, v in d.get("fields", {}).items()}
         sq = [{"n": str(s.get("n", "")), "c": str(s.get("c", "")).upper(), "m": [{"t": str(x.get("t", "")).upper(), "n": str(x.get("n", ""))} for x in (s.get("m") or [])]} for s in (f.get("squads") or [])]
         if f.get("clanTag") and len(sq) in SIZES and all(len(s["m"]) == 5 for s in sq) and len({x["t"] for s in sq for x in s["m"]}) == 5 * len(sq):
