@@ -51,10 +51,13 @@ def new_docs(pid, cursor):
             f = d.get("fields", {})
             g = lambda k: (f.get(k, {}).get("stringValue") or "")
             ts = f.get("createdAt", {}).get("timestampValue", "")
-            out.append(dict(uid=g("uid"), nick=g("nick"), fx=g("fx"), pick=g("pick"), ts=ts))
+            out.append(dict(uid=g("uid"), nick=g("nick"), fx=g("fx"), pick=g("pick"), sd=f.get("sd", {}).get("integerValue"), ts=ts))
             cursor = ts or cursor
         if len(docs) < 500:
             return out, cursor
+
+DIFF = {}
+
 
 def result_of(D, fx):
     """'a' = the first clan (sorted by name), 'b' = the second, 'd' = draw, None = not finished (or not found)."""
@@ -69,6 +72,7 @@ def result_of(D, fx):
     m = next((x for x in t["matches"] if x["stage"] == stage and {x["a"], x["b"]} == {n0, n1} and finished(x)), None)
     if not m:
         return None
+    DIFF[fx] = abs(int(m.get("aStars") or 0) - int(m.get("bStars") or 0))
     w = winner(m)
     return "d" if w == "d" else ("a" if m[w] == n0 else "b")
 
@@ -97,6 +101,8 @@ def main():
         if d["uid"] in fx:
             continue
         fx[d["uid"]] = d["pick"]
+        if d.get("sd") is not None:
+            S.setdefault("sd", {}).setdefault(d["fx"], {})[d["uid"]] = int(d["sd"])
         S["first"].setdefault(d["fx"], today)
         f = S["fans"].setdefault(d["uid"], dict(n=d["nick"], ok=0, done=0, p=0))
         f["n"] = d["nick"] or f["n"]; f["p"] += 1
@@ -107,6 +113,8 @@ def main():
             for uid, p in S["picks"][fx].items():
                 f = S["fans"].setdefault(uid, dict(n="Fan", ok=0, done=0, p=0))
                 f["done"] += 1; f["ok"] += 1 if p == res else 0
+                if p == res and p != "d" and S.get("sd", {}).get(fx, {}).get(uid) == DIFF.get(fx):
+                    f["b"] = f.get("b", 0) + 1
             del S["picks"][fx]; S["first"].pop(fx, None)
         elif (datetime.date.today() - datetime.date.fromisoformat(S["first"].get(fx, today))).days > 60:
             del S["picks"][fx]; S["first"].pop(fx, None)      # season was closed, the war will never finish
@@ -114,9 +122,9 @@ def main():
             c = counts.setdefault(fx, dict(a=0, b=0, d=0))
             for p in S["picks"][fx].values():
                 c[p] += 1
-    top = sorted(S["fans"].items(), key=lambda kv: (-kv[1]["ok"], -(kv[1]["ok"] / kv[1]["done"] if kv[1]["done"] else 0), -kv[1]["p"]))[:50]
+    top = sorted(S["fans"].items(), key=lambda kv: (-(kv[1]["ok"] + kv[1].get("b", 0)), -(kv[1]["ok"] / kv[1]["done"] if kv[1]["done"] else 0), -kv[1]["p"]))[:50]
     pub = dict(updated=datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%MZ"), counts=counts,
-               fans=[dict(u=uid, n=f["n"], ok=f["ok"], done=f["done"], p=f["p"]) for uid, f in top if f["p"]])
+               fans=[dict(u=uid, n=f["n"], ok=f["ok"], b=f.get("b", 0), done=f["done"], p=f["p"]) for uid, f in top if f["p"]])
     json.dump(S, open(STATE, "w", encoding="utf-8"), ensure_ascii=False)
     json.dump(pub, open(OUT, "w", encoding="utf-8"), ensure_ascii=False)
     print(f"predictions: {len(docs)} new pick(s), {len(counts)} open war(s), {len(pub['fans'])} fan(s) on the board")
