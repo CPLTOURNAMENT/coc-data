@@ -28,9 +28,11 @@ jobs:
           set -o pipefail
           : "${INTERNAL_KEY:?add the INTERNAL_KEY secret}"
           if [ -f internal.enc ]; then openssl enc -d -aes-256-cbc -pbkdf2 -pass env:INTERNAL_KEY -in internal.enc | tar xz; fi
+      - run: pip install -q google-auth requests
       - run: python internal_sync.py
         env:
           COC_API_TOKEN: ${{ secrets.COC_API_TOKEN }}
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
       - name: Publish and lock
         env:
           INTERNAL_KEY: ${{ secrets.INTERNAL_KEY }}
