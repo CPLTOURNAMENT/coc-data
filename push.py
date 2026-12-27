@@ -91,9 +91,9 @@ def quiet_hours():
         if not page:
             return out
 
-def send_players(messages, link):
+def send_players(messages, link, coll="pushPlayers"):
     """messages: {player tag: (title, body)}. Sends to phones that asked for that player. Returns the tags sent."""
-    base = f"https://firestore.googleapis.com/v1/projects/{_sa()['project_id']}/databases/(default)/documents/pushPlayers"
+    base = f"https://firestore.googleapis.com/v1/projects/{_sa()['project_id']}/databases/(default)/documents/{coll}"
     sleeping, sent, page = quiet_hours(), set(), ""
     while True:
         st, js = _http("GET", base + "?pageSize=300" + (("&pageToken=" + urllib.parse.quote(page)) if page else ""))

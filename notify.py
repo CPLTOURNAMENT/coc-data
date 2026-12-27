@@ -250,6 +250,28 @@ def new_bests(D, known, now):
             best[p["t"]] = max(old or score, score)
     return out
 
+def follow_pushes(D, known, order, url, dry):
+    """Tells followers when a player has made a new attack in a running war."""
+    if dry or not push.enabled():
+        return 0
+    msgs, keys = {}, {}
+    for t in D["tournaments"]:
+        for m in t["matches"]:
+            if m.get("state") != "inWar":
+                continue
+            for side in ("a", "b"):
+                for p in (m.get("pl") or {}).get(side, []):
+                    n, tag = len(p.get("a") or []), p.get("t")
+                    k = f"flw:{m['id']}:{tag}:{n}"
+                    if n and k not in known:
+                        stars, pct = p["a"][-1]
+                        msgs[tag], keys[tag] = (f"{p.get('n')} attacked", f"{stars}★ {pct}% for {m[side]}"), k
+    sent = push.send_players(msgs, url, "pushFollow") if msgs else set()
+    for tag in sent:
+        known.add(keys[tag]); order.append(keys[tag])
+    return len(sent)
+
+
 def best_pushes(D, known, order, url, dry):
     if not push.enabled():
         return 0
@@ -374,7 +396,7 @@ def main():
     known, url = set(seen), site_url()
     order = list(seen)
     configured = any(os.environ.get(k, "").strip() for k in ("DISCORD_WEBHOOK_URL", "TELEGRAM_BOT_TOKEN", "WEBHOOK_URL")) or push.enabled()
-    live = live_pushes(D, known, order, url, dry) + attack_pushes(D, known, order, url, dry) + best_pushes(D, known, order, url, dry)
+    live = live_pushes(D, known, order, url, dry) + attack_pushes(D, known, order, url, dry) + best_pushes(D, known, order, url, dry) + follow_pushes(D, known, order, url, dry)
     rem = reminders(D, known, order, url, dry, configured)
     new = [(t, m) for t in D["tournaments"] for m in t["matches"] if finished(m) and uid(t, m) not in known]
     new.sort(key=lambda x: x[1].get("startTime") or "")
