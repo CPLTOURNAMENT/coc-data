@@ -13,6 +13,8 @@ Usage:  python notify.py --weekly  (the Monday "Week in review", used by weekly.
         python notify.py --dry     (print the messages, send nothing, change nothing)
 """
 import html, json, os, re, sys, time, urllib.request, datetime
+import cards
+import channels
 import evtours
 import push
 try:
@@ -109,6 +111,13 @@ def md(s):
     return re.sub(r"([\\*_~`|>])", r"\\\1", str(s))
 
 def send(msg):
+    msg = dict(msg, title=cards.clean(msg["title"]), lines=[(k, cards.clean(x)) for k, x in msg["lines"]],
+               **{k: cards.clean(msg[k]) for k in ("result", "mvp", "champ", "plain")})
+    admin = msg.get("topic") == "admin"
+    png = None
+    if not admin:
+        lines = [f"**{x}**" if msg["w"] == k else x for k, x in msg["lines"]] + [msg["result"], msg["mvp"], msg["champ"]]
+        png = cards.render(msg["title"], lines, 0xFFD66B if msg["champ"] else 0x1B5FD6, site=site_url())
     ok, tried = False, False
     d = os.environ.get("DISCORD_WEBHOOK_URL", "").strip()
     if d:
@@ -119,20 +128,32 @@ def send(msg):
                    footer=dict(text="MSK Tournaments"), timestamp=datetime.datetime.now(datetime.timezone.utc).isoformat())
         if msg["url"]:
             emb["url"] = msg["url"]
-        try:
-            post(d, dict(embeds=[emb])); ok = True
-        except Exception as e:
-            print("  Discord failed:", e)
+        if png and cards.discord(d, png, f"<{msg['url']}>" if msg["url"] else ""):
+            ok = True
+        else:
+            try:
+                post(d, dict(username="MSK Tournaments", embeds=[emb])); ok = True
+            except Exception as e:
+                print("  Discord failed:", e)
     tok, chat = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip(), os.environ.get("TELEGRAM_CHAT_ID", "").strip()
     if tok and chat:
         tried = True
         e = html.escape
         body = f"<b>{e(msg['title'])}</b>\n" + "\n".join(f"<b>{e(x[1])}</b>" if msg["w"] == x[0] else e(x[1]) for x in msg["lines"])
         body += "\n" + e(msg["result"]) + (f"\n{e(msg['mvp'])}" if msg["mvp"] else "") + (f"\n{e(msg['champ'])}" if msg["champ"] else "") + (f"\n{e(msg['url'])}" if msg["url"] else "")
-        try:
-            post(f"https://api.telegram.org/bot{tok}/sendMessage", dict(chat_id=chat, text=body, parse_mode="HTML", disable_web_page_preview=True)); ok = True
-        except Exception as ex:
-            print("  Telegram failed:", str(ex).replace(tok, "***"))
+        if png and cards.telegram(tok, chat, png, msg["url"]):
+            ok = True
+        else:
+            try:
+                post(f"https://api.telegram.org/bot{tok}/sendMessage", dict(chat_id=chat, text=body, parse_mode="HTML", disable_web_page_preview=True)); ok = True
+            except Exception as ex:
+                print("  Telegram failed:", str(ex).replace(tok, "***"))
+    if not admin:                                  # sync errors never go to the public WhatsApp channel
+        wa = cards.whatsapp(png, msg["url"]) if png else None
+        if not wa:
+            wa = channels.whatsapp(msg["plain"])
+        if wa is not None:
+            tried = True; ok = ok or wa
     w = os.environ.get("WEBHOOK_URL", "").strip()
     if w:
         tried = True
@@ -395,7 +416,7 @@ def main():
         seen = []
     known, url = set(seen), site_url()
     order = list(seen)
-    configured = any(os.environ.get(k, "").strip() for k in ("DISCORD_WEBHOOK_URL", "TELEGRAM_BOT_TOKEN", "WEBHOOK_URL")) or push.enabled()
+    configured = any(os.environ.get(k, "").strip() for k in ("DISCORD_WEBHOOK_URL", "TELEGRAM_BOT_TOKEN", "WHAPI_TOKEN", "WEBHOOK_URL")) or push.enabled()
     live = live_pushes(D, known, order, url, dry) + attack_pushes(D, known, order, url, dry) + best_pushes(D, known, order, url, dry) + follow_pushes(D, known, order, url, dry)
     rem = reminders(D, known, order, url, dry, configured)
     new = [(t, m) for t in D["tournaments"] for m in t["matches"] if finished(m) and uid(t, m) not in known]

@@ -59,7 +59,7 @@ def label(D, tag):
     c = clans(D).get(tag)
     return f"{c['name']} ({', '.join(c['sizes'])})" if c else tag
 
-HELP = ("MSK Tournaments bot\n"
+HELP = ("MSK Tournaments\n"
         "/follow <clan name or tag> : get a message when that clan has a result or a war window opens\n"
         "/unfollow <clan name or tag> (or: /unfollow all)\n"
         "/mine : the clans you follow\n"

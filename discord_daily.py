@@ -252,7 +252,7 @@ def m_tomorrow(now):
     lines = ["**Tomorrow is a league war day.** Get your war army ready." if is_war_day(tomorrow) else "No league war tomorrow."]
     n = len(real_clans())
     lines.append(f"Real clans registered so far: **{n}**." if n else "")
-    lines.append("Bring your clan: a practice (bot) clan is replaced when a real clan takes its place.")
+    lines.append("Bring your clan: a practice clan is replaced when a real clan takes its place.")
     return card("Before you sleep", "\n".join(x for x in lines if x), da.GREEN)
 
 

@@ -3,6 +3,7 @@
   WHAPI_TOKEN, WHATSAPP_CHANNEL_ID       token from whapi.cloud, channel id like 1203...@newsletter
 Run "python channels.py" to send one test message to every channel that is set up."""
 import json, os, sys, urllib.request
+import cards
 
 def env(k):
     return os.environ.get(k, "").strip()
@@ -40,8 +41,14 @@ def discord(text):
     return _post("Discord", url, {"content": text[:1900]}, secret=url)
 
 if __name__ == "__main__":
-    text = "Test message: MSK bot connected."
-    results = {n: f(text) for n, f in (("Discord", discord), ("Telegram", telegram), ("WhatsApp", whatsapp))}
+    text = "Test message: MSK Tournaments channel connected."
+    png = cards.render("Channel connected", [text])
+    if png:
+        d, tok, chat = env("DISCORD_WEBHOOK_URL"), env("TELEGRAM_BOT_TOKEN"), env("TELEGRAM_CHAT_ID")
+        results = {"Discord": cards.discord(d, png) if d else None,
+                   "Telegram": cards.telegram(tok, chat, png) if tok and chat else None, "WhatsApp": cards.whatsapp(png)}
+    else:
+        results = {n: f(text) for n, f in (("Discord", discord), ("Telegram", telegram), ("WhatsApp", whatsapp))}
     for n, r in results.items():
         print(n, "- not set up" if r is None else "- sent" if r else "- FAILED")
     sys.exit(1 if False in results.values() or all(r is None for r in results.values()) else 0)

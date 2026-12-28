@@ -21,6 +21,8 @@ State (what was already posted) is kept in discord_state.json, so nothing is pos
 import datetime as dt, json, os, re, sys, time, urllib.error, urllib.parse, urllib.request
 
 STATE = "discord_state.json"
+
+import cards, channels
 UA = "MSK-discord-alerts/1.0"
 IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
 GOLD, BLUE, GREEN = 0xF2B93B, 0x2F5BD0, 0x2ECC71
@@ -106,11 +108,53 @@ def embed(title, desc="", color=GOLD, fields=None, author="", author_icon=None, 
     return e
 
 
+def post_card(url, e, content):
+    """One embed as one picture. False = could not, so the normal text embed is used."""
+    lines = [e.get("description", "")] + [f"{x['name']}: {x['value']}" for x in e.get("fields", [])]
+    png = cards.render(e.get("title", ""), lines, e.get("color", GOLD), (e.get("thumbnail") or {}).get("url"), site=site_url())
+    link = e.get("url", "")
+    if not png or not cards.discord(url, png, "\n".join(x for x in (cards.clean(content), f"<{link}>" if link else "") if x)):
+        return False
+    if not e.get("title", "").startswith("TEST"):        # TEST samples stay on Discord
+        tok, chat = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip(), os.environ.get("TELEGRAM_CHAT_ID", "").strip()
+        if tok and chat:
+            cards.telegram(tok, chat, png, link)
+        cards.whatsapp(png, link)
+    return True
+
+
+def text_only(e):
+    """The same embed with the unwanted words removed (used when a picture cannot be drawn)."""
+    if isinstance(e, dict):
+        return {k: (v if k.endswith("url") else text_only(v)) for k, v in e.items()}
+    if isinstance(e, list):
+        return [text_only(v) for v in e]
+    return cards.clean(e) if isinstance(e, str) else e
+
+
+def forward_text(embeds):
+    for e in embeds:
+        if e.get("title", "").startswith("TEST"):
+            continue
+        lines = [e.get("title", ""), e.get("description", "").replace("**", "")]
+        lines += [f"{x['name']}: {x['value']}" for x in e.get("fields", [])] + [e.get("url", "")]
+        text = "\n".join(x for x in lines if x)
+        channels.telegram(text)
+        channels.whatsapp(text)
+
+
 def post(embeds, content=""):
     """Send to the webhook (waits and retries when Discord says slow down). Returns True when it was delivered."""
     url = webhook()
     if not url:
         return False
+    embeds = list(embeds)
+    while embeds and post_card(url, embeds[0], content):
+        embeds, content = embeds[1:], ""
+        time.sleep(1.2)
+    if not embeds:
+        return True
+    embeds, content = text_only(embeds), cards.clean(content)
     body = {"username": "MSK Tournaments", "embeds": embeds}
     av = asset("img/logo/cpl.png")
     if av:
@@ -122,6 +166,7 @@ def post(embeds, content=""):
                                      headers={"Content-Type": "application/json", "User-Agent": UA})
         try:
             urllib.request.urlopen(req, timeout=25).read()
+            forward_text(embeds)
             return True
         except urllib.error.HTTPError as e:
             if e.code == 429:
