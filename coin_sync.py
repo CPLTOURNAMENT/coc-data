@@ -1,5 +1,5 @@
 """Writes Firestore mskCoins/all: coins, price and this week's war stats per player. Wars are counted once, so coins survive the season reset."""
-import datetime as dt, json, os
+import datetime as dt, json, os, urllib.parse
 import push
 
 INCOME = {1: 200, 0: 100, -1: 50}      # clan treasury per war: win, draw, loss
@@ -27,7 +27,35 @@ def wars():
             if m.get("state") == "warEnded" and pl:
                 yield "%s|%s|%s" % (t.get("size"), m.get("id"), m.get("a")), m.get("endTime") or m.get("startTime"), pl, m
 
-def add(state, items, today=None):
+def norm(tag): return str(tag).upper().replace("#", "").replace("O", "0")
+
+def docs(base, name):                                   # every document of a collection, as {id: fields}
+    out, page = {}, ""
+    while True:
+        st, js = push._http("GET", "%s/%s?pageSize=300%s" % (base, name, "&pageToken=" + urllib.parse.quote(page) if page else ""))
+        if st != 200:
+            raise SystemExit("coins: read %s failed %s" % (name, st))
+        for d in js.get("documents", []):
+            out[d["name"].rsplit("/", 1)[1]] = {k: dec(v) for k, v in d.get("fields", {}).items()}
+        page = js.get("nextPageToken", "")
+        if not page:
+            return out
+
+def auction(state, bids, names, week):                  # last week's sealed bids: highest one that the treasury can pay wins
+    last, own, clans, sold = state.get("aw", 0), state.setdefault("own", {}), state.setdefault("t", {}), set()
+    for b in sorted(bids, key=lambda b: (-b["amt"], b["at"])):
+        tag, buyer = b["t"], names.get(b["c"])
+        seller = own.get(tag)
+        if not last < b["w"] < week or tag in sold or buyer not in clans or buyer == seller or clans[buyer]["b"] < b["amt"]:
+            continue
+        clans[buyer]["b"] -= b["amt"]
+        if seller in clans:
+            clans[seller]["b"] += b["amt"]               # transfer fee goes to the old club
+        own[tag] = buyer
+        sold.add(tag)
+    state["aw"] = week - 1
+
+def add(state, items, today=None, cfg={}):
     cut = ((today or dt.date.today()) - dt.timedelta(days=62)).isoformat()   # older wars are ignored, so "done" stays small
     done, people = {k for k in state.get("done", []) if k.rsplit("|", 1)[-1] >= cut}, state.setdefault("p", {})
     clans = state.setdefault("t", {})
@@ -52,16 +80,21 @@ def add(state, items, today=None):
                 if p is pl[side][0]:                  # match income once, before the salaries
                     inc = INCOME[(mine > theirs) - (mine < theirs)]
                     club["b"] += inc; club["i"] += inc
-            tag = str(p["t"]).upper().replace("#", "").replace("O", "0")
+            tag = norm(p["t"])
             bot = tag.startswith("B0T")               # bots never sign in: keep only their market price
             r = people.setdefault(tag, {"q": 20, "l": []} if bot else {"c": 0, "q": 20, "l": [], "w": 0, "a": 0, "s": 0, "f": 0})
             if club:
-                pay = min(SALARY, club["b"]) if att else 0
+                rate = cfg.get(m[side], {})
+                pay = min(rate.get("salary", SALARY), club["b"]) if att else 0
                 club["b"] -= pay; club["s"] += pay
                 if not bot:
-                    fine = min(r["c"], FINE * max(0, ATTACKS - len(att)))
+                    fine = min(r["c"], rate.get("fine", FINE) * max(0, ATTACKS - len(att)))
                     r["c"] += pay - fine; club["b"] += fine; club["f"] += fine
                     r["sal"] = r.get("sal", 0) + pay; r["fin"] = r.get("fin", 0) + fine
+            boss = clans.get(state.get("own", {}).get(tag))
+            if boss and att:                                  # contract: the owner club earns 10 a star
+                gain = 10 * sum(x[0] for x in att)
+                boss["b"] += gain; boss["i"] += gain
             if not att:
                 continue
             stars = sum(x[0] for x in att)
@@ -88,7 +121,12 @@ def main():
     if st not in (200, 404):                      # never overwrite the totals after a failed read
         raise SystemExit("coins: read failed %s" % st)
     old = {k: dec(v) for k, v in doc.get("fields", {}).items()}
-    new = add(json.loads(json.dumps(old)), wars())
+    base = url.rsplit("/", 2)[0]
+    names = {norm(x["tag"]): x["name"] for t in json.load(open("data.json", encoding="utf-8")).get("tournaments", []) for x in t.get("teams", []) if x.get("tag")}
+    cfg = {names[k]: v for k, v in docs(base, "mskClubCfg").items() if k in names}
+    new = add(json.loads(json.dumps(old)), wars(), cfg=cfg)
+    week = (int((dt.datetime.now(dt.timezone.utc).timestamp() + 19800) // 86400) + 3) // 7
+    auction(new, docs(base, "mskBids").values(), names, week)
     new.setdefault("p", {})
     if st == 404 or new != old:
         code, res = push._http("PATCH", url, {"fields": {k: enc(v) for k, v in new.items()}})
