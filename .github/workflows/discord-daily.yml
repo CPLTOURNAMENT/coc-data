@@ -1,0 +1,53 @@
+name: Discord daily messages
+# 10 messages a day, between 08:00 and 21:30 India time (times are in discord_daily.py > SLOTS).
+# Run by hand:  Actions > Discord daily messages > Run workflow > mode = preview (log only) or one (send 1 test message)
+on:
+  schedule:
+    - cron: "7,22,37,52 * * * *"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "preview = show today's 10 in the log, one = send 1 test message, empty = normal run"
+        required: false
+        default: ""
+permissions:
+  contents: write
+concurrency:
+  group: discord-daily
+  cancel-in-progress: false
+env:
+  PYTHONDONTWRITEBYTECODE: "1"
+jobs:
+  daily:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Send the next message
+        env:
+          DISCORD_DAILY_WEBHOOK_URL: ${{ secrets.DISCORD_DAILY_WEBHOOK_URL }}
+          DISCORD_TOURNAMENT_WEBHOOK_URL: ${{ secrets.DISCORD_TOURNAMENT_WEBHOOK_URL }}
+          SITE_URL: ${{ vars.SITE_URL }}
+          MODE: ${{ github.event.inputs.mode }}
+        run: |
+          case "$MODE" in
+            preview) python discord_daily.py --dry ;;
+            one)     python discord_daily.py --one ;;
+            *)       python discord_daily.py ;;
+          esac
+      - name: Remember what was sent
+        run: |
+          [ -e discord_daily_state.json ] || exit 0
+          git config user.name "tcpl-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add discord_daily_state.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Update Discord daily state"
+          for i in 1 2 3 4 5; do
+            git pull --rebase --autostash -X theirs && git push && exit 0
+            sleep 5
+          done
+          exit 1
