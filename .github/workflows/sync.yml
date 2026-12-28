@@ -97,6 +97,11 @@ jobs:
           WHATSAPP_CHANNEL_ID: ${{ secrets.WHATSAPP_CHANNEL_ID }}
           WEBHOOK_URL: ${{ secrets.WEBHOOK_URL }}
           SITE_URL: ${{ vars.SITE_URL }}
+      - name: MSK Coins (server side coins, prices, weekly mission stats)
+        continue-on-error: true
+        run: python coin_sync.py
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
       - name: Fantasy lock alert
         run: python fantasy_notify.py || true
         env:
