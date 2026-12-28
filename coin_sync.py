@@ -55,6 +55,39 @@ def auction(state, bids, names, week):                  # last week's sealed bid
         sold.add(tag)
     state["aw"] = week - 1
 
+def invest(state, reqs, names):                        # new investments go into the treasury; returns the documents to delete
+    seen, clans, inv, gone, keep = set(state.get("seen", [])), state.setdefault("t", {}), state.setdefault("inv", []), [], []
+    week_ago = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=7)).isoformat()[:19]
+    for i, d in reqs.items():
+        if d["kind"] == "ad" and d["at"][:19] < week_ago:
+            gone.append(i)
+        if d["kind"] != "invest":
+            continue
+        gone.append(i)
+        keep.append(i)
+        name = names.get(d["c"])
+        if i in seen or not name:
+            continue
+        clans.setdefault(name, {"b": 0, "i": 0, "s": 0, "f": 0})["b"] += d["amt"]
+        inv.append({"tag": d["tag"], "clan": name, "amt": d["amt"], "at": d["at"][:19]})
+    state["seen"] = keep
+    return gone
+
+def lend(state, reqs, names):                          # approved loans the treasury can pay; returns the requests to delete
+    clans, people, gone = state.setdefault("t", {}), state.setdefault("p", {}), []
+    for i, d in reqs.items():
+        name = names.get(d.get("c"))
+        if d.get("ok") != "True" and d.get("ok") is not True or name not in clans or d["tag"].startswith("B0T"):
+            continue
+        r = people.setdefault(d["tag"], {"c": 0, "q": 20, "l": [], "w": 0, "a": 0, "s": 0, "f": 0})
+        if not r.get("owe"):
+            if clans[name]["b"] < d["amt"]:
+                continue
+            clans[name]["b"] -= d["amt"]
+            r["c"] += d["amt"]; r["owe"] = d["amt"]; r["lc"] = name
+        gone.append(i)
+    return gone
+
 def add(state, items, today=None, cfg={}):
     cut = ((today or dt.date.today()) - dt.timedelta(days=62)).isoformat()   # older wars are ignored, so "done" stays small
     done, people = {k for k in state.get("done", []) if k.rsplit("|", 1)[-1] >= cut}, state.setdefault("p", {})
@@ -80,6 +113,14 @@ def add(state, items, today=None, cfg={}):
                 if p is pl[side][0]:                  # match income once, before the salaries
                     inc = INCOME[(mine > theirs) - (mine < theirs)]
                     club["b"] += inc; club["i"] += inc
+                    bonus = 1000 if m.get("stage") == "final" and mine > theirs else 0               # cup prize
+                    bonus += 100 if sum(x[0] == 3 for q in pl[side] for x in q.get("a") or []) >= 10 else 0   # sponsor target
+                    club["b"] += bonus; club["i"] += bonus
+                    for v in [v for v in state.get("inv", []) if v["clan"] == m[side] and str(m.get("startTime", ""))[:19] > v["at"]]:
+                        state["inv"].remove(v)                  # one war decides: win pays 1.5x, else it stays in the treasury
+                        if mine > theirs and v["tag"] in people:
+                            gain = min(v["amt"] * 3 // 2, club["b"])
+                            club["b"] -= gain; people[v["tag"]]["c"] += gain
             tag = norm(p["t"])
             bot = tag.startswith("B0T")               # bots never sign in: keep only their market price
             r = people.setdefault(tag, {"q": 20, "l": []} if bot else {"c": 0, "q": 20, "l": [], "w": 0, "a": 0, "s": 0, "f": 0})
@@ -91,6 +132,9 @@ def add(state, items, today=None, cfg={}):
                     fine = min(r["c"], rate.get("fine", FINE) * max(0, ATTACKS - len(att)))
                     r["c"] += pay - fine; club["b"] += fine; club["f"] += fine
                     r["sal"] = r.get("sal", 0) + pay; r["fin"] = r.get("fin", 0) + fine
+            if not bot and att and r.get("owe") and r.get("lc") in clans:       # loan: up to 30 back per war
+                back = max(0, min(r["owe"], r["c"], 30))
+                r["c"] -= back; r["owe"] -= back; clans[r["lc"]]["b"] += back
             boss = clans.get(state.get("own", {}).get(tag))
             if boss and att:                                  # contract: the owner club earns 10 a star
                 gain = 10 * sum(x[0] for x in att)
@@ -109,6 +153,11 @@ def add(state, items, today=None, cfg={}):
                 r["a"] += len(att)
                 r["s"] += sum(x[0] == 3 for x in att)
                 r["f"] += int(len(att) >= 2)
+        everyone = [p for x in "ab" for p in pl.get(x, []) if p.get("a")]
+        if everyone:                                            # man of the match
+            top = norm(max(everyone, key=lambda p: (sum(x[0] for x in p["a"]), sum(x[1] for x in p["a"] if len(x) > 1)))["t"])
+            if "c" in people.get(top, {}):
+                people[top]["c"] += 50
         done.add(key)
     state["done"] = sorted(done)
     return state
@@ -128,11 +177,18 @@ def main():
     week = (int((dt.datetime.now(dt.timezone.utc).timestamp() + 19800) // 86400) + 3) // 7
     auction(new, docs(base, "mskBids").values(), names, week)
     new.setdefault("p", {})
+    reqs = docs(base, "mskSpend")
+    gone = invest(new, reqs, names)
+    loans = lend(new, docs(base, "mskLoan"), names)
     if st == 404 or new != old:
         code, res = push._http("PATCH", url, {"fields": {k: enc(v) for k, v in new.items()}})
         if code != 200:
             raise SystemExit("coins: save failed %s %s" % (code, res.get("error", {}).get("message", "")))
         print("coins: saved")
+    for i in gone:                                        # only after the treasury is safely saved
+        push._http("DELETE", "%s/mskSpend/%s" % (base, i))
+    for i in loans:
+        push._http("DELETE", "%s/mskLoan/%s" % (base, i))
 
 if __name__ == "__main__":
     main()
