@@ -14,6 +14,8 @@ def _post(name, url, payload, headers=None, secret=""):
         with urllib.request.urlopen(req, timeout=25):
             return True
     except Exception as e:
+        if hasattr(e, "read"):                       # the service's own reason, e.g. "Forbidden: ..."
+            e = f"{e} {e.read().decode(errors='replace')[:300]}"
         print(f"  {name} failed:", str(e).replace(secret, "***") if secret else e)
         return False
 
