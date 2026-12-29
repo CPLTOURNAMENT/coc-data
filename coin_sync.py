@@ -76,10 +76,12 @@ def invest(state, reqs, names):                        # new investments go into
             gone.append(i)
         if d["kind"] != "invest":
             continue
+        name = names.get(d["c"])
+        if not name:                    # clan not in a tournament yet: the request waits, the paid coins are not lost
+            continue
         gone.append(i)
         keep.append(i)
-        name = names.get(d["c"])
-        if i in seen or not name:
+        if i in seen:
             continue
         clans.setdefault(name, {"b": 0, "i": 0, "s": 0, "f": 0})["b"] += d["amt"]
         inv.append({"tag": d["tag"], "clan": name, "amt": d["amt"], "at": d["at"][:19]})
