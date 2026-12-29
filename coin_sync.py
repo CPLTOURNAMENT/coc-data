@@ -3,7 +3,7 @@
 import datetime as dt, json, os, urllib.parse
 import push
 
-INCOME = {1: 200, 0: 100, -1: 50}      # clan treasury per war: win, draw, loss
+INCOME = {1: 30, 0: 20, -1: 10}        # clan treasury per war, times the war size: win, draw, loss (15v15 win = 450)
 SALARY, FINE, ATTACKS = 20, 10, 2     # salary per player who attacked, fine per missed attack
 HOUR = 3600000
 
@@ -37,7 +37,7 @@ def wars(data=None):
         for m in t.get("matches", []):
             pl = m.get("pl") or P.get(str(m.get("id")))
             if m.get("state") == "warEnded" and pl:
-                yield "%s|%s|%s" % (t.get("size"), m.get("id"), m.get("a")), m.get("endTime") or m.get("startTime"), pl, dict(m, bots=bots)
+                yield "%s|%s|%s" % (t.get("size"), m.get("id"), m.get("a")), m.get("endTime") or m.get("startTime"), pl, dict(m, bots=bots, size=t.get("size"))
 
 def raw(base, name):                                    # every document of a collection
     page = ""
@@ -127,7 +127,7 @@ def add(state, items, today=None, cfg={}):
             if name:
                 mine, theirs = (sa, sb) if side == "a" else (sb, sa)
                 club = clans.setdefault(name, {"b": 0, "i": 0, "s": 0, "f": 0})
-                inc = INCOME[(mine > theirs) - (mine < theirs)]                 # match income once, before the salaries
+                inc = INCOME[(mine > theirs) - (mine < theirs)] * int(m.get("size") or len(players))  # once, before the salaries
                 club["b"] += inc; club["i"] += inc
                 bonus = 1000 if m.get("stage") == "final" and mine > theirs else 0               # cup prize
                 bonus += 100 if sum(x[0] == 3 for q in players for x in q.get("a") or []) >= 10 else 0   # sponsor target
@@ -137,13 +137,15 @@ def add(state, items, today=None, cfg={}):
                     if mine > theirs and v["tag"] in people:
                         gain = min(v["amt"] * 3 // 2, club["b"])
                         club["b"] -= gain; people[v["tag"]]["c"] += gain
+            rate = cfg.get(name, {})
+            fought = sum(1 for p in players if p.get("a"))
+            each = min(rate.get("salary", SALARY), club["b"] // fought) if club and fought else 0   # a short treasury is shared equally
             for p in players:
                 tag, att = norm(p["t"]), p.get("a") or []
                 r = people.setdefault(tag, {"c": 0, "q": 20, "l": [], "w": 0, "a": 0, "s": 0, "f": 0})
                 if club:
                     r["k"] = name                               # the trade lock of this clan covers the player
-                    rate = cfg.get(name, {})
-                    pay = min(rate.get("salary", SALARY), club["b"]) if att else 0
+                    pay = each if att else 0
                     club["b"] -= pay; club["s"] += pay
                     fine = min(r["c"], rate.get("fine", FINE) * max(0, ATTACKS - len(att)))
                     r["c"] += pay - fine; club["b"] += fine; club["f"] += fine
