@@ -1,6 +1,7 @@
 """Clan details from the Clash of Clans API for every clan in a tournament: level, XP-level of each member, town hall, role.
 Writes clans.json (read by the site). It is used to check that a captain / vice captain is the clan leader or a co-leader,
 and to show the town hall mix on a clan page. Runs in the sync job, at most once an hour."""
+import re
 import datetime, json, os, urllib.parse
 import coc_sync as C
 import bots, hubsync
@@ -24,6 +25,16 @@ def tags():
     reg = [c["tag"].upper() for c in hubsync.fetch()]             # clans registered on the site
     base = sorted({t for t in out if t.startswith("#")})
     return base, [t for t in reg if t not in base]
+
+def vstate(old, tag, code, desc):
+    """Verified stays verified: the site lets a clan remove the code afterwards. Only the site's own code format counts."""
+    prev = (old.get("clans") or {}).get(tag.lstrip("#")) or {}
+    if not code:                                   # registrations not read in this run: keep what we knew
+        return {k: prev[k] for k in ("vok", "vc") if k in prev}
+    code = str(code).upper()
+    ok = bool(prev.get("vok")) and prev.get("vc", code) == code
+    ok = ok or (bool(re.fullmatch(r"MSK-[A-Z2-9]{6}", code)) and code in str(desc or "").upper())
+    return {"vok": ok, "vc": code}
 
 def main():
     old = {}
@@ -76,7 +87,7 @@ def main():
         clans[tag.lstrip("#")] = dict(name=c.get("name"), level=c.get("clanLevel"), points=c.get("clanPoints"), war=c.get("warWins"),
                                       cc=(((c.get("location") or {}).get("countryCode") or "").upper() if (c.get("location") or {}).get("isCountry") else ("INT" if c.get("location") else "")), country=(c.get("location") or {}).get("name", ""),
                                       badge=(c.get("badgeUrls") or {}).get("small", ""),
-                                      **({"vok": str(codes[tag.upper()]).upper() in str(c.get("description") or "").upper()} if tag.upper() in codes else {}),
+                                      **vstate(old, tag, codes.get(tag.upper()), c.get("description")),
                                       members=mem, leaders=[m["t"] for m in mem if m["r"] in ("leader", "coLeader")], at=now.isoformat(timespec="minutes"))
     new = dict(updated=now.isoformat(timespec="minutes"), clans=clans)
     strip = lambda d: {k: {a: b for a, b in v.items() if a != "at"} for k, v in (d or {}).items()}
