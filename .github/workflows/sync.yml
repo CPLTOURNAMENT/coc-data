@@ -84,6 +84,11 @@ jobs:
           COC_API_TOKEN: ${{ secrets.COC_API_TOKEN }}
       - name: Clan directory (Teams list)
         run: python directory.py || true
+      - name: Verified clans list for the Firebase rules (mskVok/all)
+        run: python vok_publish.py
+        continue-on-error: true
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
       - name: Count the fans' predictions
         run: python predictions_sync.py || true
       - name: Post new results to Discord / Telegram / phones (only if the secrets are set)
