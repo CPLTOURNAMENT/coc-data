@@ -1,10 +1,13 @@
 """Writes Firestore mskCoins: treasury and trade locks in mskCoins/all, coins / price / weekly war stats per player in mskCoins/p_<last tag letter>
 (one document can hold only 40,000 index entries). Bots get nothing. Wars are counted once, so coins survive the season reset."""
+import secrets
 import datetime as dt, json, os, urllib.parse
 import push
 
 INCOME = {1: 30, 0: 20, -1: 10}        # clan treasury per war, times the war size: win, draw, loss (15v15 win = 450)
 SALARY, FINE, ATTACKS = 20, 10, 2     # salary per player who attacked, fine per missed attack
+MAX_SALARY, REPAY, MAX_LOAN = 25, 50, 250
+BONUS, NEW_FROM = 250, "2027-01-01"     # accounts made from this day: 100 coins + 250 once; older ones keep 500 (also firestore.rules, economy.js)
 HOUR = 3600000
 
 def enc(v):
@@ -88,11 +91,177 @@ def invest(state, reqs, names):                        # new investments go into
     state["seen"] = keep
     return gone
 
+def shields(state, reqs):                              # Fine Shield bought: kept with its time until a later war has a miss
+    people, gone = state.setdefault("p", {}), []
+    for i, d in reqs.items():
+        if d["kind"] == "shield":
+            r = people.setdefault(d["tag"], {"c": 0, "q": 20, "l": [], "w": 0, "a": 0, "s": 0, "f": 0})
+            if d["at"][:19] not in r.setdefault("fs", []):
+                r["fs"].append(d["at"][:19])
+            gone.append(i)
+    return gone
+
+def games(state, reqs, items, now=None):     # Mystery Box and War Prediction: (finished requests, wallet items to give)
+    people, preds, done = state.setdefault("p", {}), state.setdefault("pred", []), state.setdefault("gd", [])
+    gone, grants, now = [], [], now or dt.datetime.now(dt.timezone.utc)
+    rec = lambda t: people.setdefault(t, {"c": 0, "q": 20, "l": [], "w": 0, "a": 0, "s": 0, "f": 0})
+    def pay(t, n):
+        rec(t)["b"] = rec(t).get("b", 0) + n
+    for i, d in reqs.items():
+        if d["kind"] not in ("box", "predict"):
+            continue
+        gone.append(i)
+        if i in done:
+            continue
+        done.append(i)
+        t, at = d["tag"], d["at"][:19]
+        if d["kind"] == "box":
+            r, day = rec(t), (dt.date.fromisoformat(at[:10]) - dt.date(1970, 1, 1)).days
+            week, roll = (day + 3) // 7, secrets.randbelow(100)
+            if r.get("box", {}).get("w") == week:
+                pay(t, 150)
+                continue
+            if roll < 40:
+                pay(t, 50); res = "50 coins back"
+            elif roll < 70:
+                r.setdefault("ds", []).append(at); res = "Double Star Ticket for your next war"
+            elif roll < 90:
+                grants.append((d["uid"], "glow_box_%d" % day)); res = "7-day Name Glow"
+            elif roll < 95 or r.get("rare"):
+                pay(t, 300); res = "Jackpot: 300 coins"
+            else:
+                r["rare"] = 1; grants.append((d["uid"], "rare")); res = "Jackpot: Rare Frame"
+            r["box"] = {"w": week, "res": res}
+        else:
+            x = d.get("text", "").split("~")            # war key ~ a or b ~ Man of the Match tag
+            try:
+                start = dt.datetime.fromisoformat(x[0].split("|")[3].replace("Z", "+00:00"))
+                ok = len(x) == 3 and at < (start - dt.timedelta(minutes=10)).astimezone(dt.timezone.utc).isoformat()[:19]
+            except (ValueError, IndexError):
+                ok = False
+            if ok and not any(p["t"] == t and p["k"] == x[0] for p in preds):
+                preds.append({"t": t, "k": x[0], "p": x[1], "m": norm(x[2])})
+            else:
+                pay(t, 50)                              # too late or a second one: money back
+    del done[:-300]
+    ended = {}
+    for key, when, pl, *w in items:
+        m = w[0] if w else {}
+        ended["%s|%s" % (key, m.get("startTime"))] = (m, pl)
+    old = (now - dt.timedelta(days=14)).isoformat()[:19]
+    for p in list(preds):
+        if p["k"] in ended:
+            m, pl = ended[p["k"]]
+            sa, sb = ((m.get(s + "Stars") or 0, m.get(s + "Pct") or 0) for s in "ab")
+            real = [q for s in "ab" if m.get(s) not in m.get("bots", ()) for q in pl.get(s, []) if q.get("a") and not isbot(q["t"])]
+            top = norm(max(real, key=lambda q: (sum(a[0] for a in q["a"]), sum(a[1] for a in q["a"] if len(a) > 1)))["t"]) if real else ""
+            if sa == sb:
+                pay(p["t"], 50)
+            elif p["p"] == ("a" if sa > sb else "b"):
+                pay(p["t"], 150 if p["m"] == top else 80)
+            preds.remove(p)
+        elif p["k"].split("|")[3][:19] < old:           # war never counted
+            pay(p["t"], 50); preds.remove(p)
+    return gone, grants
+
+def wargames(state, reqs, items, now=None):     # Bounty, War Dare, Pick-5: on the next war of the two clans
+    people, open_, done = state.setdefault("p", {}), state.setdefault("g5", []), state.setdefault("gd", [])
+    gone, now = [], now or dt.datetime.now(dt.timezone.utc)
+    rec = lambda t: people.setdefault(t, {"c": 0, "q": 20, "l": [], "w": 0, "a": 0, "s": 0, "f": 0})
+    def pay(t, n):
+        rec(t)["b"] = rec(t).get("b", 0) + n
+    for i, d in reqs.items():
+        k = d["kind"]
+        if k not in ("bounty", "dare", "pick5"):
+            continue
+        gone.append(i)
+        if i in done:
+            continue
+        done.append(i)
+        t, n, at = d["tag"], int(d["amt"]), d["at"][:19]
+        war, _, arg = d.get("text", "").partition("~")
+        clans = sorted(war.split("|"))
+        week = ((dt.date.fromisoformat(at[:10]) - dt.date(1970, 1, 1)).days + 3) // 7
+        bw = rec(t).get("bw") or [week, 0]
+        full = k == "bounty" and bw[0] == week and bw[1] >= 2                     # 2 bounties a week
+        if len(clans) != 2 or full or any(e["t"] == t and e["k"] == k and e["w"] == clans and (k != "dare" or e["g"] == arg) for e in open_):
+            pay(t, n)                                                            # over the limit: money back
+            continue
+        if k == "bounty":
+            rec(t)["bw"] = [week, (bw[1] if bw[0] == week else 0) + 1]
+        open_.append({"t": t, "k": k, "w": clans, "g": arg, "n": n, "at": at})
+    ended = []
+    for key, when, pl, *w in items:
+        m = w[0] if w else {}
+        ended.append((str(m.get("startTime"))[:19], sorted([str(m.get("a")), str(m.get("b"))]), m, pl))
+    ended.sort(key=lambda x: x[0])
+    picks = {}
+    for e in list(open_):
+        at = dt.datetime.fromisoformat(e["at"])
+        lo, hi = (at + dt.timedelta(minutes=15)).isoformat()[:19], (at + dt.timedelta(days=5)).isoformat()[:19]
+        hit = next((x for x in ended if x[1] == e["w"] and lo <= x[0] < hi), None)
+        if not hit:
+            if e["at"] < (now - dt.timedelta(days=14)).isoformat()[:19]:
+                pay(e["t"], e["n"]); open_.remove(e)
+            continue
+        start, _, m, pl = hit
+        open_.remove(e)
+        real = {x: [] if m.get(x) in m.get("bots", ()) else [q for q in pl.get(x, []) if not isbot(q["t"])] for x in "ab"}
+        if e["k"] == "pick5":
+            picks.setdefault((start, tuple(e["w"])), (real, []))[1].append(e)
+            continue
+        side = next((x for x in "ab" for q in real[x] if norm(q["t"]) == e["t"]), None)
+        if not side:                                                             # not in this war
+            pay(e["t"], e["n"])
+            continue
+        me = next(q for q in real[side] if norm(q["t"]) == e["t"])
+        bases = {q.get("p") for q in real["b" if side == "a" else "a"]}          # real enemy bases only
+        shots = lambda q: [(a[0], x[0], x[2]) for a, x in zip(q.get("a") or [], q.get("d") or [])]     # stars, base, order
+        if e["k"] == "dare":
+            mine = shots(me)
+            if e["g"] == "perfect" and len(mine) >= 2 and all(s == 3 and b in bases for s, b, _ in mine):
+                pay(e["t"], 220)
+            elif e["g"] == "clutch" and any(s == 3 and b in bases and b <= 3 for s, b, _ in mine):
+                pay(e["t"], 180)
+            continue
+        base = int(e["g"]) if e["g"].isdigit() else 0
+        if base not in bases:
+            pay(e["t"], e["n"])
+            continue
+        hits = [(o, norm(q["t"])) for q in real[side] for s, b, o in shots(q) if s == 3 and b == base]
+        pay(*((min(hits)[1], e["n"]) if hits else (e["t"], e["n"] * 80 // 100)))
+    for real, entries in picks.values():
+        side = {norm(q["t"]): x for x in "ab" for q in real[x]}
+        pts = {norm(q["t"]): sum([0, 10, 25, 50][a[0]] + (5 if a[0] == 2 and a[1] >= 90 else 0) for a in q.get("a") or [])
+               - 20 * max(0, ATTACKS - len(q.get("a") or [])) for x in "ab" for q in real[x]}
+        ranked = []
+        for e in entries:
+            tags = e["g"].split(",")                                             # captain, vice, three more
+            if len(set(tags)) == len(tags) == 5 and all(x in side for x in tags) and all(sum(side[x] == s for x in tags) <= 3 for s in "ab"):
+                ranked.append((sum(pts[x] * f for x, f in zip(tags, (2, 1.5, 1, 1, 1))), e))
+            else:
+                pay(e["t"], e["n"])
+        if len(ranked) < 4:
+            for _, e in ranked:
+                pay(e["t"], e["n"])
+            continue
+        ranked.sort(key=lambda x: -x[0])
+        pot, i = sum(e["n"] for _, e in ranked) * 90 // 100, 0
+        while i < 3:
+            tied = [e for score, e in ranked if score == ranked[i][0]]
+            for e in tied:
+                pay(e["t"], pot * sum((50, 30, 20)[i:i + len(tied)]) // 100 // len(tied))
+            i += len(tied)
+    del done[:-300]
+    return gone
+
 def lend(state, reqs, names):                          # approved loans the treasury can pay; returns the requests to delete
     clans, people, gone = state.setdefault("t", {}), state.setdefault("p", {}), []
     for i, d in reqs.items():
         name = names.get(d.get("c"))
         if d.get("ok") != "True" and d.get("ok") is not True or name not in clans or d["tag"].startswith("B0T"):
+            continue
+        if d["amt"] > MAX_LOAN:
             continue
         r = people.setdefault(d["tag"], {"c": 0, "q": 20, "l": [], "w": 0, "a": 0, "s": 0, "f": 0})
         if not r.get("owe"):
@@ -114,7 +283,7 @@ def add(state, items, today=None, cfg={}):
         if key in done or str(when)[:10] < cut:
             continue
         ts = dt.datetime.fromisoformat(str(when).replace("Z", "+00:00")).timestamp()
-        week = (int((ts + 19800) // 86400) + 3) // 7
+        week = (int(ts // 86400) + 3) // 7
         m = war[0] if war else {}
         sides = {}
         for x in "ab":
@@ -136,42 +305,52 @@ def add(state, items, today=None, cfg={}):
                 club["b"] += bonus; club["i"] += bonus
                 for v in [v for v in state.get("inv", []) if v["clan"] == name and str(m.get("startTime", ""))[:19] > v["at"]]:
                     state["inv"].remove(v)                  # one war decides: win pays 1.5x, else it stays in the treasury
-                    if mine > theirs and v["tag"] in people:
+                    if mine > theirs:
+                        people.setdefault(v["tag"], {"c": 0, "q": 20, "l": [], "w": 0, "a": 0, "s": 0, "f": 0})   # a win always pays
                         gain = min(v["amt"] * 3 // 2, club["b"])
                         club["b"] -= gain; people[v["tag"]]["c"] += gain
             rate = cfg.get(name, {})
             fought = sum(1 for p in players if p.get("a"))
-            each = min(rate.get("salary", SALARY), club["b"] // fought) if club and fought else 0   # a short treasury is shared equally
+            each = min(rate.get("salary", SALARY), MAX_SALARY, club["b"] // fought) if club and fought else 0   # a short treasury is shared equally
             for p in players:
                 tag, att = norm(p["t"]), p.get("a") or []
                 r = people.setdefault(tag, {"c": 0, "q": 20, "l": [], "w": 0, "a": 0, "s": 0, "f": 0})
+                missed = max(0, ATTACKS - len(att))
+                fs = next((x for x in r.get("fs", []) if x < str(m.get("startTime") or when)[:19]), None) if missed else None   # only shields bought before the war
+                if fs:
+                    r["fs"].remove(fs)
                 if club:
                     r["k"] = name                               # the trade lock of this clan covers the player
                     pay = each if att else 0
                     club["b"] -= pay; club["s"] += pay
-                    fine = min(r["c"], rate.get("fine", FINE) * max(0, ATTACKS - len(att)))
+                    fine = min(r["c"], rate.get("fine", FINE) * (missed - bool(fs)))
                     r["c"] += pay - fine; club["b"] += fine; club["f"] += fine
                     r["sal"] = r.get("sal", 0) + pay; r["fin"] = r.get("fin", 0) + fine
                 if att and r.get("owe") and r.get("lc") in clans:       # loan: up to 30 back per war
-                    back = max(0, min(r["owe"], r["c"], 30))
+                    back = max(0, min(r["owe"], r["c"], REPAY))
                     r["c"] -= back; r["owe"] -= back; clans[r["lc"]]["b"] += back
                 boss = clans.get(state.get("own", {}).get(tag))
                 if boss and att:                                  # contract: the owner club earns 10 a star
                     gain = 10 * sum(x[0] for x in att)
                     boss["b"] += gain; boss["i"] += gain
+                stars = sum(x[0] for x in att)
+                if att or not fs:                                  # a missed attack counts as 0 stars, unless a Fine Shield covers it
+                    r["l"] = (r["l"] + [stars / (ATTACKS - bool(fs))])[-3:]
+                    r["q"] = int(20 + 40 * sum(r["l"]) / len(r["l"]) + 0.5)
                 if not att:
                     continue
-                stars = sum(x[0] for x in att)
-                r["l"] = (r["l"] + [stars / len(att)])[-3:]
-                r["q"] = int(20 + 40 * sum(r["l"]) / len(r["l"]) + 0.5)
-                r["c"] += 10 * (len(att) + stars)
+                ds = next((x for x in r.get("ds", []) if x < str(m.get("startTime") or when)[:19]), None)   # Double Star Ticket
+                if ds:
+                    r["ds"].remove(ds)
+                r["c"] += 10 * (len(att) + stars * (2 if ds else 1))
                 if week > r["w"]:
-                    r.update(w=week, a=0, s=0, f=0)
+                    r.update(w=week, a=0, s=0, f=0, two=0)
                 if week == r["w"]:
                     r["a"] += len(att)
+                    r["two"] = r.get("two", 0) + sum(x[0] >= 2 for x in att)     # for a rerolled mission
                     r["s"] += sum(x[0] == 3 for x in att)
                     r["f"] += int(len(att) >= 2)
-        everyone = [p for x in "ab" for p in pl.get(x, []) if p.get("a")]
+        everyone = [p for players in sides.values() for p in players if p.get("a")]     # real players only
         if everyone:                                            # man of the match
             top = norm(max(everyone, key=lambda p: (sum(x[0] for x in p["a"]), sum(x[1] for x in p["a"] if len(x) > 1)))["t"])
             if "c" in people.get(top, {}):
@@ -179,6 +358,20 @@ def add(state, items, today=None, cfg={}):
         done.add(key)
     state["done"] = sorted(done)
     return state
+
+def join_bonus(state, verified, user):     # once per tag: clan approved + tag proved with the API token
+    people = state.setdefault("p", {})
+    for tag, v in verified.items():
+        if isbot(tag) or people.get(tag, {}).get("join"):
+            continue
+        u = user(v.get("uid", ""))
+        lead = u.get("role") in ("captain", "vice")
+        if not (lead or u.get("chatOk") is True) or norm(u.get("playerTag" if lead else "chatTag", "")) != tag:
+            continue
+        r = people.setdefault(tag, {"c": 0, "q": 20, "l": [], "w": 0, "a": 0, "s": 0, "f": 0})
+        r["join"] = 1
+        if str(u.get("createdAt", ""))[:10] >= NEW_FROM:
+            r["b"] = BONUS                   # kept apart from "c", so fines never touch it
 
 def millis(s): return int(dt.datetime.fromisoformat(str(s).replace("Z", "+00:00")).timestamp() * 1000)
 
@@ -284,12 +477,22 @@ def main():
     names = {norm(x["tag"]): x["name"] for t in tours for x in t.get("teams", []) if x.get("tag") and not x.get("bot") and not isbot(x["tag"])}
     purge(new, set().union(*[botnames(t) for t in tours]) - set(names.values()))
     cfg = {names[k]: v for k, v in docs(root, "mskClubCfg").items() if k in names}
+    reqs = docs(root, "mskSpend")
+    used = shields(new, reqs)                             # before the wars are counted
     add(new, wars(data), cfg=cfg)
     now = dt.datetime.now(dt.timezone.utc).timestamp()
-    auction(new, docs(root, "mskBids").values(), names, (int((now + 19800) // 86400) + 3) // 7)
-    reqs = docs(root, "mskSpend")
-    gone = invest(new, reqs, names)
+    auction(new, docs(root, "mskBids").values(), names, (int(now // 86400) + 3) // 7)
+    gone = invest(new, reqs, names) + used
+    played, grants = games(new, reqs, list(wars(data)))
+    gone += played + wargames(new, reqs, list(wars(data)))
     loans = lend(new, docs(root, "mskLoan"), names)
+    join_bonus(new, docs(root, "mskVerified"), lambda uid: fields(push._http("GET", "%s/users/%s" % (root, uid))[1]))
+    new["max"] = {}                                       # invest limit per clan: war size x 20, at most 500
+    for t in tours:
+        for x in t.get("teams", []):
+            if x.get("tag") and not x.get("bot"):
+                k = norm(x["tag"])
+                new["max"][k] = max(new["max"].get(k, 0), min(500, 20 * int(t.get("size") or 5)))
     new["lock"] = locks(data, new["p"], int(now * 1000))
     packed = pack(new)
     for i in stored:
@@ -297,6 +500,8 @@ def main():
             packed.setdefault(i, {"p": {}})
     writes = [{"update": {"name": "%s/mskCoins/%s" % (path, i), "fields": {k: enc(v) for k, v in d.items()}}}
               for i, d in packed.items() if stored.get(i) != d]
+    writes += [{"transform": {"document": "%s/mskWallets/%s" % (path, u), "fieldTransforms": [
+        {"fieldPath": "items", "appendMissingElements": {"values": [{"stringValue": item}]}}]}} for u, item in grants]
     if writes:
         commit(root, writes)
         print("coins: saved %d documents, %d real players" % (len(writes), len(new["p"])))
