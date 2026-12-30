@@ -1,5 +1,5 @@
 """Writes Firestore mskCoins: treasury and trade locks in mskCoins/all, coins / price / weekly war stats per player in mskCoins/p_<last tag letter>
-(one document can hold only 40,000 index entries). Bots get nothing. Wars are counted once, so coins survive the season reset."""
+(one document can hold only 40,000 index entries). Bots get nothing. Wars are counted once. Every 60 days the MSK season ends and part of the coins go (season_step)."""
 import secrets
 import datetime as dt, json, os, urllib.parse
 import push
@@ -8,7 +8,10 @@ INCOME = {1: 30, 0: 20, -1: 10}        # clan treasury per war, times the war si
 SALARY, FINE, ATTACKS = 20, 10, 2     # salary per player who attacked, fine per missed attack
 MAX_SALARY, REPAY, MAX_LOAN = 25, 50, 250
 BONUS, NEW_FROM = 250, "2027-01-01"     # accounts made from this day: 100 coins + 250 once; older ones keep 500 (also firestore.rules, economy.js)
-HOUR = 3600000
+HOUR, DAY = 3600000, 86400000
+CLUB_SHOP = {"boost": 500, "theme": 600, "slot": 200}   # the captain buys these with treasury coins (also economy.js)
+SEASON_DAYS, KEEP_WALLET, KEEP_TREASURY = 60, 1000, 2500   # season reset: half is kept, never more than this
+IDLE_DAYS = 14                                             # no attack for this long: share price -10%
 
 def enc(v):
     if isinstance(v, dict): return {"mapValue": {"fields": {k: enc(x) for k, x in v.items()}}}
@@ -184,7 +187,9 @@ def wargames(state, reqs, items, now=None):     # Bounty, War Dare, Pick-5: on t
         week = ((dt.date.fromisoformat(at[:10]) - dt.date(1970, 1, 1)).days + 3) // 7
         bw = rec(t).get("bw") or [week, 0]
         full = k == "bounty" and bw[0] == week and bw[1] >= 2                     # 2 bounties a week
-        if len(clans) != 2 or full or any(e["t"] == t and e["k"] == k and e["w"] == clans and (k != "dare" or e["g"] == arg) for e in open_):
+        extra = k == "bounty" and any(c.get("slot", {}).get("c") == d.get("c") and c["slot"]["w"] == clans for c in state.get("t", {}).values())
+        same = sum(e["t"] == t and e["k"] == k and e["w"] == clans and (k != "dare" or e["g"] == arg) for e in open_)
+        if len(clans) != 2 or full or same >= (2 if extra else 1):              # Extra Bounty Slot: 2 on that war
             pay(t, n)                                                            # over the limit: money back
             continue
         if k == "bounty":
@@ -312,6 +317,7 @@ def add(state, items, today=None, cfg={}):
             rate = cfg.get(name, {})
             fought = sum(1 for p in players if p.get("a"))
             each = min(rate.get("salary", SALARY), MAX_SALARY, club["b"] // fought) if club and fought else 0   # a short treasury is shared equally
+            boost = bool(club and club.get("boost") and str(m.get("startTime") or when)[:19] > club["boost"])   # War Booster: this war only
             for p in players:
                 tag, att = norm(p["t"]), p.get("a") or []
                 r = people.setdefault(tag, {"c": 0, "q": 20, "l": [], "w": 0, "a": 0, "s": 0, "f": 0})
@@ -337,12 +343,16 @@ def add(state, items, today=None, cfg={}):
                 if att or not fs:                                  # a missed attack counts as 0 stars, unless a Fine Shield covers it
                     r["l"] = (r["l"] + [stars / (ATTACKS - bool(fs))])[-3:]
                     r["q"] = int(20 + 40 * sum(r["l"]) / len(r["l"]) + 0.5)
+                    if r.get("idle") and not att:                  # still away: the 10% stays off
+                        r["q"] = max(20, r["q"] * 9 // 10)
                 if not att:
                     continue
-                ds = next((x for x in r.get("ds", []) if x < str(m.get("startTime") or when)[:19]), None)   # Double Star Ticket
+                r["la"] = max(r.get("la", ""), str(when)[:10])
+                r.pop("idle", None)
+                ds = None if boost else next((x for x in r.get("ds", []) if x < str(m.get("startTime") or when)[:19]), None)   # Double Star Ticket, kept when the booster already doubles
                 if ds:
                     r["ds"].remove(ds)
-                r["c"] += 10 * (len(att) + stars * (2 if ds else 1))
+                r["c"] += 10 * (len(att) + stars * (2 if boost or ds else 1))
                 if week > r["w"]:
                     r.update(w=week, a=0, s=0, f=0, two=0)
                 if week == r["w"]:
@@ -350,6 +360,8 @@ def add(state, items, today=None, cfg={}):
                     r["two"] = r.get("two", 0) + sum(x[0] >= 2 for x in att)     # for a rerolled mission
                     r["s"] += sum(x[0] == 3 for x in att)
                     r["f"] += int(len(att) >= 2)
+            if boost:
+                del club["boost"]
         everyone = [p for players in sides.values() for p in players if p.get("a")]     # real players only
         if everyone:                                            # man of the match
             top = norm(max(everyone, key=lambda p: (sum(x[0] for x in p["a"]), sum(x[1] for x in p["a"] if len(x) > 1)))["t"])
@@ -427,6 +439,132 @@ def purge(state, bots):             # takes away whatever bots got before this v
     state["t"] = {k: v for k, v in state.get("t", {}).items() if k not in bots}
     state["own"] = {k: v for k, v in state.get("own", {}).items() if not isbot(k) and v not in bots}
 
+def new_record(): return {"c": 0, "q": 20, "l": [], "w": 0, "a": 0, "s": 0, "f": 0}
+
+def season_start(state, now):        # season 1 starts the first day this code runs; economy.js and the rules read "next"
+    if "season" not in state:
+        state["season"] = {"n": 1, "next": (int(now.timestamp() // 86400) + SEASON_DAYS) * DAY}
+
+def club_shop(state, reqs, names, now):      # treasury purchases; returns the requests to delete
+    clans, done, gone, ms = state.setdefault("t", {}), state.setdefault("cs", []), [], int(now.timestamp() * 1000)
+    for i, d in sorted(reqs.items(), key=lambda x: str(x[1].get("at"))):
+        gone.append(i)
+        key = "%s|%s" % (i, d.get("at"))
+        if key in done:                      # the delete failed last time: never charge twice
+            continue
+        done.append(key)
+        item, name = d.get("item"), names.get(norm(d.get("c", "")))
+        club, pair = clans.get(name), sorted(str(d.get("w", "")).split("|"))
+        if not club or item not in CLUB_SHOP or item == "slot" and (len(pair) != 2 or name not in pair):
+            continue
+        busy = club.get("theme", [0, 0])[1] > ms if item == "theme" else bool(club.get(item))
+        if busy or club["b"] < CLUB_SHOP[item]:
+            continue
+        club["b"] -= CLUB_SHOP[item]
+        at = str(d.get("at", ""))[:19]
+        club[item] = [ms, ms + 7 * DAY] if item == "theme" else at if item == "boost" else {"w": pair, "c": d["c"], "at": at}
+    del done[:-100]
+    return gone
+
+def expire(state, items, now):       # a bounty slot ends once its war is counted, or after 14 days
+    ended = [(str(m.get("startTime"))[:19], sorted([str(m.get("a")), str(m.get("b"))])) for _, _, _, *w in items for m in w]
+    old = (now - dt.timedelta(days=14)).isoformat()[:19]
+    for club in state.get("t", {}).values():
+        s = club.get("slot")
+        if s and (s["at"] < old or any(w == s["w"] and start > s["at"] for start, w in ended)):
+            del club["slot"]
+
+def idle(state, today):              # no attack for 14 days: share price -10%, once, never under 20
+    old = (today - dt.timedelta(days=IDLE_DAYS)).isoformat()
+    for r in state.get("p", {}).values():
+        if r.setdefault("la", today.isoformat()) <= old and not r.get("idle"):
+            r["idle"] = 1
+            r["q"] = max(20, r.get("q", 20) * 9 // 10)
+
+def owners(verified, users):         # the one tag whose war coins show in each account's wallet
+    own = {}
+    for tag, v in sorted(verified.items()):
+        u = users.get(v.get("uid"))
+        if u is None:
+            continue
+        cur = norm(u.get("playerTag" if u.get("role") in ("captain", "vice") else "chatTag", ""))
+        if v["uid"] not in own or tag == cur:
+            own[v["uid"]] = tag
+    return own
+
+def season_begin(state, owned, now):     # reset day, first half: investments, treasuries and coins nobody has claimed
+    se, ms = state["season"], int(now.timestamp() * 1000)
+    while se["next"] <= ms:
+        se["next"] += SEASON_DAYS * DAY
+    se["n"] += 1
+    people, clans = state.setdefault("p", {}), state.setdefault("t", {})
+    for v in state.get("inv", []):       # an open investment goes back first, so it cannot hide coins from the cut
+        club = clans.setdefault(v["clan"], {"b": 0, "i": 0, "s": 0, "f": 0})
+        back = max(0, min(v["amt"], club["b"]))
+        club["b"] -= back
+        people.setdefault(v["tag"], new_record())["c"] += back
+    state["inv"] = []
+    for club in clans.values():
+        club["b"] = min(max(club["b"], 0) // 2, KEEP_TREASURY)
+    for tag, r in people.items():
+        if tag not in owned:
+            r["c"], r["b"] = min((r.get("c", 0) + r.get("b", 0)) // 2, KEEP_WALLET), 0
+
+def cut_wallet(wallet, user, record, people):    # one account: sell every share, keep half. Returns the new "delta"
+    base = 100 if str(user.get("createdAt", ""))[:10] >= NEW_FROM else 500     # same as firestore.rules
+    sale = 0
+    for tag, n in wallet.get("shares", {}).items():
+        q = people.get(tag, {}).get("q", 0)
+        sale += n * (q + (-q // 20))                     # price minus the 5% fee (rounded up)
+    earned = record.get("c", 0) + record.get("b", 0) if record else 0
+    keep = max(0, min((base + earned + wallet.get("delta", 0) + sale) // 2, KEEP_WALLET))
+    war = max(0, keep - base) if record is not None else 0
+    if record is not None:
+        record["c"], record["b"] = war, 0
+    return keep - base - war
+
+def changed(path, stored, state):    # writes for the mskCoins documents that differ; "stored" is brought up to date
+    packed, writes = pack(state), []
+    for i in stored:
+        if i.startswith("p_"):
+            packed.setdefault(i, {"p": {}})
+    for i, d in packed.items():
+        if stored.get(i) != d:
+            writes.append({"update": {"name": "%s/mskCoins/%s" % (path, i), "fields": {k: enc(v) for k, v in d.items()}}})
+            stored[i] = json.loads(json.dumps(d))
+    return writes
+
+def season_step(root, path, now, due):    # 60 day reset. mskReset/todo keeps the accounts still to do, so none is cut twice
+    todo, users = docs(root, "mskReset").get("todo", {}), None
+    if not todo.get("u") and now.timestamp() * 1000 < due:
+        return
+    stored = docs(root, "mskCoins")
+    state = unpack(json.loads(json.dumps(stored)))
+    def save(writes):
+        commit(root, writes + changed(path, stored, state)
+               + [{"update": {"name": "%s/mskReset/todo" % path, "fields": {k: enc(v) for k, v in todo.items()}}}])
+    if not todo.get("u"):
+        users = docs(root, "users")
+        own = owners(docs(root, "mskVerified"), users)
+        season_begin(state, set(own.values()), now)
+        todo = {"u": sorted(users), "own": own}
+        save([])
+        print("coins: season %d started, %d accounts to cut" % (state["season"]["n"], len(users)))
+    users = docs(root, "users") if users is None else users
+    while todo["u"]:
+        batch, todo["u"] = todo["u"][:200], todo["u"][200:]
+        wallets = {d["name"].rsplit("/", 1)[1]: d for d in raw(root, "mskWallets")}
+        writes = []
+        for uid in batch:
+            doc, tag = wallets.get(uid), todo.get("own", {}).get(uid)
+            record = state["p"].setdefault(tag, new_record()) if tag else None
+            delta = cut_wallet(fields(doc) if doc else {}, users.get(uid, {}), record, state["p"])
+            if doc or delta:
+                writes.append({"update": {"name": "%s/mskWallets/%s" % (path, uid), "fields": {"delta": enc(delta), "shares": enc({})}},
+                               "updateMask": {"fieldPaths": ["delta", "shares"]},      # a wallet used meanwhile: all fails, next run retries
+                               "currentDocument": {"updateTime": doc["updateTime"]} if doc else {"exists": False}})
+        save(writes)
+
 def shard(tag): return "p_" + (tag[-1] if tag[-1].isalnum() else "_")
 
 def unpack(stored):                 # the mskCoins documents as one state (also reads the old single-document form)
@@ -478,13 +616,19 @@ def main():
     purge(new, set().union(*[botnames(t) for t in tours]) - set(names.values()))
     cfg = {names[k]: v for k, v in docs(root, "mskClubCfg").items() if k in names}
     reqs = docs(root, "mskSpend")
+    asks = docs(root, "mskClubShop")                      # read after mskSpend: a slot bought before a bounty is always seen
+    utc = dt.datetime.now(dt.timezone.utc)
+    season_start(new, utc)
     used = shields(new, reqs)                             # before the wars are counted
+    bought = club_shop(new, asks, names, utc)             # also before: a War Booster reaches the next war
     add(new, wars(data), cfg=cfg)
     now = dt.datetime.now(dt.timezone.utc).timestamp()
     auction(new, docs(root, "mskBids").values(), names, (int(now // 86400) + 3) // 7)
     gone = invest(new, reqs, names) + used
     played, grants = games(new, reqs, list(wars(data)))
     gone += played + wargames(new, reqs, list(wars(data)))
+    expire(new, list(wars(data)), utc)
+    idle(new, utc.date())
     loans = lend(new, docs(root, "mskLoan"), names)
     join_bonus(new, docs(root, "mskVerified"), lambda uid: fields(push._http("GET", "%s/users/%s" % (root, uid))[1]))
     new["max"] = {}                                       # invest limit per clan: war size x 20, at most 500
@@ -494,12 +638,11 @@ def main():
                 k = norm(x["tag"])
                 new["max"][k] = max(new["max"].get(k, 0), min(500, 20 * int(t.get("size") or 5)))
     new["lock"] = locks(data, new["p"], int(now * 1000))
-    packed = pack(new)
-    for i in stored:
-        if i.startswith("p_"):
-            packed.setdefault(i, {"p": {}})
-    writes = [{"update": {"name": "%s/mskCoins/%s" % (path, i), "fields": {k: enc(v) for k, v in d.items()}}}
-              for i, d in packed.items() if stored.get(i) != d]
+    themes = lambda s: {n: c["theme"] for n, c in s.get("t", {}).items() if c.get("theme")}
+    painted = themes(stored.get("all", {}))
+    writes = changed(path, stored, new)
+    if themes(new) != painted:                            # public copy: war pages are open to everyone
+        writes.append({"update": {"name": "%s/mskLooks/themes" % path, "fields": {"t": enc(themes(new))}}})
     writes += [{"transform": {"document": "%s/mskWallets/%s" % (path, u), "fieldTransforms": [
         {"fieldPath": "items", "appendMissingElements": {"values": [{"stringValue": item}]}}]}} for u, item in grants]
     if writes:
@@ -509,6 +652,9 @@ def main():
         push._http("DELETE", "%s/mskSpend/%s" % (root, i))
     for i in loans:
         push._http("DELETE", "%s/mskLoan/%s" % (root, i))
+    for i in bought:
+        push._http("DELETE", "%s/mskClubShop/%s" % (root, i))
+    season_step(root, path, utc, new["season"]["next"])
 
 if __name__ == "__main__":
     main()
