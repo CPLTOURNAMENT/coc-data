@@ -8,7 +8,10 @@ INCOME = {1: 30, 0: 20, -1: 10}        # clan treasury per war, times the war si
 SALARY, FINE, ATTACKS = 20, 10, 2     # salary per player who attacked, fine per missed attack
 MAX_SALARY, REPAY, MAX_LOAN = 25, 50, 250
 BONUS, NEW_FROM = 250, "2027-01-01"     # accounts made from this day: 100 coins + 250 once; older ones keep 500 (also firestore.rules, economy.js)
-HOUR = 3600000
+HOUR, DAY = 3600000, 86400000
+CLUB_SHOP = {"boost": 500, "theme": 600, "slot": 200}   # the captain buys these with treasury coins (also economy.js)
+SEASON_DAYS = 60                                           # only times the Season Store: coins are never reset
+IDLE_DAYS = 14                                             # no attack for this long: share price -10%
 
 def enc(v):
     if isinstance(v, dict): return {"mapValue": {"fields": {k: enc(x) for k, x in v.items()}}}
@@ -164,43 +167,7 @@ def games(state, reqs, items, now=None):     # Mystery Box and War Prediction: (
             pay(p["t"], 50); preds.remove(p)
     return gone, grants
 
-def treasury(state, reqs, names):                 # Treasury Shop: the captain buys with clan coins
-    done = state.setdefault("gd", [])
-    for i, d in reqs.items():
-        club = state.setdefault("t", {}).get(names.get(d.get("c")))
-        cost = {"booster": 500, "slot": 200}.get(d.get("item"), 0)
-        if i not in done and club and cost and club.get("b", 0) >= cost:
-            club["b"] -= cost
-            club["boost" if d["item"] == "booster" else "slot"] = d["at"][:19]
-            if d["item"] == "booster":
-                club.pop("bw", None)
-        done.append(i)
-    return list(reqs)
-
-def idle(state, today):                           # 14 days without an attack: price -10% once, never under 20
-    for r in state.get("p", {}).values():
-        if today - r.setdefault("last", today) >= 14 and not r.get("drop"):
-            r["q"], r["drop"] = max(20, r.get("q", 20) * 9 // 10), 1
-
-def season(state, today, wallets, owners):        # every 60 days; owners: {uid: (start coins, verified tag)}
-    if today < state.setdefault("season", today + 60):
-        return []
-    people, out, used = state.setdefault("p", {}), [], set()
-    for uid, (base, tag) in owners.items():
-        w, r = wallets.get(uid, {}), people.get(tag, {})
-        own = r.get("c", 0) + r.get("b", 0)
-        sold = sum(n * people.get(t, {}).get("q", 20) * 95 // 100 for t, n in (w.get("shares") or {}).items())   # shares are sold first
-        out.append((uid, max(0, min((base + own + w.get("delta", 0) + sold) // 2, 1000)) - base - own))
-        used.add(tag)
-    for t, r in people.items():                   # coins still waiting for their owner
-        if t not in used:
-            r["c"], r["b"] = min((r.get("c", 0) + r.get("b", 0)) // 2, 1000), 0
-    for club in state.get("t", {}).values():
-        club["b"] = min(club.get("b", 0) // 2, 2500)
-    state["season"] = today + 60
-    return out
-
-def wargames(state, reqs, items, now=None, slots=()):     # Bounty, War Dare, Pick-5: on the next war of the two clans
+def wargames(state, reqs, items, now=None):     # Bounty, War Dare, Pick-5: on the next war of the two clans
     people, open_, done = state.setdefault("p", {}), state.setdefault("g5", []), state.setdefault("gd", [])
     gone, now = [], now or dt.datetime.now(dt.timezone.utc)
     rec = lambda t: people.setdefault(t, {"c": 0, "q": 20, "l": [], "w": 0, "a": 0, "s": 0, "f": 0})
@@ -220,7 +187,9 @@ def wargames(state, reqs, items, now=None, slots=()):     # Bounty, War Dare, Pi
         week = ((dt.date.fromisoformat(at[:10]) - dt.date(1970, 1, 1)).days + 3) // 7
         bw = rec(t).get("bw") or [week, 0]
         full = k == "bounty" and bw[0] == week and bw[1] >= 2                     # 2 bounties a week
-        if len(clans) != 2 or full or sum(e["t"] == t and e["k"] == k and e["w"] == clans and (k != "dare" or e["g"] == arg) for e in open_) >= (2 if k == "bounty" and d.get("c") in slots else 1):
+        extra = k == "bounty" and any(c.get("slot", {}).get("c") == d.get("c") and c["slot"]["w"] == clans for c in state.get("t", {}).values())
+        same = sum(e["t"] == t and e["k"] == k and e["w"] == clans and (k != "dare" or e["g"] == arg) for e in open_)
+        if len(clans) != 2 or full or same >= (2 if extra else 1):              # Extra Bounty Slot: 2 on that war
             pay(t, n)                                                            # over the limit: money back
             continue
         if k == "bounty":
@@ -348,6 +317,7 @@ def add(state, items, today=None, cfg={}):
             rate = cfg.get(name, {})
             fought = sum(1 for p in players if p.get("a"))
             each = min(rate.get("salary", SALARY), MAX_SALARY, club["b"] // fought) if club and fought else 0   # a short treasury is shared equally
+            boost = bool(club and club.get("boost") and str(m.get("startTime") or when)[:19] > club["boost"])   # War Booster: this war only
             for p in players:
                 tag, att = norm(p["t"]), p.get("a") or []
                 r = people.setdefault(tag, {"c": 0, "q": 20, "l": [], "w": 0, "a": 0, "s": 0, "f": 0})
@@ -373,16 +343,16 @@ def add(state, items, today=None, cfg={}):
                 if att or not fs:                                  # a missed attack counts as 0 stars, unless a Fine Shield covers it
                     r["l"] = (r["l"] + [stars / (ATTACKS - bool(fs))])[-3:]
                     r["q"] = int(20 + 40 * sum(r["l"]) / len(r["l"]) + 0.5)
+                    if r.get("idle") and not att:                  # still away: the 10% stays off
+                        r["q"] = max(20, r["q"] * 9 // 10)
                 if not att:
                     continue
-                boost = bool(club) and club.get("boost", "9") < str(m.get("startTime") or when)[:19] and club.setdefault("bw", key) == key   # War Booster: one war
-                if att:
-                    r["last"] = (dt.date.fromisoformat(str(when)[:10]) - dt.date(1970, 1, 1)).days
-                    r.pop("drop", None)
-                ds = None if boost else next((x for x in r.get("ds", []) if x < str(m.get("startTime") or when)[:19]), None)   # Double Star Ticket
+                r["la"] = max(r.get("la", ""), str(when)[:10])
+                r.pop("idle", None)
+                ds = None if boost else next((x for x in r.get("ds", []) if x < str(m.get("startTime") or when)[:19]), None)   # Double Star Ticket, kept when the booster already doubles
                 if ds:
                     r["ds"].remove(ds)
-                r["c"] += 10 * (len(att) + stars * (2 if ds or boost else 1))
+                r["c"] += 10 * (len(att) + stars * (2 if boost or ds else 1))
                 if week > r["w"]:
                     r.update(w=week, a=0, s=0, f=0, two=0)
                 if week == r["w"]:
@@ -390,6 +360,8 @@ def add(state, items, today=None, cfg={}):
                     r["two"] = r.get("two", 0) + sum(x[0] >= 2 for x in att)     # for a rerolled mission
                     r["s"] += sum(x[0] == 3 for x in att)
                     r["f"] += int(len(att) >= 2)
+            if boost:
+                del club["boost"]
         everyone = [p for players in sides.values() for p in players if p.get("a")]     # real players only
         if everyone:                                            # man of the match
             top = norm(max(everyone, key=lambda p: (sum(x[0] for x in p["a"]), sum(x[1] for x in p["a"] if len(x) > 1)))["t"])
@@ -467,6 +439,69 @@ def purge(state, bots):             # takes away whatever bots got before this v
     state["t"] = {k: v for k, v in state.get("t", {}).items() if k not in bots}
     state["own"] = {k: v for k, v in state.get("own", {}).items() if not isbot(k) and v not in bots}
 
+def season_clock(state, now):        # season 1 starts the first day this code runs; economy.js and the rules read "next"
+    ms = int(now.timestamp() * 1000)
+    se = state.get("season")
+    if not isinstance(se, dict):     # first run: the old code left a plain day number here
+        se = state["season"] = {"n": 1, "next": (ms // DAY + SEASON_DAYS) * DAY}
+    recent = (now - dt.timedelta(days=5)).isoformat()[:19]
+    for club in state.get("t", {}).values():     # old Extra Bounty Slot was a date string: refund it if still unused
+        s = club.get("slot")
+        if s is not None and not isinstance(s, dict):
+            if str(s) > recent:
+                club["b"] += CLUB_SHOP["slot"]
+            del club["slot"]
+    while se["next"] <= ms:
+        se["n"] += 1
+        se["next"] += SEASON_DAYS * DAY
+
+def club_shop(state, reqs, names, now):      # treasury purchases; returns the requests to delete
+    clans, done, gone, ms = state.setdefault("t", {}), state.setdefault("cs", []), [], int(now.timestamp() * 1000)
+    for i, d in sorted(reqs.items(), key=lambda x: str(x[1].get("at"))):
+        gone.append(i)
+        key = "%s|%s" % (i, d.get("at"))
+        if key in done:                      # the delete failed last time: never charge twice
+            continue
+        done.append(key)
+        item, name = d.get("item"), names.get(norm(d.get("c", "")))
+        club, pair = clans.get(name), sorted(str(d.get("w", "")).split("|"))
+        if not club or item not in CLUB_SHOP or item == "slot" and (len(pair) != 2 or name not in pair):
+            continue
+        busy = club.get("theme", [0, 0])[1] > ms if item == "theme" else bool(club.get(item))
+        if busy or club["b"] < CLUB_SHOP[item]:
+            continue
+        club["b"] -= CLUB_SHOP[item]
+        at = str(d.get("at", ""))[:19]
+        club[item] = [ms, ms + 7 * DAY] if item == "theme" else at if item == "boost" else {"w": pair, "c": d["c"], "at": at}
+    del done[:-100]
+    return gone
+
+def expire(state, items, now):       # a bounty slot ends once its war is counted, or after 14 days
+    ended = [(str(m.get("startTime"))[:19], sorted([str(m.get("a")), str(m.get("b"))])) for _, _, _, *w in items for m in w]
+    old = (now - dt.timedelta(days=14)).isoformat()[:19]
+    for club in state.get("t", {}).values():
+        s = club.get("slot")
+        if s and (s["at"] < old or any(w == s["w"] and start > s["at"] for start, w in ended)):
+            del club["slot"]
+
+def idle(state, today):              # no attack for 14 days: share price -10%, once, never under 20
+    old = (today - dt.timedelta(days=IDLE_DAYS)).isoformat()
+    for r in state.get("p", {}).values():
+        if r.setdefault("la", today.isoformat()) <= old and not r.get("idle"):
+            r["idle"] = 1
+            r["q"] = max(20, r.get("q", 20) * 9 // 10)
+
+def changed(path, stored, state):    # writes for the mskCoins documents that differ; "stored" is brought up to date
+    packed, writes = pack(state), []
+    for i in stored:
+        if i.startswith("p_"):
+            packed.setdefault(i, {"p": {}})
+    for i, d in packed.items():
+        if stored.get(i) != d:
+            writes.append({"update": {"name": "%s/mskCoins/%s" % (path, i), "fields": {k: enc(v) for k, v in d.items()}}})
+            stored[i] = json.loads(json.dumps(d))
+    return writes
+
 def shard(tag): return "p_" + (tag[-1] if tag[-1].isalnum() else "_")
 
 def unpack(stored):                 # the mskCoins documents as one state (also reads the old single-document form)
@@ -518,27 +553,19 @@ def main():
     purge(new, set().union(*[botnames(t) for t in tours]) - set(names.values()))
     cfg = {names[k]: v for k, v in docs(root, "mskClubCfg").items() if k in names}
     reqs = docs(root, "mskSpend")
+    asks = docs(root, "mskClubShop")                      # read after mskSpend: a slot bought before a bounty is always seen
+    utc = dt.datetime.now(dt.timezone.utc)
+    season_clock(new, utc)
     used = shields(new, reqs)                             # before the wars are counted
+    bought = club_shop(new, asks, names, utc)             # also before: a War Booster reaches the next war
     add(new, wars(data), cfg=cfg)
     now = dt.datetime.now(dt.timezone.utc).timestamp()
     auction(new, docs(root, "mskBids").values(), names, (int(now // 86400) + 3) // 7)
     gone = invest(new, reqs, names) + used
     played, grants = games(new, reqs, list(wars(data)))
-    buys = docs(root, "mskTreasury")
-    bought = treasury(new, buys, names)
-    recent = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=5)).isoformat()[:19]
-    slots = {k for k, v in names.items() if new.get("t", {}).get(v, {}).get("slot", "") > recent}
-    gone += played + wargames(new, reqs, list(wars(data)), slots=slots)
-    day = (dt.datetime.now(dt.timezone.utc).date() - dt.date(1970, 1, 1)).days
-    idle(new, day)
-    resets = []
-    if day >= new.setdefault("season", day + 60):
-        wallets, verified = docs(root, "mskWallets"), docs(root, "mskVerified")
-        def owner(uid):
-            u = fields(push._http("GET", "%s/users/%s" % (root, uid))[1])
-            tag = norm(u.get("playerTag" if u.get("role") in ("captain", "vice") else "chatTag", ""))
-            return (100 if str(u.get("createdAt", ""))[:10] >= NEW_FROM else 500, tag if verified.get(tag, {}).get("uid") == uid else None)
-        resets = season(new, day, wallets, {u: owner(u) for u in set(wallets) | {v.get("uid") for v in verified.values()} if u})
+    gone += played + wargames(new, reqs, list(wars(data)))
+    expire(new, list(wars(data)), utc)
+    idle(new, utc.date())
     loans = lend(new, docs(root, "mskLoan"), names)
     join_bonus(new, docs(root, "mskVerified"), lambda uid: fields(push._http("GET", "%s/users/%s" % (root, uid))[1]))
     new["max"] = {}                                       # invest limit per clan: war size x 20, at most 500
@@ -548,17 +575,13 @@ def main():
                 k = norm(x["tag"])
                 new["max"][k] = max(new["max"].get(k, 0), min(500, 20 * int(t.get("size") or 5)))
     new["lock"] = locks(data, new["p"], int(now * 1000))
-    packed = pack(new)
-    for i in stored:
-        if i.startswith("p_"):
-            packed.setdefault(i, {"p": {}})
-    writes = [{"update": {"name": "%s/mskCoins/%s" % (path, i), "fields": {k: enc(v) for k, v in d.items()}}}
-              for i, d in packed.items() if stored.get(i) != d]
+    themes = lambda s: {n: c["theme"] for n, c in s.get("t", {}).items() if c.get("theme")}
+    painted = themes(stored.get("all", {}))
+    writes = changed(path, stored, new)
+    if themes(new) != painted:                            # public copy: war pages are open to everyone
+        writes.append({"update": {"name": "%s/mskLooks/themes" % path, "fields": {"t": enc(themes(new))}}})
     writes += [{"transform": {"document": "%s/mskWallets/%s" % (path, u), "fieldTransforms": [
         {"fieldPath": "items", "appendMissingElements": {"values": [{"stringValue": item}]}}]}} for u, item in grants]
-    writes += [{"update": {"name": "%s/mskWallets/%s" % (path, u), "fields": {"delta": enc(n), "shares": enc({})}},
-                "updateMask": {"fieldPaths": ["delta", "shares"]}} for u, n in resets]
-    writes += [{"delete": "%s/mskTreasury/%s" % (path, i)} for i in bought]
     if writes:
         commit(root, writes)
         print("coins: saved %d documents, %d real players" % (len(writes), len(new["p"])))
@@ -566,6 +589,8 @@ def main():
         push._http("DELETE", "%s/mskSpend/%s" % (root, i))
     for i in loans:
         push._http("DELETE", "%s/mskLoan/%s" % (root, i))
+    for i in bought:
+        push._http("DELETE", "%s/mskClubShop/%s" % (root, i))
 
 if __name__ == "__main__":
     main()
