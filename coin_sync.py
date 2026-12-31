@@ -277,7 +277,10 @@ def lend(state, reqs, names):                          # approved loans the trea
         gone.append(i)
     return gone
 
-def add(state, items, today=None, cfg={}):
+def add(state, items, today=None, cfg={}, spare=lambda tag: None):
+    def room(r, tag):                # most a fine or loan repayment may take, so the balance never goes below 0
+        extra = spare(tag)           # start coins + wallet delta; None: nothing from the wallet to protect
+        return r["c"] if extra is None else max(0, r["c"] + r.get("b", 0) + extra)
     cut = ((today or dt.date.today()) - dt.timedelta(days=62)).isoformat()   # older wars are ignored, so "done" stays small
     done, people = {k for k in state.get("done", []) if k.rsplit("|", 1)[-1] >= cut}, state.setdefault("p", {})
     clans = state.setdefault("t", {})
@@ -329,12 +332,11 @@ def add(state, items, today=None, cfg={}):
                     r["k"] = name                               # the trade lock of this clan covers the player
                     pay = each if att else 0
                     club["b"] -= pay; club["s"] += pay
-                    fine = min(r["c"], rate.get("fine", FINE) * (missed - bool(fs)))
+                    due = rate.get("fine", FINE) * (missed - bool(fs))
+                    fine = min(r["c"], due, room(r, tag) + pay) if due > 0 and r["c"] > 0 else 0
                     r["c"] += pay - fine; club["b"] += fine; club["f"] += fine
                     r["sal"] = r.get("sal", 0) + pay; r["fin"] = r.get("fin", 0) + fine
-                if att and r.get("owe") and r.get("lc") in clans:       # loan: up to 30 back per war
-                    back = max(0, min(r["owe"], r["c"], REPAY))
-                    r["c"] -= back; r["owe"] -= back; clans[r["lc"]]["b"] += back
+                back = max(0, min(r["owe"], r["c"], REPAY)) if att and r.get("owe") and r.get("lc") in clans else 0   # loan: up to 50 a war
                 boss = clans.get(state.get("own", {}).get(tag))
                 if boss and att:                                  # contract: the owner club earns 10 a star
                     gain = 10 * sum(x[0] for x in att)
@@ -353,6 +355,9 @@ def add(state, items, today=None, cfg={}):
                 if ds:
                     r["ds"].remove(ds)
                 r["c"] += 10 * (len(att) + stars * (2 if boost or ds else 1))
+                if back:                                            # taken after this war's coins, never below 0
+                    back = min(back, room(r, tag))
+                    r["c"] -= back; r["owe"] -= back; clans[r["lc"]]["b"] += back
                 if week > r["w"]:
                     r.update(w=week, a=0, s=0, f=0, two=0)
                 if week == r["w"]:
@@ -537,6 +542,24 @@ def refund(root, prices):           # once: shares of bot players go back into t
                                   "shares": enc({k: v for k, v in shares.items() if k not in bad})}},
                        "updateMask": {"fieldPaths": ["delta", "shares"]}, "currentDocument": {"updateTime": d["updateTime"]}}])
 
+def spare_coins(root, verified):     # reads a wallet only when a fine or repayment is about to be taken
+    seen = {}
+    def get(path):
+        st, js = push._http("GET", root + path)
+        if st not in (200, 404):     # stop the run: a guess could push a balance below 0
+            raise SystemExit("coins: wallet read failed %s" % st)
+        return fields(js) if st == 200 else {}
+    def spare(tag):
+        if tag not in seen:
+            uid = verified.get(tag, {}).get("uid")
+            delta = get("/mskWallets/%s" % uid).get("delta", 0) if uid else 0
+            seen[tag] = None
+            if delta < 0:
+                new = str(get("/users/%s" % uid).get("createdAt", ""))[:10] >= NEW_FROM
+                seen[tag] = (100 if new else 500) + delta
+        return seen[tag]
+    return spare
+
 def main():
     if not push.enabled():
         return
@@ -558,7 +581,8 @@ def main():
     season_clock(new, utc)
     used = shields(new, reqs)                             # before the wars are counted
     bought = club_shop(new, asks, names, utc)             # also before: a War Booster reaches the next war
-    add(new, wars(data), cfg=cfg)
+    verified = docs(root, "mskVerified")
+    add(new, wars(data), cfg=cfg, spare=spare_coins(root, verified))
     now = dt.datetime.now(dt.timezone.utc).timestamp()
     auction(new, docs(root, "mskBids").values(), names, (int(now // 86400) + 3) // 7)
     gone = invest(new, reqs, names) + used
@@ -567,7 +591,7 @@ def main():
     expire(new, list(wars(data)), utc)
     idle(new, utc.date())
     loans = lend(new, docs(root, "mskLoan"), names)
-    join_bonus(new, docs(root, "mskVerified"), lambda uid: fields(push._http("GET", "%s/users/%s" % (root, uid))[1]))
+    join_bonus(new, verified, lambda uid: fields(push._http("GET", "%s/users/%s" % (root, uid))[1]))
     new["max"] = {}                                       # invest limit per clan: war size x 20, at most 500
     for t in tours:
         for x in t.get("teams", []):
